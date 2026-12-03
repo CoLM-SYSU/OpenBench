@@ -537,26 +537,19 @@ remains available under its original names for existing configurations.
 
 For a gridded reference stored as one NetCDF file, opt in for the exact
 registered dataset by adding its public Zenodo record ID, file name, byte count,
-and SHA-256 to the project YAML. Replace the example record ID with the
-version-specific published record ID. This example uses the 2016 SMAPL3 subset,
-so its reference override declares the subset's year and file prefix.
+and SHA-256 to the project YAML. This example uses the complete 2016–2020
+SMAPL3_LowRes file, pinned to [Zenodo dataset version 1.0.0](https://doi.org/10.5281/zenodo.24787489).
 
 ```yaml
 reference:
   data_root: /path/to/Reference/Grid/LowRes
   Surface_Soil_Moisture: SMAPL3_LowRes
-  overrides:
-    SMAPL3_LowRes:
-      years: [2016, 2016]
-      variables:
-        Surface_Soil_Moisture:
-          prefix: SMAPL3_05deg_monthly_2016
   zenodo:
     SMAPL3_LowRes:
-      record_id: PUBLISHED_RECORD_ID
-      filename: SMAPL3_05deg_monthly_2016.nc
-      size: 2043595
-      sha256: "c88dd2ddeb1a928303d19957ee6c676289f1ede25f44e80e50c3dc33840842b7"
+      record_id: 24787489
+      filename: SMAPL3_05deg_monthly_2016_2020.nc
+      size: 9633645
+      sha256: "f9631de568b4c4846a0997dbce913da608cf54a9821d538fabd39f78d74ec134"
 ```
 
 OpenBench reuses existing local files. An evaluation fetches a missing file
