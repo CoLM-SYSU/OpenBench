@@ -189,6 +189,65 @@ def test_run_dry_run_fails_on_missing_data_files_like_check(tmp_path):
     assert "2005" in dry_run.output and "CoLM2024" in dry_run.output
 
 
+def test_zenodo_reference_preflight_and_run(tmp_path, monkeypatch):
+    from openbench.data import zenodo
+    from openbench.runner import local
+
+    config = _fixture_with_existing_sim_roots(tmp_path, "minimal.yaml")
+    data = yaml.safe_load(config.read_text(encoding="utf-8"))
+    data["project"].update(years=[2016, 2016], tim_res="Month", output_dir=str(tmp_path / "output"))
+    data["evaluation"]["variables"] = ["Surface_Soil_Moisture"]
+    source = {"record_id": 1234, "filename": "SMAPL3_05deg_monthly_2016.nc", "size": 1, "sha256": "a" * 64}
+    root = tmp_path / "ref"
+    data["reference"] = {
+        "data_root": str(root),
+        "Surface_Soil_Moisture": "SMAPL3_LowRes",
+        "overrides": {
+            "SMAPL3_LowRes": {
+                "years": [2016, 2016],
+                "variables": {"Surface_Soil_Moisture": {"prefix": "SMAPL3_05deg_monthly_2016"}},
+            }
+        },
+        "zenodo": {"SMAPL3_LowRes": source},
+    }
+    (tmp_path / "sim" / "CoLM2024" / "2016.nc").touch()
+    config.write_text(yaml.safe_dump(data, sort_keys=False))
+    destination = root / "Water" / "Surface_Soil_Moisture" / "SMAPL3" / source["filename"]
+    downloaded = []
+
+    def fake_download(artifact, path):
+        downloaded.append(artifact.record_id)
+        assert path == destination
+        path.parent.mkdir(parents=True)
+        path.write_bytes(b"x")
+        return True
+
+    def fake_evaluation(*args, **kwargs):
+        assert destination.read_bytes() == b"x"
+        return {"status": "success"}
+
+    monkeypatch.setattr(zenodo, "download_missing_file", fake_download)
+    monkeypatch.setattr(local, "_run_evaluation_impl", fake_evaluation)
+    check = runner.invoke(cli, ["check", str(config)])
+    assert check.exit_code == 0, check.output
+    assert "Zenodo record 1234 will supply" in check.output
+    dry_run = runner.invoke(cli, ["run", str(config), "--dry-run"])
+    assert dry_run.exit_code == 0, dry_run.output
+    assert downloaded == []
+    assert not root.exists()
+    first_run = runner.invoke(cli, ["run", str(config)])
+    assert first_run.exit_code == 0, first_run.output
+    second_run = runner.invoke(cli, ["run", str(config)])
+    assert second_run.exit_code == 0, second_run.output
+    assert downloaded == [1234]
+
+    source["filename"] = "../different.nc"
+    config.write_text(yaml.safe_dump(data, sort_keys=False))
+    invalid = runner.invoke(cli, ["check", str(config)])
+    assert invalid.exit_code == 1, invalid.output
+    assert "filename must be a plain NetCDF filename" in invalid.output
+
+
 @pytest.mark.parametrize("partial_stations", [False, True])
 def test_run_actual(tmp_path, partial_stations):
     import openbench.runner.local as local_runner

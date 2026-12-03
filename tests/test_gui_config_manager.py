@@ -439,6 +439,37 @@ def test_unified_config_round_trips_strict_reference_and_uncertainty():
     assert exported["uncertainty"] == unified["uncertainty"]
 
 
+def test_unified_config_round_trips_zenodo_reference_manifest():
+    unified = {
+        "project": {"name": "demo", "output_dir": "/out", "years": [2016, 2020]},
+        "evaluation": {"variables": ["Surface_Soil_Moisture"]},
+        "reference": {
+            "data_root": "/ref",
+            "Surface_Soil_Moisture": "SMAPL3_LowRes",
+            "zenodo": {
+                "SMAPL3_LowRes": {
+                    "record_id": 12345,
+                    "filename": "SMAPL3_05deg_monthly_2016_2020.nc",
+                    "size": 10545919,
+                    "sha256": "a" * 64,
+                },
+            },
+        },
+        "simulation": {"CaseA": {"model": "CoLM2024", "root_dir": "/sim"}},
+    }
+    manager = ConfigManager()
+
+    gui_config = manager.unified_to_gui_config(unified)
+    exported = yaml.safe_load(manager.generate_config_yaml(gui_config, path_transform=lambda path: "/remote" + path))
+
+    assert gui_config["evaluation_items"] == {"Surface_Soil_Moisture": True}
+    assert gui_config["ref_data"]["general"] == {
+        "data_root": "/ref",
+        "Surface_Soil_Moisture_ref_source": "SMAPL3_LowRes",
+    }
+    assert exported["reference"] == {**unified["reference"], "data_root": "/remote/ref"}
+
+
 def test_generate_config_yaml_exports_reference_overrides_for_runtime(tmp_path):
     config = _config()
     config["evaluation_items"] = {"Runoff": True}

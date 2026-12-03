@@ -678,6 +678,7 @@ class ConfigManager:
                 **({"_scan_root": sim_scan_root} if sim_scan_root else {}),
             },
             **({_LEGACY_WSE_SOURCES: config[_LEGACY_WSE_SOURCES]} if _LEGACY_WSE_SOURCES in config else {}),
+            **({"_reference_zenodo": reference["zenodo"]} if "zenodo" in reference else {}),
             **({"uncertainty": config["uncertainty"]} if isinstance(config.get("uncertainty"), dict) else {}),
         }
 
@@ -1163,6 +1164,8 @@ class ConfigManager:
         data_root = ref_general.get("data_root", "")
         if data_root and ref_data.get("_data_root_explicit"):
             reference["data_root"] = _maybe_transform_path(data_root)
+        if "_reference_zenodo" in config:
+            reference["zenodo"] = config["_reference_zenodo"]
 
         for var in variables:
             source_key = f"{var}_ref_source"

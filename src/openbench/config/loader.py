@@ -27,6 +27,7 @@ from openbench.config.schema import (
     ReferenceConfig,
     SimulationEntry,
     StatisticsConfig,
+    ZenodoFile,
     is_simple_project_name,
 )
 from openbench.util.names import (
@@ -1061,6 +1062,31 @@ def _validate_reference_overrides(raw: Any) -> dict[str, dict[str, Any]]:
     return result
 
 
+def _validate_zenodo_files(raw: Any) -> dict[str, ZenodoFile]:
+    if not isinstance(raw, dict):
+        raise ConfigError("reference.zenodo must map resolved dataset names to Zenodo files")
+    result = {}
+    for name, entry in raw.items():
+        if not isinstance(name, str):
+            raise ConfigError("reference.zenodo keys must be resolved dataset names")
+        path = f"reference.zenodo.{name}"
+        _validate_path_safe_source_name(name, path)
+        if not isinstance(entry, dict) or set(entry) != {"record_id", "filename", "size", "sha256"}:
+            raise ConfigError(f"{path} requires record_id, filename, size and sha256")
+        for key in ("record_id", "size"):
+            if type(entry[key]) is not int or entry[key] <= 0:
+                raise ConfigError(f"{path}.{key} must be a positive integer")
+        filename = entry["filename"]
+        if not isinstance(filename, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*\.(?i:nc4?)", filename):
+            raise ConfigError(f"{path}.filename must be a plain NetCDF filename")
+        _validate_path_safe_source_name(filename, f"{path}.filename")
+        sha256 = entry["sha256"]
+        if not isinstance(sha256, str) or not re.fullmatch(r"[0-9A-Fa-f]{64}", sha256):
+            raise ConfigError(f"{path}.sha256 must be a 64-character hexadecimal digest")
+        result[name] = ZenodoFile(entry["record_id"], filename, entry["size"], sha256.lower())
+    return result
+
+
 def _build_reference(raw: Any, evaluation_lookup: dict[str, str]) -> ReferenceConfig:
     """Build ReferenceConfig: extract data_root, treat rest as variable→source mappings.
 
@@ -1074,6 +1100,7 @@ def _build_reference(raw: Any, evaluation_lookup: dict[str, str]) -> ReferenceCo
     raw_copy = dict(raw)
     data_root = raw_copy.pop("data_root", None)
     overrides = _validate_reference_overrides(raw_copy.pop("overrides", None))
+    zenodo = _validate_zenodo_files(raw_copy.pop("zenodo", {}))
     if data_root is not None:
         if not isinstance(data_root, str):
             raise ConfigError(f"reference.data_root must be a string, got {type(data_root).__name__}")
@@ -1115,7 +1142,7 @@ def _build_reference(raw: Any, evaluation_lookup: dict[str, str]) -> ReferenceCo
     merged_sources = _canonicalize_variable_mapping_keys(
         sources, evaluation_lookup, path="reference", merge_sources=True
     )
-    return ReferenceConfig(data_root=data_root, sources=merged_sources or {}, overrides=overrides)
+    return ReferenceConfig(data_root=data_root, sources=merged_sources or {}, overrides=overrides, zenodo=zenodo)
 
 
 def _build_simulation(raw: dict[str, Any]) -> dict[str, SimulationEntry]:

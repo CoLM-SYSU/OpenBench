@@ -533,6 +533,37 @@ like `GLEAM_v4.3a` resolves to its family, or you can pin a specific one such as
 `ET_Xu_etal_2025_LowRes`. GLEAM examples use v4.3a (1980–2025); v4.2a
 remains available under its original names for existing configurations.
 
+### Download missing references from Zenodo
+
+For a gridded reference stored as one NetCDF file, opt in for the exact
+registered dataset by adding its public Zenodo record ID, file name, byte count,
+and SHA-256 to the project YAML. Replace the example record ID with the
+version-specific published record ID. This example uses the 2016 SMAPL3 subset,
+so its reference override declares the subset's year and file prefix.
+
+```yaml
+reference:
+  data_root: /path/to/Reference/Grid/LowRes
+  Surface_Soil_Moisture: SMAPL3_LowRes
+  overrides:
+    SMAPL3_LowRes:
+      years: [2016, 2016]
+      variables:
+        Surface_Soil_Moisture:
+          prefix: SMAPL3_05deg_monthly_2016
+  zenodo:
+    SMAPL3_LowRes:
+      record_id: PUBLISHED_RECORD_ID
+      filename: SMAPL3_05deg_monthly_2016.nc
+      size: 2043595
+      sha256: "c88dd2ddeb1a928303d19957ee6c676289f1ede25f44e80e50c3dc33840842b7"
+```
+
+OpenBench reuses existing local files. An evaluation fetches a missing file
+before preprocessing and verifies it before installation. Check and dry-run
+remain read-only. The reference directory must be writable and on a filesystem
+that supports hard links for atomic installation.
+
 ## Model Profiles
 
 ```bash

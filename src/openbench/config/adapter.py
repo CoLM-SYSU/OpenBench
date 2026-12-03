@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 from dataclasses import dataclass, replace
 from typing import Any
 
@@ -22,6 +23,8 @@ from openbench.util.names import (
 )
 
 logger = logging.getLogger(__name__)
+
+UNRESOLVED_ENV_RE = re.compile(r"(\$\{?[A-Za-z_][A-Za-z0-9_]*\}?|%[A-Za-z_][A-Za-z0-9_]*%)")
 
 
 def _normalize_path(path_value: object | None) -> str:
@@ -817,6 +820,16 @@ def reference_data_dir(
     if ref_dir:
         ref_dir = _normalize_path(ref_dir)
     return data_root, ref_dir
+
+
+def effective_reference_layout(cfg: OpenBenchConfig, resolved_ref):
+    """Apply source overrides before locating a resolved reference's inputs."""
+    override = _source_override(cfg, resolved_ref.source_name) or _source_override(cfg, resolved_ref.resolved_name)
+    ref_ds, var_map = _apply_reference_override(
+        resolved_ref.ref_ds, resolved_ref.var_map, resolved_ref.var_name, override
+    )
+    root, directory = reference_data_dir(cfg, ref_ds, var_map, override)
+    return ref_ds, var_map, root, directory
 
 
 def simulation_file_layout(sim_entry, model_profile, var_name: str) -> dict[str, Any]:

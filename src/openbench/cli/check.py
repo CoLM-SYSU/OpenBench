@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import functools
 import os
-import re
 from contextlib import contextmanager
 from difflib import get_close_matches
 from pathlib import Path
@@ -15,12 +14,12 @@ import click
 from openbench.cli._names import resolve_variable_filters
 from openbench.cli._reference_errors import emit_reference_resolution_error
 from openbench.cli._simulation_validation import simulation_root_errors
+from openbench.config.adapter import UNRESOLVED_ENV_RE
 from openbench.config.provenance import PROVENANCE_FIELDS
 from openbench.data.registry.schema import reference_years
 from openbench.util.names import get_mapping_key_case_insensitive
 from openbench.util.static_datasets import static_dataset_candidates, static_dataset_exists
 
-_UNRESOLVED_ENV_RE = re.compile(r"(\$\{?[A-Za-z_][A-Za-z0-9_]*\}?|%[A-Za-z_][A-Za-z0-9_]*%)")
 _VALID_DATA_GROUPBY = {"year", "month", "day", "single"}
 _VALID_WEIGHTS = {"area", "mass", "none"}
 _BASIC_ANALYSIS_ITEMS = {"Basic", "Mean", "Median", "Max", "Min", "Sum"}
@@ -35,7 +34,7 @@ def _reference_root_value(cfg, ref_ds) -> str | None:
 
 def _expanded_path(raw: str, what: str) -> tuple[Path | None, str | None]:
     expanded = os.path.expandvars(os.path.expanduser(raw))
-    if _UNRESOLVED_ENV_RE.search(expanded):
+    if UNRESOLVED_ENV_RE.search(expanded):
         return None, f"{what} contains unresolved environment variable: {raw}"
     return Path(expanded), None
 
@@ -296,14 +295,9 @@ def _effective_reference(cfg, resolved_ref):
 
 
 def _resolve_effective_reference(cfg, resolved_ref):
-    from openbench.config.adapter import _apply_reference_override, _source_override, reference_data_dir
+    from openbench.config.adapter import effective_reference_layout
 
-    override = _source_override(cfg, resolved_ref.source_name) or _source_override(cfg, resolved_ref.resolved_name)
-    ref_ds, var_map = _apply_reference_override(
-        resolved_ref.ref_ds, resolved_ref.var_map, resolved_ref.var_name, override
-    )
-    root, directory = reference_data_dir(cfg, ref_ds, var_map, override)
-    return ref_ds, var_map, root, directory
+    return effective_reference_layout(cfg, resolved_ref)
 
 
 def _corrected_wse_field_errors(ref_ds, var_map, root: Path, directory: Path, dataset_path: Path | None) -> list[str]:
@@ -1120,14 +1114,28 @@ def data_file_errors(cfg, resolved, registry) -> list[str]:
     for r in resolved or []:
         if getattr(r, "status", "ok") != "ok":
             continue  # the resolver preflight already reports it
-        ref_errors, _warnings, _info = _reference_data_findings(cfg, r)
-        if not ref_errors:
-            ref_errors, _warnings = _reference_file_findings(cfg, r, registry)
+        ref_errors, _warnings, _info = _reference_input_findings(cfg, r, registry)
         errors.extend(f"{r.var_name} → {r.source_name}: {message}" for message in ref_errors)
     findings = _simulation_findings(cfg, registry, comparison_only=False, resolved_refs=resolved)
     for label, label_findings in findings.items():
         errors.extend(f"{label}: {message}" for message in label_findings["errors"])
     return errors
+
+
+def _reference_input_findings(cfg, resolved_ref, registry):
+    from openbench.config.zenodo import reference_download_target
+
+    if getattr(cfg.reference, "zenodo", None):
+        target = reference_download_target(cfg, resolved_ref, _effective_reference(cfg, resolved_ref))
+        if target is not None:
+            source, path = target
+            return [], [], [f"Zenodo record {source.record_id} will supply {path} ({source.size} bytes)"]
+    errors, warnings, info = _reference_data_findings(cfg, resolved_ref)
+    if not errors:
+        file_errors, file_warnings = _reference_file_findings(cfg, resolved_ref, registry)
+        errors.extend(file_errors)
+        warnings.extend(file_warnings)
+    return errors, warnings, info
 
 
 def _format_optional_list(value: Any) -> str:
@@ -1268,11 +1276,7 @@ def check(config, comparison_only=False, strict_reference=False, variables=()):
                 # Output-only modes read existing results, not the raw reference files.
                 ref_errors, ref_warnings, ref_info = [], [], []
             else:
-                ref_errors, ref_warnings, ref_info = _reference_data_findings(cfg, r)
-                if not ref_errors and not cfg.project.only_drawing:
-                    file_errors, file_warnings = _reference_file_findings(cfg, r, mgr)
-                    ref_errors = [*ref_errors, *file_errors]
-                    ref_warnings = [*ref_warnings, *file_warnings]
+                ref_errors, ref_warnings, ref_info = _reference_input_findings(cfg, r, mgr)
             for message in ref_info:
                 click.echo(f"    {message}")
             for message in [*ref_meta_errors, *ref_errors]:
