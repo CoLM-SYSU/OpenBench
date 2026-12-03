@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.1.3] - 2026-12-03
+
+### Added
+- Evaluate reservoir inflow, outflow, and storage using the consolidated ResOpsUS file.
+- Allow streamflow evaluations to filter stations by their human impact index (HII).
+
+### Fixed
+- Organize evaluation variables into the same six categories in CLI init and the GUI.
+- Use one standard name per evaluation item while preserving older variable names
+  and reference selections.
+- Group lake and water-surface variables under Other. Preserve the reference
+  dataset and datum settings when migrating older water surface elevation configs,
+  require explicit corrected NetCDF fields, and keep older outputs discoverable.
+
 ## [3.1.2] - 2026-11-18
 
 ### Added
