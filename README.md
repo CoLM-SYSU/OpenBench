@@ -557,6 +557,22 @@ before preprocessing and verifies it before installation. Check and dry-run
 remain read-only. The reference directory must be writable and on a filesystem
 that supports hard links for atomic installation.
 
+To evaluate `Rice_Area_Fraction`, use [MIRCA2000_v1.1_LowRes](https://doi.org/10.5281/zenodo.24792862).
+Its 1998–2002 time axis repeats the same monthly rice growing area grids
+for the baseline around 2000. OpenBench downloads the single file when needed.
+
+```yaml
+reference:
+  data_root: /path/to/Reference/Grid/LowRes
+  Rice_Area_Fraction: MIRCA2000_v1.1_LowRes
+  zenodo:
+    MIRCA2000_v1.1_LowRes:
+      record_id: 24792862
+      filename: MIRCA2000_v1.1_rice_fraction.nc
+      size: 12222543
+      sha256: "a4d92a8d44465e96aeb8ae17e8277c160b0d474a2102ca10c200037f153a2382"
+```
+
 For a gridded reference split into one NetCDF file per year, use a
 `years` mapping under the pinned Zenodo record. Set the reference file grouping
 to `Year` and use the filename prefix of the annual files. This example pins
