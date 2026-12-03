@@ -559,10 +559,10 @@ that supports hard links for atomic installation.
 
 For a gridded reference split into one NetCDF file per year, use a
 `years` mapping under the pinned Zenodo record. Set the reference file grouping
-to `Year` and use the filename prefix of the annual files. The example uses a
-separate subdirectory so the annual files can coexist with the original
-combined SMAPL3 file. Replace the record ID with the published record for
-the annual files.
+to `Year` and use the filename prefix of the annual files. This example pins
+all five files from the [2016–2020 SMAPL3 annual dataset](https://doi.org/10.5281/zenodo.24788636)
+and evaluates 2017–2018. The separate subdirectory lets the annual files
+coexist with the original combined SMAPL3 file.
 
 ```yaml
 project:
@@ -579,8 +579,12 @@ reference:
           prefix: SMAPL3_05deg_monthly_
   zenodo:
     SMAPL3_LowRes:
-      record_id: PUBLISHED_ANNUAL_RECORD_ID
+      record_id: 24788636
       years:
+        2016:
+          filename: SMAPL3_05deg_monthly_2016.nc
+          size: 1989749
+          sha256: "283c60d0b2ce82f03dbca4743f14e972670554807fe7b9cbf0cacf7419d3666d"
         2017:
           filename: SMAPL3_05deg_monthly_2017.nc
           size: 2028274
@@ -589,6 +593,14 @@ reference:
           filename: SMAPL3_05deg_monthly_2018.nc
           size: 1975604
           sha256: "0a9bb2dffbcb60f502cdead8352761bed72c429d84760fe8a3f23c9adea63bca"
+        2019:
+          filename: SMAPL3_05deg_monthly_2019.nc
+          size: 1990032
+          sha256: "223eac4e8a15dc7e85bb3c175a9e06d40ec023c0675c824ed9a850f856adfd55"
+        2020:
+          filename: SMAPL3_05deg_monthly_2020.nc
+          size: 2008208
+          sha256: "014a3cef9cc5a5017c48fa5c0af1db325a79030e097de6352afd8c3bbb9dcb8c"
 ```
 
 Only missing files needed for the configured evaluation period are fetched.
