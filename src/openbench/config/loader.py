@@ -1062,28 +1062,61 @@ def _validate_reference_overrides(raw: Any) -> dict[str, dict[str, Any]]:
     return result
 
 
-def _validate_zenodo_files(raw: Any) -> dict[str, ZenodoFile]:
+def _validate_zenodo_file(entry: dict[str, Any], record_id: int, path: str) -> ZenodoFile:
+    size = entry["size"]
+    if type(size) is not int or size <= 0:
+        raise ConfigError(f"{path}.size must be a positive integer")
+    filename = entry["filename"]
+    if not isinstance(filename, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*\.(?i:nc4?)", filename):
+        raise ConfigError(f"{path}.filename must be a plain NetCDF filename")
+    _validate_path_safe_source_name(filename, f"{path}.filename")
+    sha256 = entry["sha256"]
+    if not isinstance(sha256, str) or not re.fullmatch(r"[0-9A-Fa-f]{64}", sha256):
+        raise ConfigError(f"{path}.sha256 must be a 64-character hexadecimal digest")
+    return ZenodoFile(record_id, filename, size, sha256.lower())
+
+
+def _validate_zenodo_files(raw: Any) -> dict[str, ZenodoFile | dict[int, ZenodoFile]]:
     if not isinstance(raw, dict):
         raise ConfigError("reference.zenodo must map resolved dataset names to Zenodo files")
-    result = {}
+    result: dict[str, ZenodoFile | dict[int, ZenodoFile]] = {}
+    file_fields = {"filename", "size", "sha256"}
     for name, entry in raw.items():
         if not isinstance(name, str):
             raise ConfigError("reference.zenodo keys must be resolved dataset names")
         path = f"reference.zenodo.{name}"
         _validate_path_safe_source_name(name, path)
-        if not isinstance(entry, dict) or set(entry) != {"record_id", "filename", "size", "sha256"}:
-            raise ConfigError(f"{path} requires record_id, filename, size and sha256")
-        for key in ("record_id", "size"):
-            if type(entry[key]) is not int or entry[key] <= 0:
-                raise ConfigError(f"{path}.{key} must be a positive integer")
-        filename = entry["filename"]
-        if not isinstance(filename, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*\.(?i:nc4?)", filename):
-            raise ConfigError(f"{path}.filename must be a plain NetCDF filename")
-        _validate_path_safe_source_name(filename, f"{path}.filename")
-        sha256 = entry["sha256"]
-        if not isinstance(sha256, str) or not re.fullmatch(r"[0-9A-Fa-f]{64}", sha256):
-            raise ConfigError(f"{path}.sha256 must be a 64-character hexadecimal digest")
-        result[name] = ZenodoFile(entry["record_id"], filename, entry["size"], sha256.lower())
+        if not isinstance(entry, dict) or set(entry) not in (file_fields | {"record_id"}, {"record_id", "years"}):
+            raise ConfigError(f"{path} requires record_id with either filename, size and sha256 or a years mapping")
+        record_id = entry["record_id"]
+        if type(record_id) is not int or record_id <= 0:
+            raise ConfigError(f"{path}.record_id must be a positive integer")
+        if "years" not in entry:
+            result[name] = _validate_zenodo_file(entry, record_id, path)
+            continue
+
+        years = entry["years"]
+        if not isinstance(years, dict) or not years:
+            raise ConfigError(f"{path}.years must be a non-empty mapping")
+        annual_files: dict[int, ZenodoFile] = {}
+        filenames: set[str] = set()
+        for year, file_entry in years.items():
+            if isinstance(year, str) and re.fullmatch(r"[0-9]{4}", year):
+                year = int(year)
+            if type(year) is not int or not 1000 <= year <= 9999:
+                raise ConfigError(f"{path}.years keys must be four-digit years")
+            if year in annual_files:
+                raise ConfigError(f"{path}.years contains duplicate year {year}")
+            file_path = f"{path}.years.{year}"
+            if not isinstance(file_entry, dict) or set(file_entry) != file_fields:
+                raise ConfigError(f"{file_path} requires filename, size and sha256")
+            file = _validate_zenodo_file(file_entry, record_id, file_path)
+            filename_key = file.filename.casefold()
+            if filename_key in filenames:
+                raise ConfigError(f"{file_path} has duplicate filename {file.filename}")
+            filenames.add(filename_key)
+            annual_files[year] = file
+        result[name] = annual_files
     return result
 
 

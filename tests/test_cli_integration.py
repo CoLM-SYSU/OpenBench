@@ -248,6 +248,123 @@ def test_zenodo_reference_preflight_and_run(tmp_path, monkeypatch):
     assert "filename must be a plain NetCDF filename" in invalid.output
 
 
+def _write_smap_year(path, year):
+    from datetime import datetime
+
+    from netCDF4 import Dataset, date2num
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with Dataset(path, "w") as dataset:
+        dataset.createDimension("time", 12)
+        time = dataset.createVariable("time", "f8", ("time",))
+        time.units = f"days since {year}-01-01"
+        time[:] = date2num([datetime(year, month, 15) for month in range(1, 13)], time.units)
+        dataset.createVariable("sm_0_5", "f4", ("time",))[:] = 0.2
+
+
+@pytest.fixture
+def annual_smap_config(tmp_path):
+    config = _fixture_with_existing_sim_roots(tmp_path, "minimal.yaml")
+    data = yaml.safe_load(config.read_text(encoding="utf-8"))
+    data["project"].update(years=[2017, 2018], tim_res="Month", output_dir=str(tmp_path / "output"))
+    data["evaluation"]["variables"] = ["Surface_Soil_Moisture"]
+    root = tmp_path / "ref"
+    prefix = "SMAPL3_05deg_monthly_"
+    data["reference"] = {
+        "data_root": str(root),
+        "Surface_Soil_Moisture": "SMAPL3_LowRes",
+        "overrides": {
+            "SMAPL3_LowRes": {
+                "data_groupby": "Year",
+                "variables": {"Surface_Soil_Moisture": {"prefix": prefix}},
+            },
+        },
+        "zenodo": {
+            "SMAPL3_LowRes": {
+                "record_id": 1234,
+                "years": {
+                    year: {"filename": f"{prefix}{year}.nc", "size": 1, "sha256": "a" * 64}
+                    for year in range(2016, 2020)
+                },
+            },
+        },
+    }
+    for year in range(2017, 2020):
+        (tmp_path / "sim" / "CoLM2024" / f"{year}.nc").touch()
+    ref_dir = root / "Water" / "Surface_Soil_Moisture" / "SMAPL3"
+    config.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    return config, ref_dir
+
+
+@pytest.mark.parametrize("has_local_year", [True, False], ids=["existing-year", "missing-root"])
+def test_zenodo_annual_downloads_only_missing_requested_year(annual_smap_config, monkeypatch, has_local_year):
+    from openbench.data import zenodo
+    from openbench.runner import local
+
+    config, ref_dir = annual_smap_config
+    first = ref_dir / "SMAPL3_05deg_monthly_2017.nc"
+    second = ref_dir / "SMAPL3_05deg_monthly_2018.nc"
+    if has_local_year:
+        _write_smap_year(first, 2017)
+    existing_mtime = first.stat().st_mtime_ns if has_local_year else None
+    expected = [second] if has_local_year else [first, second]
+    downloaded = []
+
+    def fake_download(artifact, path):
+        downloaded.append(path)
+        assert artifact.record_id == 1234
+        assert artifact.filename == path.name and path in expected
+        _write_smap_year(path, int(path.stem[-4:]))
+        return True
+
+    def fake_evaluation(*args, **kwargs):
+        assert first.is_file() and second.is_file()
+        return {"status": "success"}
+
+    monkeypatch.setattr(zenodo, "download_missing_file", fake_download)
+    monkeypatch.setattr(local, "_run_evaluation_impl", fake_evaluation)
+
+    for command, flags in (("check", []), ("run", ["--dry-run"])):
+        result = runner.invoke(cli, [command, str(config), *flags])
+        assert result.exit_code == 0, result.output
+        assert second.name in result.output
+        assert (first.name in result.output) is (not has_local_year)
+        for year in (2016, 2019):
+            assert f"SMAPL3_05deg_monthly_{year}.nc" not in result.output
+    assert downloaded == [] and not second.exists()
+    assert ref_dir.parents[2].exists() is has_local_year
+
+    for _ in range(2):
+        result = runner.invoke(cli, ["run", str(config)])
+        assert result.exit_code == 0, result.output
+    assert sorted(downloaded) == expected
+    if has_local_year:
+        assert first.stat().st_mtime_ns == existing_mtime
+    assert set(ref_dir.iterdir()) == {first, second}
+
+
+def test_zenodo_annual_reports_missing_manifest_year(annual_smap_config, monkeypatch):
+    from openbench.data import zenodo
+    from openbench.runner import local
+
+    config, ref_dir = annual_smap_config
+    _write_smap_year(ref_dir / "SMAPL3_05deg_monthly_2017.nc", 2017)
+    data = yaml.safe_load(config.read_text(encoding="utf-8"))
+    data["project"]["years"] = [2017, 2019]
+    del data["reference"]["zenodo"]["SMAPL3_LowRes"]["years"][2019]
+    config.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    called = []
+    monkeypatch.setattr(zenodo, "download_missing_file", lambda *args: called.append("download"))
+    monkeypatch.setattr(local, "_run_evaluation_impl", lambda *args, **kwargs: called.append("evaluation"))
+
+    for command, flags in (("check", []), ("run", ["--dry-run"]), ("run", [])):
+        result = runner.invoke(cli, [command, str(config), *flags])
+        assert result.exit_code == 1, result.output
+        assert any("zenodo" in line.lower() and "2019" in line for line in result.output.splitlines()), result.output
+    assert called == []
+    assert {path.name for path in ref_dir.iterdir()} == {"SMAPL3_05deg_monthly_2017.nc"}
+
+
 @pytest.mark.parametrize("partial_stations", [False, True])
 def test_run_actual(tmp_path, partial_stations):
     import openbench.runner.local as local_runner

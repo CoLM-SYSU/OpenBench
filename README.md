@@ -557,6 +557,44 @@ before preprocessing and verifies it before installation. Check and dry-run
 remain read-only. The reference directory must be writable and on a filesystem
 that supports hard links for atomic installation.
 
+For a gridded reference split into one NetCDF file per year, use a
+`years` mapping under the pinned Zenodo record. Set the reference file grouping
+to `Year` and use the filename prefix of the annual files. The example uses a
+separate subdirectory so the annual files can coexist with the original
+combined SMAPL3 file. Replace the record ID with the published record for
+the annual files.
+
+```yaml
+project:
+  years: [2017, 2018]
+reference:
+  data_root: /path/to/Reference/Grid/LowRes
+  Surface_Soil_Moisture: SMAPL3_LowRes
+  overrides:
+    SMAPL3_LowRes:
+      data_groupby: Year
+      variables:
+        Surface_Soil_Moisture:
+          sub_dir: Water/Surface_Soil_Moisture/SMAPL3/annual
+          prefix: SMAPL3_05deg_monthly_
+  zenodo:
+    SMAPL3_LowRes:
+      record_id: PUBLISHED_ANNUAL_RECORD_ID
+      years:
+        2017:
+          filename: SMAPL3_05deg_monthly_2017.nc
+          size: 2028274
+          sha256: "7af6681e8db68901b145305bba004d54dccb84bf31d1ec676c847817c74689eb"
+        2018:
+          filename: SMAPL3_05deg_monthly_2018.nc
+          size: 1975604
+          sha256: "0a9bb2dffbcb60f502cdead8352761bed72c429d84760fe8a3f23c9adea63bca"
+```
+
+Only missing files needed for the configured evaluation period are fetched.
+A missing year must be covered by the selected record or already available
+locally. Check and dry-run show the planned paths without downloading them.
+
 ## Model Profiles
 
 ```bash

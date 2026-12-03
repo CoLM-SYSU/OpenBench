@@ -158,7 +158,7 @@ class ReferenceConfig:
     sources: dict[str, "str | list[str]"] = field(default_factory=dict)
     # Optional per-source overrides, keyed by source name.
     overrides: dict[str, dict[str, Any]] = field(default_factory=dict)
-    zenodo: dict[str, ZenodoFile] = field(default_factory=dict)
+    zenodo: dict[str, ZenodoFile | dict[int, ZenodoFile]] = field(default_factory=dict)
 
 
 @dataclass

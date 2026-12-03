@@ -3,8 +3,10 @@
 from pathlib import Path
 
 import pytest
+import yaml
 
 from openbench.config.loader import ConfigError, load_config
+from openbench.config.schema import ZenodoFile
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -672,6 +674,65 @@ def _minimal_raw_config(**project_overrides):
         "reference": {"Runoff": "GRDC_Monthly"},
         "simulation": {"CaseA": {"model": "CoLM2024", "root_dir": "/tmp"}},
     }
+
+
+_ZENODO_FILE = {"filename": "runoff_2019.nc", "size": 123, "sha256": "A" * 64}
+
+
+def _load_zenodo(tmp_path, entries):
+    raw = _minimal_raw_config()
+    raw["reference"]["zenodo"] = entries
+    path = tmp_path / "openbench.yaml"
+    path.write_text(yaml.safe_dump(raw, sort_keys=False), encoding="utf-8")
+    return load_config(path).reference.zenodo
+
+
+def test_zenodo_manifest_loads_single_and_annual_files(tmp_path):
+    zenodo = _load_zenodo(
+        tmp_path,
+        {
+            "Single": {"record_id": 12, **_ZENODO_FILE},
+            "Annual": {
+                "record_id": 34,
+                "years": {"2019": _ZENODO_FILE, 2020: {**_ZENODO_FILE, "filename": "runoff_2020.nc"}},
+            },
+        },
+    )
+
+    assert zenodo == {
+        "Single": ZenodoFile(12, "runoff_2019.nc", 123, "a" * 64),
+        "Annual": {
+            2019: ZenodoFile(34, "runoff_2019.nc", 123, "a" * 64),
+            2020: ZenodoFile(34, "runoff_2020.nc", 123, "a" * 64),
+        },
+    }
+
+
+@pytest.mark.parametrize(
+    ("entry", "message"),
+    [
+        ({"record_id": 34, "years": {}}, r"years must be a non-empty mapping"),
+        ({"record_id": 34, "years": [2020]}, r"years must be a non-empty mapping"),
+        ({"record_id": 34, "years": {2019: _ZENODO_FILE}, **_ZENODO_FILE}, r"either .* or a years mapping"),
+        ({"record_id": True, "years": {2019: _ZENODO_FILE}}, r"record_id must be a positive integer"),
+        ({"record_id": 34, "years": {True: _ZENODO_FILE}}, r"keys must be four-digit years"),
+        ({"record_id": 34, "years": {999: _ZENODO_FILE}}, r"keys must be four-digit years"),
+        ({"record_id": 34, "years": {"２０２０": _ZENODO_FILE}}, r"keys must be four-digit years"),
+        ({"record_id": 34, "years": {2019: _ZENODO_FILE, "2019": _ZENODO_FILE}}, r"duplicate year 2019"),
+        (
+            {"record_id": 34, "years": {2019: _ZENODO_FILE, 2020: {**_ZENODO_FILE, "filename": "Runoff_2019.NC"}}},
+            r"duplicate filename",
+        ),
+        ({"record_id": 34, "years": {2020: {**_ZENODO_FILE, "filename": "../runoff.nc"}}}, r"2020.filename"),
+        ({"record_id": 34, "years": {2020: {**_ZENODO_FILE, "filename": "CON.nc"}}}, r"2020.filename.*path-safe"),
+        ({"record_id": 34, "years": {2020: {**_ZENODO_FILE, "size": False}}}, r"2020.size.*positive integer"),
+        ({"record_id": 34, "years": {2020: {**_ZENODO_FILE, "sha256": "invalid"}}}, r"2020.sha256.*hexadecimal"),
+        ({"record_id": 34, "years": {2020: {**_ZENODO_FILE, "record_id": 56}}}, r"2020 requires filename"),
+    ],
+)
+def test_zenodo_annual_manifest_rejects_invalid_entries(tmp_path, entry, message):
+    with pytest.raises(ConfigError, match=message):
+        _load_zenodo(tmp_path, {"Annual": entry})
 
 
 @pytest.mark.parametrize(

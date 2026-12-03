@@ -439,7 +439,8 @@ def test_unified_config_round_trips_strict_reference_and_uncertainty():
     assert exported["uncertainty"] == unified["uncertainty"]
 
 
-def test_unified_config_round_trips_zenodo_reference_manifest():
+@pytest.mark.parametrize("annual", [False, True], ids=["single-file", "by-year"])
+def test_unified_config_round_trips_zenodo_reference_manifest(annual):
     unified = {
         "project": {"name": "demo", "output_dir": "/out", "years": [2016, 2020]},
         "evaluation": {"variables": ["Surface_Soil_Moisture"]},
@@ -457,6 +458,18 @@ def test_unified_config_round_trips_zenodo_reference_manifest():
         },
         "simulation": {"CaseA": {"model": "CoLM2024", "root_dir": "/sim"}},
     }
+    if annual:
+        reference = unified["reference"]
+        reference["zenodo"]["SMAPL3_LowRes"] = {
+            "record_id": 12345,
+            "years": {2016: {"filename": "SMAPL3_05deg_monthly_2016.nc", "size": 1989749, "sha256": "a" * 64}},
+        }
+        reference["overrides"] = {
+            "SMAPL3_LowRes": {
+                "data_groupby": "Year",
+                "variables": {"Surface_Soil_Moisture": {"prefix": "SMAPL3_05deg_monthly_"}},
+            }
+        }
     manager = ConfigManager()
 
     gui_config = manager.unified_to_gui_config(unified)

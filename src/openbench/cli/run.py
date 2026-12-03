@@ -388,10 +388,13 @@ def _validate_data_files_dry_run(cfg, resolved) -> None:
     from openbench.cli.check import data_file_errors
     from openbench.data.registry.manager import get_registry
 
-    errors = data_file_errors(cfg, resolved, get_registry())
+    reference_info: list[str] = []
+    errors = data_file_errors(cfg, resolved, get_registry(), reference_info=reference_info)
     if errors:
         details = "\n  ".join(errors)
         raise click.ClickException(f"Data files:\n  {details}\nRun `openbench check` for details.")
+    for message in reference_info:
+        click.echo(f"  {message}")
 
 
 def _resolve_references_for_run(cfg):

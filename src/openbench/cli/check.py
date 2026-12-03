@@ -16,6 +16,7 @@ from openbench.cli._reference_errors import emit_reference_resolution_error
 from openbench.cli._simulation_validation import simulation_root_errors
 from openbench.config.adapter import UNRESOLVED_ENV_RE
 from openbench.config.provenance import PROVENANCE_FIELDS
+from openbench.config.reference_coverage import probe_years, required_reference_years, station_year_span
 from openbench.data.registry.schema import reference_years
 from openbench.util.names import get_mapping_key_case_insensitive
 from openbench.util.static_datasets import static_dataset_candidates, static_dataset_exists
@@ -400,58 +401,23 @@ def _reference_data_findings(cfg, resolved_ref) -> tuple[list[str], list[str], l
     return reference_data_findings(*_effective_reference(cfg, resolved_ref), max_hii=max_hii)
 
 
-def _probe_years(project_years: list[int], data_years: Any) -> list[int]:
-    """Check every required year, clipped when runtime uses an intersection."""
-    start, end = project_years[0], project_years[1]
-    if isinstance(data_years, list) and len(data_years) >= 2:
-        start, end = max(start, data_years[0]), min(end, data_years[1])
-    return list(range(start, end + 1)) if start <= end else []
-
-
-def _station_year_span(fulllist, root, default, *, side):
-    """Use the station list's coverage when it narrows catalog/project years."""
-    import csv
-
-    from openbench.config.adapter import _resolve_root_relative_path
-
-    if not fulllist:
-        return default
-    try:
-        starts, ends = [], []
-        with open(_resolve_root_relative_path(fulllist, root), newline="", encoding="utf-8-sig") as handle:
-            for row in csv.DictReader(handle):
-                fields = {key.casefold(): value for key, value in row.items() if key is not None}
-                try:
-                    start = next(fields[key] for key in (f"{side}_syear", "syear", "use_syear") if key in fields)
-                    end = next(fields[key] for key in (f"{side}_eyear", "eyear", "use_eyear") if key in fields)
-                    start, end = int(float(start)), int(float(end))
-                except (StopIteration, TypeError, ValueError, OverflowError):
-                    continue
-                if start <= end:
-                    starts.append(start)
-                    ends.append(end)
-        return [min(starts), max(ends)] if starts else default
-    except (OSError, csv.Error, UnicodeError):
-        return default  # The existing fulllist check reports unreadable paths.
-
-
 def _simulation_probe_years(cfg, variable, resolved_refs):
     """Grid-only preprocessing reads project years; station pairs read overlaps."""
     required = set()
     references = [ref for ref in resolved_refs if ref.var_name == variable and ref.status == "ok"]
     if not references:
-        return _probe_years(cfg.project.years, None)
+        return probe_years(cfg.project.years, None)
     for resolved in references:
         ref, mapping, root, _directory = _effective_reference(cfg, resolved)
         if str(getattr(ref, "data_type", "grid")).lower() != "stn":
-            return _probe_years(cfg.project.years, None)
-        span = _station_year_span(
+            return probe_years(cfg.project.years, None)
+        span = station_year_span(
             getattr(mapping, "fulllist", None) or getattr(ref, "fulllist", None),
             root,
             reference_years(ref, mapping),
             side="ref",
         )
-        required.update(_probe_years(cfg.project.years, span))
+        required.update(probe_years(cfg.project.years, span))
     return sorted(required)
 
 
@@ -660,38 +626,21 @@ def _naming_origin_hint(cfg, resolved_ref, var_map) -> str | None:
     )
 
 
-def _reference_file_findings(cfg, resolved_ref, registry=None) -> tuple[list[str], list[str]]:
+def _reference_file_findings(
+    cfg, resolved_ref, registry=None, *, planned_files: tuple[str, ...] = ()
+) -> tuple[list[str], list[str]]:
     """Check the reference files preprocessing will read for one resolved reference."""
     ref_ds, var_map, _data_root, ref_dir = _effective_reference(cfg, resolved_ref)
     if getattr(ref_ds, "data_type", None) == "stn" or var_map is None:
         return [], []
     path, error = _expanded_reference_path(str(ref_dir))
-    if error or path is None or not path.is_dir() or not _has_nearby_netcdf_files(path):
+    if error or path is None or (not planned_files and (not path.is_dir() or not _has_nearby_netcdf_files(path))):
         return [], []  # the directory checks already report a missing or empty directory
-    required_years = _probe_years(
-        cfg.project.years,
-        None
-        if getattr(cfg.project, "time_alignment", "intersection") == "strict"
-        else reference_years(ref_ds, var_map),
-    )
     if registry is None:
         from openbench.data.registry.manager import get_registry
 
         registry = get_registry()
-    station_years = set()
-    only_station_pairs = bool(cfg.simulation)
-    for entry in cfg.simulation.values():
-        profile = registry.get_model(entry.model) if hasattr(registry, "get_model") else None
-        values = _effective_sim_values(entry, profile, resolved_ref.var_name)
-        if str(values["data_type"]).lower() != "stn":
-            only_station_pairs = False
-            break
-        span = _station_year_span(values["fulllist"], entry.root_dir, cfg.project.years, side="sim")
-        station_years.update(_probe_years(cfg.project.years, span))
-    if only_station_pairs:
-        required_years = sorted(
-            station_years.intersection(_probe_years(cfg.project.years, reference_years(ref_ds, var_map)))
-        )
+    required_years = required_reference_years(cfg, registry, resolved_ref.var_name, ref_ds, var_map)
     errors, warnings = data_file_findings(
         "Reference",
         str(path),
@@ -707,6 +656,7 @@ def _reference_file_findings(cfg, resolved_ref, registry=None) -> tuple[list[str
         candidate_varnames=_file_candidate_names(
             getattr(var_map, "varname", None), getattr(var_map, "fallbacks", None)
         ),
+        inventory=[*_file_inventory(str(path)), *planned_files] if planned_files else None,
     )
     if errors or warnings:
         try:
@@ -1104,7 +1054,7 @@ def _simulation_file_findings(
 
 
 @_with_reference_resolution_cache
-def data_file_errors(cfg, resolved, registry) -> list[str]:
+def data_file_errors(cfg, resolved, registry, *, reference_info: list[str] | None = None) -> list[str]:
     """Raw-data errors ``openbench check`` reports, for ``openbench run --dry-run``.
 
     The reference and simulation lookups are the ones check and preprocessing
@@ -1114,8 +1064,10 @@ def data_file_errors(cfg, resolved, registry) -> list[str]:
     for r in resolved or []:
         if getattr(r, "status", "ok") != "ok":
             continue  # the resolver preflight already reports it
-        ref_errors, _warnings, _info = _reference_input_findings(cfg, r, registry)
+        ref_errors, _warnings, info = _reference_input_findings(cfg, r, registry)
         errors.extend(f"{r.var_name} → {r.source_name}: {message}" for message in ref_errors)
+        if reference_info is not None:
+            reference_info.extend(info)
     findings = _simulation_findings(cfg, registry, comparison_only=False, resolved_refs=resolved)
     for label, label_findings in findings.items():
         errors.extend(f"{label}: {message}" for message in label_findings["errors"])
@@ -1123,13 +1075,26 @@ def data_file_errors(cfg, resolved, registry) -> list[str]:
 
 
 def _reference_input_findings(cfg, resolved_ref, registry):
-    from openbench.config.zenodo import reference_download_target
+    from openbench.config.zenodo import reference_download_plan
 
-    if getattr(cfg.reference, "zenodo", None):
-        target = reference_download_target(cfg, resolved_ref, _effective_reference(cfg, resolved_ref))
-        if target is not None:
-            source, path = target
-            return [], [], [f"Zenodo record {source.record_id} will supply {path} ({source.size} bytes)"]
+    manifest = (getattr(cfg.reference, "zenodo", None) or {}).get(getattr(resolved_ref, "resolved_name", None))
+    if manifest is not None:
+        layout = _effective_reference(cfg, resolved_ref)
+        annual = isinstance(manifest, dict)
+        targets, errors = reference_download_plan(
+            cfg, resolved_ref, layout, registry, inventory=_file_inventory(layout[3]) if annual else None
+        )
+        info = [
+            f"Zenodo record {source.record_id} will supply {path} ({source.size} bytes)" for source, path in targets
+        ]
+        if errors:
+            return errors, [], info
+        if targets:
+            if not annual:
+                return [], [], info
+            planned_files = tuple(str(path) for _, path in targets)
+            errors, warnings = _reference_file_findings(cfg, resolved_ref, registry, planned_files=planned_files)
+            return errors, warnings, info
     errors, warnings, info = _reference_data_findings(cfg, resolved_ref)
     if not errors:
         file_errors, file_warnings = _reference_file_findings(cfg, resolved_ref, registry)

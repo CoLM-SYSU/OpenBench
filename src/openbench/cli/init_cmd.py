@@ -609,11 +609,11 @@ def _validate_selected_reference_data(selected: dict[str, object], years: tuple[
     from openbench.cli.check import (
         _expanded_reference_path,
         _file_candidate_names,
-        _probe_years,
         data_file_findings,
         reference_data_findings,
     )
     from openbench.config.adapter import reference_data_dir
+    from openbench.config.reference_coverage import probe_years
     from openbench.util.names import get_mapping_key_case_insensitive
 
     errors = []
@@ -638,7 +638,7 @@ def _validate_selected_reference_data(selected: dict[str, object], years: tuple[
                 prefix=getattr(var_map, "prefix", ""),
                 suffix=getattr(var_map, "suffix", ""),
                 data_groupby=getattr(ref, "data_groupby", "Year"),
-                years=_probe_years(list(years), reference_years(ref, var_map)),
+                years=probe_years(list(years), reference_years(ref, var_map)),
                 prefix_fallback=getattr(var_map, "prefix_fallback", None),
                 compute=getattr(var_map, "compute", None),
                 standard_varname=variable,
