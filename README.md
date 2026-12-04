@@ -635,12 +635,15 @@ filename, size in bytes, and SHA-256 into the single-file configuration above.
 | GCP-CLASSIC-GSWP3_LowRes | Wetland_Fraction | [24805679](https://doi.org/10.5281/zenodo.24805679) | `GCP-CLASSIC-GSWP3_fw.nc` | 6442415 | `f9e3b486c83c2a08eeb9234c7c60f649ab0f70f51be75fa65af682186e83d858` |
 | GIEMS-MC_v1.1_LowRes | Wetland_Fraction | [24806924](https://doi.org/10.5281/zenodo.24806924) | `GIEMS-MC_v1.1_fw.nc` | 158366367 | `464df2ae924564b42fd468585491c57fca6de5e9d0046396615a1a70bb894fb0` |
 | GLWD_v2.0_LowRes | Rice_Area_Fraction | [24806466](https://doi.org/10.5281/zenodo.24806466) | `GLWD_v2.0_rice_fraction.nc` | 38022208 | `8943417c781bec449483cdcbe532cd06105b0bcaf7176a6e9f750beb69ecd9b1` |
+| GLWD_v2.0_LowRes | Lake_Fraction | [24807338](https://doi.org/10.5281/zenodo.24807338) | `GLWD_v2.0_lake_fraction.nc` | 144766384 | `ac40d94034103243fe7d93ef85f6a1532aa0976b7778dd2282b62b29bf1e2946` |
+| GLWD_v2.0_LowRes | Wetland_Fraction | [24807338](https://doi.org/10.5281/zenodo.24807338) | `GLWD_v2.0_wetland_fraction.nc` | 232707580 | `5a9d784668d67a4d506216516e2277cf9dae053b2ad7a2482edf13f5017987fc` |
 | GRAiCE_LowRes | Terrestrial_Water_Storage_Change | [24806843](https://doi.org/10.5281/zenodo.24806843) | `GRAiCE_twsc_ensmean.nc` | 107387338 | `2567ec04e365d210a40c31168460d496d8f27d6c8a49b07bcd23bf10381669f8` |
+| GRUN_ENSEMBLE_LowRes | Total_Runoff | [24807435](https://doi.org/10.5281/zenodo.24807435) | `G-RUN_ENSEMBLE_MMM.nc` | 356056475 | `6cc9282a3a777db332c8e414240c4fc8793b94b6140014055e131e7070ba857c` |
 | WAD2M_v2.0_LowRes | Wetland_Fraction | [24805472](https://doi.org/10.5281/zenodo.24805472) | `WAD2M_v2.0_fw.nc` | 148886152 | `67f99e61fc8d2cea10d15e4afcc7a603292dd9df948e59cdc210f97ab913a3d6` |
 
-The GCP record hosts both variables. The single-file configuration supports
-one download per dataset in each run. To evaluate both GCP variables together,
-have at least one of the files available locally and pin the other file.
+The single-file configuration supports one download per dataset in each run.
+If an evaluation uses multiple variables from the same GCP or GLWD dataset,
+pin one missing file and make the remaining files available locally.
 
 ## Model Profiles
 
