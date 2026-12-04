@@ -1,0 +1,38 @@
+record_id: 24826660
+years:
+  2016:
+    filename: SMAP_L4_soil_temp_layer1_2016.nc
+    size: 2455429
+    sha256: "7abb455c3841f7acdff5e328203fb20203951565e733d92006824370d0d25395"
+  2017:
+    filename: SMAP_L4_soil_temp_layer1_2017.nc
+    size: 2458518
+    sha256: "cf3a34e2622ad09eb921cceb4c00bd4945476314273a7ac7e6f73ee650982ca6"
+  2018:
+    filename: SMAP_L4_soil_temp_layer1_2018.nc
+    size: 2457187
+    sha256: "512cc85444fd85bde83e31660b0ce097e3c9752ad9d763c86c5c63af2a4b6a8a"
+  2019:
+    filename: SMAP_L4_soil_temp_layer1_2019.nc
+    size: 2454457
+    sha256: "ab2f061f26263fe1c0d78a7f762a7e633ee2c157a38db7b83415c85bdfd87851"
+  2020:
+    filename: SMAP_L4_soil_temp_layer1_2020.nc
+    size: 2454428
+    sha256: "3085557d0bfdc3cbf56fa12cc9485c715e47d7eb8ed1e86a4d1c285bcd23a707"
+  2021:
+    filename: SMAP_L4_soil_temp_layer1_2021.nc
+    size: 2457072
+    sha256: "17cdd4b18b0098a1d7e19cecc99b135755df602bfd248db32437530045206621"
+  2022:
+    filename: SMAP_L4_soil_temp_layer1_2022.nc
+    size: 2458148
+    sha256: "50f65502683df8925f74d7f384e3a1f025269e27da8569548511bbccf0640f03"
+  2023:
+    filename: SMAP_L4_soil_temp_layer1_2023.nc
+    size: 2458495
+    sha256: "d3c52971629eb2e9e7e87ef686d117309ca1697cb9a900f7d141735e0e35bf24"
+  2024:
+    filename: SMAP_L4_soil_temp_layer1_2024.nc
+    size: 2455055
+    sha256: "f51f315ce1291a83a7657471dc9fa43e362a37cb07cfc5d47731116eaecca0ba"

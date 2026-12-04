@@ -1,0 +1,38 @@
+record_id: 24826660
+years:
+  2016:
+    filename: SMAP_L4_sm_rootzone_2016.nc
+    size: 3083206
+    sha256: "c78333e965df79b29b82b295c1d02bfd401b9443d04647d6818193bc9de30c46"
+  2017:
+    filename: SMAP_L4_sm_rootzone_2017.nc
+    size: 3085582
+    sha256: "e88a068e0ba4a78fd5220a52b3e6ed74cfc97a47ffe6811bad5135513a429284"
+  2018:
+    filename: SMAP_L4_sm_rootzone_2018.nc
+    size: 3086066
+    sha256: "13aec6461b8210ab7b80e7dce697dc08454dc5fa0dc367fca51168be22eec9d2"
+  2019:
+    filename: SMAP_L4_sm_rootzone_2019.nc
+    size: 3086304
+    sha256: "090f8058ec9ff7cd2e7635266c66e0873ffb44928af0a31656d7d75515df5768"
+  2020:
+    filename: SMAP_L4_sm_rootzone_2020.nc
+    size: 3086671
+    sha256: "6519ba0b278b66b18dc2fa00ecc4a440919dc13351340d6f51c247b498446c1f"
+  2021:
+    filename: SMAP_L4_sm_rootzone_2021.nc
+    size: 3088209
+    sha256: "263a28c388791c10b7deda2d92e53d45bdd5d6269d4f194fcdf6b399fe1bd435"
+  2022:
+    filename: SMAP_L4_sm_rootzone_2022.nc
+    size: 3089318
+    sha256: "d59ad08e0196e86c8b1484c17cca35fe364813ed8714ddee468f5547374094a4"
+  2023:
+    filename: SMAP_L4_sm_rootzone_2023.nc
+    size: 3089472
+    sha256: "83f987dc4bae23bd0f2fb404b51a1a88db370604f863b9cab7506f4300e43068"
+  2024:
+    filename: SMAP_L4_sm_rootzone_2024.nc
+    size: 3092244
+    sha256: "1b006308081faf97f5d21bd3525dabc299177c773e03bcd2e7f7818552af739d"

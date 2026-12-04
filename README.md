@@ -643,6 +643,18 @@ reference:
     GPCPv3.2_LowRes: !include gpcpv32-zenodo.yaml
 ```
 
+The [SMAP L4 v7 annual dataset](https://doi.org/10.5281/zenodo.24826660) provides
+monthly 0.5° soil moisture and temperature for 2016–2024. Use the manifest
+for the variable being fetched under `reference.zenodo.SMAP_L4_Soil_LowRes`.
+Keep any other variables from the same dataset available locally.
+
+| Evaluation variable | Annual manifest |
+| --- | --- |
+| Surface_Soil_Moisture | [YAML](docs/manual/zenodo/smap-l4-surface-soil-moisture.yaml) |
+| Root_Zone_Soil_Moisture | [YAML](docs/manual/zenodo/smap-l4-root-zone-soil-moisture.yaml) |
+| Surface_Soil_Temperature | [YAML](docs/manual/zenodo/smap-l4-surface-soil-temperature.yaml) |
+| Root_Zone_Soil_Temperature | [YAML](docs/manual/zenodo/smap-l4-root-zone-soil-temperature.yaml) |
+
 #### Additional single-file references
 
 Use the dataset name as the key under `reference.zenodo` and copy the record ID,
@@ -663,6 +675,10 @@ filename, size in bytes, and SHA-256 into the single-file configuration above.
 | GRUN_ENSEMBLE_LowRes | Total_Runoff | [24807435](https://doi.org/10.5281/zenodo.24807435) | `G-RUN_ENSEMBLE_MMM.nc` | 356056475 | `6cc9282a3a777db332c8e414240c4fc8793b94b6140014055e131e7070ba857c` |
 | MODIS_LST_LowRes | Urban_Surface_Temperature | [24825248](https://doi.org/10.5281/zenodo.24825248) | `MODIS_LST_2003-2020.nc` | 42755143 | `a6a1025a35bc95255886835e7c16aa2a3416a6dbdc7635ea8d4461509e2ce65f` |
 | WAD2M_v2.0_LowRes | Wetland_Fraction | [24805472](https://doi.org/10.5281/zenodo.24805472) | `WAD2M_v2.0_fw.nc` | 148886152 | `67f99e61fc8d2cea10d15e4afcc7a603292dd9df948e59cdc210f97ab913a3d6` |
+| globsnow_v3_LowRes | Snow_Water_Equivalent | [24827041](https://doi.org/10.5281/zenodo.24827041) | `globsnow_v3_swe_monthly_lonlat_0.25deg.nc` | 18609112 | `8e8467af4495bd91ec932a27d3b19ecf88b717939a151b4fcc321fa12da6904d` |
+
+For GlobSnow, set `grid_res: 0.25` in the source's reference override.
+The monthly data cover February through May of each year from 1979 to 2018.
 
 The single-file configuration supports one download per dataset in each run.
 If an evaluation uses multiple variables from the same GCP or GLWD dataset,

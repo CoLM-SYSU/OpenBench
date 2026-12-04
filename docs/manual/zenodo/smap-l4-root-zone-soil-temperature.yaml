@@ -1,0 +1,38 @@
+record_id: 24826660
+years:
+  2016:
+    filename: SMAP_L4_soil_temp_rootzone_0_1m_estimate_2016.nc
+    size: 2477957
+    sha256: "135dc68021ddd8e42973bda422ff5d6176e2fb5a0ab9d1611ec870a0c5e3c8a2"
+  2017:
+    filename: SMAP_L4_soil_temp_rootzone_0_1m_estimate_2017.nc
+    size: 2452751
+    sha256: "0b4db43d70cbd65b1492039ae76527fc87f47606b850a75513418a8eafc4f2f0"
+  2018:
+    filename: SMAP_L4_soil_temp_rootzone_0_1m_estimate_2018.nc
+    size: 2450784
+    sha256: "2907ad6e9c47cd808542a2c89087e8f23578d16d47c3ca3e75119a66c5953129"
+  2019:
+    filename: SMAP_L4_soil_temp_rootzone_0_1m_estimate_2019.nc
+    size: 2447762
+    sha256: "c2eebb1cddd54ecd5271f09d819001c6754f9f8e9197c2c893de3d21f588dfa6"
+  2020:
+    filename: SMAP_L4_soil_temp_rootzone_0_1m_estimate_2020.nc
+    size: 2447485
+    sha256: "31ecf858620090e18fd7c47b5df2f7406bf3f233871d8dd1252bf3d9d7241764"
+  2021:
+    filename: SMAP_L4_soil_temp_rootzone_0_1m_estimate_2021.nc
+    size: 2450877
+    sha256: "3462a4fbcc38538bdcc85dba46acb81ab3f6b1d0f25ef676ca8f0e9d4aa78bd4"
+  2022:
+    filename: SMAP_L4_soil_temp_rootzone_0_1m_estimate_2022.nc
+    size: 2452404
+    sha256: "b4f06b7de42feeda48e6c29c4afc13b5d9e56847523020568bc4860096168299"
+  2023:
+    filename: SMAP_L4_soil_temp_rootzone_0_1m_estimate_2023.nc
+    size: 2453001
+    sha256: "094b3fa5349debcd01c394347e682b68406bd8e18c7b035ecc271578046ad35a"
+  2024:
+    filename: SMAP_L4_soil_temp_rootzone_0_1m_estimate_2024.nc
+    size: 2449541
+    sha256: "a4747e1cab64ce5c7e491ae55296d47867e717ce559c5b5de2f3ba2a359fbf75"

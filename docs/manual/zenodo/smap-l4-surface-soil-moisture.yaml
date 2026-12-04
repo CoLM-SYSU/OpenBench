@@ -1,0 +1,38 @@
+record_id: 24826660
+years:
+  2016:
+    filename: SMAP_L4_sm_surface_2016.nc
+    size: 3098621
+    sha256: "303a654a560f03cbfff2e6bef9fa8dd9a312b3e3a147aaf95de1870e4ae61999"
+  2017:
+    filename: SMAP_L4_sm_surface_2017.nc
+    size: 3076863
+    sha256: "6f2b8feaf7a7b0f07b510b8363b2a9d39a5d3e107835db84acb0fa8ff82318e7"
+  2018:
+    filename: SMAP_L4_sm_surface_2018.nc
+    size: 3075436
+    sha256: "01fd9fa2f68a85c6eafe84e0ef313eed6bb1de2dc810df93452564652c09981c"
+  2019:
+    filename: SMAP_L4_sm_surface_2019.nc
+    size: 3078133
+    sha256: "f5441f7c2de5f4c9fcd4ebecb97609b916b3b3e63c131fb3697af311769fb192"
+  2020:
+    filename: SMAP_L4_sm_surface_2020.nc
+    size: 3078663
+    sha256: "de2bb229454eb4d397f683a1125fb823d8e08a2ec36462ae83842bdf487a04a2"
+  2021:
+    filename: SMAP_L4_sm_surface_2021.nc
+    size: 3079428
+    sha256: "210c81cb084eed8351c4859df78606117566b907f0c9b31ca57464018907de1a"
+  2022:
+    filename: SMAP_L4_sm_surface_2022.nc
+    size: 3079669
+    sha256: "ecc67a15189be2252aa22c26aff1c3cdeeeb7cdd003cec14cc39b7981f4a6c21"
+  2023:
+    filename: SMAP_L4_sm_surface_2023.nc
+    size: 3079308
+    sha256: "08a14288107ab05096387c96e70d5fff6ca5c2c87386a99a2e037f645d6bc0fe"
+  2024:
+    filename: SMAP_L4_sm_surface_2024.nc
+    size: 3082213
+    sha256: "6e32db096ad0ab92fe732dae898a65db6fd911b897716bdc6cb0a2daf2c00c1d"
