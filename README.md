@@ -623,6 +623,22 @@ Only missing files needed for the configured evaluation period are fetched.
 A missing year must be covered by the selected record or already available
 locally. Check and dry-run show the planned paths without downloading them.
 
+#### Additional single-file references
+
+Use the dataset name as the key under `reference.zenodo` and copy the record ID,
+filename, size in bytes, and SHA-256 into the single-file configuration above.
+
+| Dataset | Evaluation variable | Record ID | Filename | Size (bytes) | SHA-256 |
+| --- | --- | --- | --- | ---: | --- |
+| AH4GUC_LowRes | Urban_Anthropogenic_Heat_Flux | [24805701](https://doi.org/10.5281/zenodo.24805701) | `AH4GUC_2010_monmean_settime.nc` | 1295285 | `262b8c74f2900667ca662f40007a407b19af59cf0e9079bbdf01ae7295ddf013` |
+| GCP-CLASSIC-GSWP3_LowRes | Wetland_Methane_Emission | [24805679](https://doi.org/10.5281/zenodo.24805679) | `GCP-CLASSIC-GSWP3_FCH4.nc` | 6443304 | `c956d1892b18d05f87f5d7f4ac5a83dabc6c2ccffaf27dfb6027ce3eca6dc47b` |
+| GCP-CLASSIC-GSWP3_LowRes | Wetland_Fraction | [24805679](https://doi.org/10.5281/zenodo.24805679) | `GCP-CLASSIC-GSWP3_fw.nc` | 6442415 | `f9e3b486c83c2a08eeb9234c7c60f649ab0f70f51be75fa65af682186e83d858` |
+| WAD2M_v2.0_LowRes | Wetland_Fraction | [24805472](https://doi.org/10.5281/zenodo.24805472) | `WAD2M_v2.0_fw.nc` | 148886152 | `67f99e61fc8d2cea10d15e4afcc7a603292dd9df948e59cdc210f97ab913a3d6` |
+
+The GCP record hosts both variables. The single-file configuration supports
+one download per dataset in each run. To evaluate both GCP variables together,
+have at least one of the files available locally and pin the other file.
+
 ## Model Profiles
 
 ```bash
