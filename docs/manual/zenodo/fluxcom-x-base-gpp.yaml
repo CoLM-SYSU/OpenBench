@@ -1,0 +1,82 @@
+record_id: 24826713
+years:
+  2001:
+    filename: GPP_2001_050_monthly.nc
+    size: 5124482
+    sha256: "2b7ed6144e6669adbb7b633d044bee7f2f3254d6a13d01e4ce5931a4dd229e34"
+  2002:
+    filename: GPP_2002_050_monthly.nc
+    size: 5124501
+    sha256: "e9545a7ce0aadc1f03788af843bbbd2c74de6444d65ebed632eb4961e3957569"
+  2003:
+    filename: GPP_2003_050_monthly.nc
+    size: 5123780
+    sha256: "a04f58e2377e06e52778327b2e62dcfaa0ff62c33c47917d268309bef325e972"
+  2004:
+    filename: GPP_2004_050_monthly.nc
+    size: 5121888
+    sha256: "6a2f6f816a51c74f97712ffe1ab06497e44c678e472d3fef52d599813a70f8b6"
+  2005:
+    filename: GPP_2005_050_monthly.nc
+    size: 5123362
+    sha256: "1f04c357886f80f467cedb2316fbc1a6eedaa7dabc0f8c6d06ee3667561e7373"
+  2006:
+    filename: GPP_2006_050_monthly.nc
+    size: 5122119
+    sha256: "185c69bbc3fff9050170eb010d7a0e2555045ce0a792efdcb950eceeed745023"
+  2007:
+    filename: GPP_2007_050_monthly.nc
+    size: 5122570
+    sha256: "1167c64eb40841225834be9cc32fd519fc283cb3941cd212de41855c8939b66a"
+  2008:
+    filename: GPP_2008_050_monthly.nc
+    size: 5122904
+    sha256: "327192257b26922d82b2abbeb4ea42254602a0647daeb79143acae18f22f8934"
+  2009:
+    filename: GPP_2009_050_monthly.nc
+    size: 5123750
+    sha256: "733616c4d4351e91a3d754eda3db6a26ade09e2a25d86ee5c099e4228be10565"
+  2010:
+    filename: GPP_2010_050_monthly.nc
+    size: 5121381
+    sha256: "35981c4420b9d0db88a338ab5623efafabb0a232d588bb2f4ab02c78fcd1ea54"
+  2011:
+    filename: GPP_2011_050_monthly.nc
+    size: 5122562
+    sha256: "bfb06d085402f7cc6058ec36932e164659e674609e3d04c9cdc2283247241048"
+  2012:
+    filename: GPP_2012_050_monthly.nc
+    size: 5122184
+    sha256: "135de3a361451aa7af04b78cccadfa801f412c17ea2128afbdeb2fd922c7e858"
+  2013:
+    filename: GPP_2013_050_monthly.nc
+    size: 5123101
+    sha256: "dc165d109910cd0dcd9cc91fa48fdf0f1511d5becdd6787ff98c5b4fa8ecd55e"
+  2014:
+    filename: GPP_2014_050_monthly.nc
+    size: 5122981
+    sha256: "057ca0aed7d17aa589a711723d4dfa7e408f3ce0860b392871a810d6336057ca"
+  2015:
+    filename: GPP_2015_050_monthly.nc
+    size: 5122500
+    sha256: "51e41577a92278be99e9a10ec33aedd8594e7a93de1aa32cc9fd962918f38658"
+  2016:
+    filename: GPP_2016_050_monthly.nc
+    size: 5120788
+    sha256: "12520c03e737c02d67a044f54c1b9aea471c6e2db64b5d6b617c1d7fcb6f93ef"
+  2017:
+    filename: GPP_2017_050_monthly.nc
+    size: 5121522
+    sha256: "e3e8bc33aa79c556c647d80c9adcd9f7422b643fc545d8d0908650bc9be80f7a"
+  2018:
+    filename: GPP_2018_050_monthly.nc
+    size: 5123557
+    sha256: "699d337019e3566b16a92528cf1e4608c8c23abe1d9183e461779446a305fc5e"
+  2019:
+    filename: GPP_2019_050_monthly.nc
+    size: 5121769
+    sha256: "bc62a12fc0d1e642c6b94d6a556bdeac0701c1d605ef73ec0d1339477f4c24ba"
+  2020:
+    filename: GPP_2020_050_monthly.nc
+    size: 5119852
+    sha256: "ab2fa43fa11c568dc9a8b8dcd01273677e6bdb147e28e5d375553413b538590b"

@@ -1,0 +1,158 @@
+record_id: 24827139
+years:
+  1982:
+    filename: GIMMS_LAI4g_V1.2_1982.nc
+    size: 9665655
+    sha256: "8324a903ca1b8348ecdd59333b0e6e8e2e4df920270e25588d62585491bf6700"
+  1983:
+    filename: GIMMS_LAI4g_V1.2_1983.nc
+    size: 9662864
+    sha256: "f916505aa7ea634c932b93f3a7f3d0d762bf439a980cd2d16ea666d80370e098"
+  1984:
+    filename: GIMMS_LAI4g_V1.2_1984.nc
+    size: 9662194
+    sha256: "fe5d2b48a78d25ccfd37649b89cef2d8eabbd3c760208267458e07cb90b09061"
+  1985:
+    filename: GIMMS_LAI4g_V1.2_1985.nc
+    size: 9662095
+    sha256: "39e6c93ecd081d92a4eb9d15313ae1f301c1a96083be0cebd65fefe51095e621"
+  1986:
+    filename: GIMMS_LAI4g_V1.2_1986.nc
+    size: 9663046
+    sha256: "50205d5bf842caf3d46f781bac7abfd5cdd22a24df6246ee0cb57721d7eb903f"
+  1987:
+    filename: GIMMS_LAI4g_V1.2_1987.nc
+    size: 9660230
+    sha256: "32360bec869d3f72857b0d9ae60edd588fe3af637bb3352a783c505992c76d3e"
+  1988:
+    filename: GIMMS_LAI4g_V1.2_1988.nc
+    size: 9660834
+    sha256: "3172753232638d5552fdf3df5421bcf510d96086b40a3c4f5b5cc67b20765420"
+  1989:
+    filename: GIMMS_LAI4g_V1.2_1989.nc
+    size: 9666526
+    sha256: "8fdf20f4f310641c4ba550f90e7580f7874aced454d35d4b8efb8d87d848c4cd"
+  1990:
+    filename: GIMMS_LAI4g_V1.2_1990.nc
+    size: 9665297
+    sha256: "29d3578fa33ccf5cd7c1ddcfa3a9d1ecc3633cd7dcb473a4bf2940924b01b00a"
+  1991:
+    filename: GIMMS_LAI4g_V1.2_1991.nc
+    size: 9665742
+    sha256: "0479b9aad15ad760b1a59bdbe627e81b91ad8c32722d2ce4a3ac6de2fc2de81c"
+  1992:
+    filename: GIMMS_LAI4g_V1.2_1992.nc
+    size: 9665241
+    sha256: "d58e4d30b6bbcf681095d457b8a8fb23f5963f6b15d2835f0862b30d845896db"
+  1993:
+    filename: GIMMS_LAI4g_V1.2_1993.nc
+    size: 9662762
+    sha256: "9005f2fbc9a76e285947d4d27622b0adea185503ce7cdb17ca4a3389bdffb462"
+  1994:
+    filename: GIMMS_LAI4g_V1.2_1994.nc
+    size: 9661313
+    sha256: "ef09ef82dcd3c0970ac818f97cfd5c1cfc98a5660e5770c5cd9555eb9075ceee"
+  1995:
+    filename: GIMMS_LAI4g_V1.2_1995.nc
+    size: 9665734
+    sha256: "c328bc6e21a634fc3502e79824d646818d7593ee9ab22a9a4f8142fc57e59a8f"
+  1996:
+    filename: GIMMS_LAI4g_V1.2_1996.nc
+    size: 9666332
+    sha256: "bb240dfc3d78de606a33b409d7b608ddad0dee466c562b26fc6fb528b03af90f"
+  1997:
+    filename: GIMMS_LAI4g_V1.2_1997.nc
+    size: 9667035
+    sha256: "29766fad47a6af8ea69f20c357f2db2f760c6273b8fef3f0db1a1c971654d952"
+  1998:
+    filename: GIMMS_LAI4g_V1.2_1998.nc
+    size: 9663599
+    sha256: "b73f0e08c48f94704de5bf67e10bf3a7759dc5a1c6b5176e5f7941e32d716b9f"
+  1999:
+    filename: GIMMS_LAI4g_V1.2_1999.nc
+    size: 9666889
+    sha256: "493cd3689881ff421e5a1aff2d45a72e65475c1d7c261d3844fb80714b4beda5"
+  2000:
+    filename: GIMMS_LAI4g_V1.2_2000.nc
+    size: 9663622
+    sha256: "a9be84296137e66c8a1593b059807f412d0402205d34e68036b1c26f23146df6"
+  2001:
+    filename: GIMMS_LAI4g_V1.2_2001.nc
+    size: 9678998
+    sha256: "40ce90bad18bf49c8c460423bc00f5435df18c7d18a3fcc16c5c51a2e98149a2"
+  2002:
+    filename: GIMMS_LAI4g_V1.2_2002.nc
+    size: 9679833
+    sha256: "4d5e53ad7175e62b40bc78bd6e55b6841f537b8ef127545e8e663d714436c680"
+  2003:
+    filename: GIMMS_LAI4g_V1.2_2003.nc
+    size: 9676304
+    sha256: "f33a9ef249e090d7d77966be1eebd051ed1237e2139ae4cc307e327c6b715769"
+  2004:
+    filename: GIMMS_LAI4g_V1.2_2004.nc
+    size: 9667506
+    sha256: "0ec6e3a520e2ac98ff3a0c13779380774a49ee39d83b5f4ea98ce4b8839fee24"
+  2005:
+    filename: GIMMS_LAI4g_V1.2_2005.nc
+    size: 9666170
+    sha256: "5eeb5c971183a4991e0d5adbcf90a067aea3e556fad26bbf12b20d700017641b"
+  2006:
+    filename: GIMMS_LAI4g_V1.2_2006.nc
+    size: 9672116
+    sha256: "f00e892f41068c52e2778c08e668f8d6765f31e219e2853aaa69f16636d509a8"
+  2007:
+    filename: GIMMS_LAI4g_V1.2_2007.nc
+    size: 9664634
+    sha256: "57bffd9836f54334b3a39fa191782ee5e9bc5d9ba6865252e5f6b9033fd2afec"
+  2008:
+    filename: GIMMS_LAI4g_V1.2_2008.nc
+    size: 9672457
+    sha256: "2956559ac0790afac8de82541353a01d529b21a6ffba755c2e3928869ca85015"
+  2009:
+    filename: GIMMS_LAI4g_V1.2_2009.nc
+    size: 9665978
+    sha256: "8003913cbb4017f4eae791870274a78d9de3f3e30a13c470c870f5e4a22ed2ef"
+  2010:
+    filename: GIMMS_LAI4g_V1.2_2010.nc
+    size: 9665367
+    sha256: "e5347a636ed7d0e28dc836c011d4c9f88ec78507a4c44e0bcbd5d2b4abed9f47"
+  2011:
+    filename: GIMMS_LAI4g_V1.2_2011.nc
+    size: 9664947
+    sha256: "4b109715f5bfa83ed12e3e4238714d390192e15356ee7ab8d2020c8c9a3c24cf"
+  2012:
+    filename: GIMMS_LAI4g_V1.2_2012.nc
+    size: 9664861
+    sha256: "54be714eed1f99398b1d71613de06153a131f9c2ef334cf2b3f06e67f28d0a64"
+  2013:
+    filename: GIMMS_LAI4g_V1.2_2013.nc
+    size: 9664076
+    sha256: "2a099fb6103e3941aeae33e5b1f8ea86952647bbff0e4d49bba40e617637fefa"
+  2014:
+    filename: GIMMS_LAI4g_V1.2_2014.nc
+    size: 9672944
+    sha256: "5748cf6766366edd352f3454b883ee25668ba642687e7d08feb270958f34cdab"
+  2015:
+    filename: GIMMS_LAI4g_V1.2_2015.nc
+    size: 9674211
+    sha256: "6e95897bb7a3039aa01e9e30ca191b9929f9a5f5a103d5bc40f8962e7f1f9d03"
+  2016:
+    filename: GIMMS_LAI4g_V1.2_2016.nc
+    size: 9666650
+    sha256: "c6d7cbee320d3375f7ae61b807766243f624c3b4cb2b3bbe734da86297741156"
+  2017:
+    filename: GIMMS_LAI4g_V1.2_2017.nc
+    size: 9669244
+    sha256: "69ce829ec3d9540cb1b5bfa88c408d0554e94e6d41eb002e58026cdfd19fbdd1"
+  2018:
+    filename: GIMMS_LAI4g_V1.2_2018.nc
+    size: 9673632
+    sha256: "71fccbcc448f42e965f7d92380b205bcf4809cc6fb02713d37e34ed59cd27359"
+  2019:
+    filename: GIMMS_LAI4g_V1.2_2019.nc
+    size: 9673876
+    sha256: "f3a12b59a6fb0327511ec2d888f5fe527135f97f912b0bd294059be20aa93ea2"
+  2020:
+    filename: GIMMS_LAI4g_V1.2_2020.nc
+    size: 9664778
+    sha256: "3076c4233534c6cb25cb108579f222e3d0d17814fe7cdb52f6dcb81a418a38c6"

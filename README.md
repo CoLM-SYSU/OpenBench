@@ -655,6 +655,19 @@ Keep any other variables from the same dataset available locally.
 | Surface_Soil_Temperature | [YAML](docs/manual/zenodo/smap-l4-surface-soil-temperature.yaml) |
 | Root_Zone_Soil_Temperature | [YAML](docs/manual/zenodo/smap-l4-root-zone-soil-temperature.yaml) |
 
+For the other annual datasets, choose a manifest matching the evaluation
+variable and include it under the corresponding dataset key. Set
+`grid_res: 0.25` in the reference override for GIMMS LAI4g.
+
+| Dataset | Evaluation variable | Annual manifest |
+| --- | --- | --- |
+| ERA5LAND_LowRes | Surface_Wind_Speed | [1950–2022 YAML](docs/manual/zenodo/era5-land-wind-speed.yaml) |
+| FLUXCOM-X-BASE_LowRes | Gross_Primary_Productivity | [2001–2020 YAML](docs/manual/zenodo/fluxcom-x-base-gpp.yaml) |
+| FLUXCOM-X-BASE_LowRes | Net_Ecosystem_Exchange | [2001–2020 YAML](docs/manual/zenodo/fluxcom-x-base-nee.yaml) |
+| FLUXCOM-X-BASE_LowRes | Evapotranspiration | [2001–2020 YAML](docs/manual/zenodo/fluxcom-x-base-et.yaml) |
+| FLUXCOM-X-BASE_LowRes | Canopy_Transpiration | [2001–2020 YAML](docs/manual/zenodo/fluxcom-x-base-et-t.yaml) |
+| GIMMS_LAI4g_LowRes | Leaf_Area_Index | [1982–2020 YAML](docs/manual/zenodo/gimms-lai4g.yaml) |
+
 #### Additional single-file references
 
 Use the dataset name as the key under `reference.zenodo` and copy the record ID,
@@ -674,6 +687,13 @@ filename, size in bytes, and SHA-256 into the single-file configuration above.
 | GRAiCE_LowRes | Terrestrial_Water_Storage_Change | [24806843](https://doi.org/10.5281/zenodo.24806843) | `GRAiCE_twsc_ensmean.nc` | 107387338 | `2567ec04e365d210a40c31168460d496d8f27d6c8a49b07bcd23bf10381669f8` |
 | GRUN_ENSEMBLE_LowRes | Total_Runoff | [24807435](https://doi.org/10.5281/zenodo.24807435) | `G-RUN_ENSEMBLE_MMM.nc` | 356056475 | `6cc9282a3a777db332c8e414240c4fc8793b94b6140014055e131e7070ba857c` |
 | MODIS_LST_LowRes | Urban_Surface_Temperature | [24825248](https://doi.org/10.5281/zenodo.24825248) | `MODIS_LST_2003-2020.nc` | 42755143 | `a6a1025a35bc95255886835e7c16aa2a3416a6dbdc7635ea8d4461509e2ce65f` |
+| HSWUD_v8_MidRes | Domestic_Water_Withdrawal | [24826755](https://doi.org/10.5281/zenodo.24826755) | `HSWUD_v8_dom_mm_day.nc` | 222712644 | `54d6155f4701434b94777dd527b709122f1eaaec3c1be5c24bfba4fa4f610e3b` |
+| HSWUD_v8_MidRes | Thermoelectric_Water_Withdrawal | [24826755](https://doi.org/10.5281/zenodo.24826755) | `HSWUD_v8_ele_mm_day.nc` | 151012406 | `c0f7a30454c9c4b47cc3802519bc60fd74162b9e65c4e2036c879c5230ac5bea` |
+| HSWUD_v8_MidRes | Irrigation_Water_Withdrawal | [24826755](https://doi.org/10.5281/zenodo.24826755) | `HSWUD_v8_irr_mm_day.nc` | 107510388 | `c01da01335e5211217dc2d07491718dd152590057be76d4208f42396a7b14d39` |
+| HSWUD_v8_MidRes | Manufacturing_Water_Withdrawal | [24826755](https://doi.org/10.5281/zenodo.24826755) | `HSWUD_v8_manu_mm_day.nc` | 71179493 | `9f72c363d9ba8f9538813fcab7444b76b390358337c15482a1468a4bc7014a6a` |
+| Johnson_etal_2022_LowRes | Lake_Methane_Emission | [24827305](https://doi.org/10.5281/zenodo.24827305) | `Johnson_etal_2022_FCH4.nc` | 74324427 | `33e27755c3afcc49e91192f4ba7cee489c33f62ae302d94b4b33a5b94a1c99cf` |
+| Johnson_etal_2022_LowRes | Lake_Fraction | [24827305](https://doi.org/10.5281/zenodo.24827305) | `Johnson_etal_2022_lake_fraction.nc` | 99885872 | `57de3f97b82d41a739ac8d5b7a617b76b639f5b9d9744dfbac0d1bb37ff2689d` |
+| UpCH4_v0.4_WAD2M_LowRes | Wetland_Methane_Emission | [24827299](https://doi.org/10.5281/zenodo.24827299) | `UpCH4_v0p4_WAD2M_gridcell_mean.nc` | 129978081 | `f85ee59769c36fbc5bcf6ee1463a1ad19f19f3b5550a7cba4e48fc3a14918580` |
 | WAD2M_v2.0_LowRes | Wetland_Fraction | [24805472](https://doi.org/10.5281/zenodo.24805472) | `WAD2M_v2.0_fw.nc` | 148886152 | `67f99e61fc8d2cea10d15e4afcc7a603292dd9df948e59cdc210f97ab913a3d6` |
 | globsnow_v3_LowRes | Snow_Water_Equivalent | [24827041](https://doi.org/10.5281/zenodo.24827041) | `globsnow_v3_swe_monthly_lonlat_0.25deg.nc` | 18609112 | `8e8467af4495bd91ec932a27d3b19ecf88b717939a151b4fcc321fa12da6904d` |
 

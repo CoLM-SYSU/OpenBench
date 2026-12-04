@@ -1,0 +1,82 @@
+record_id: 24826713
+years:
+  2001:
+    filename: ET_2001_050_monthly.nc
+    size: 3575175
+    sha256: "709e0c93c9b7531bd52c8e315282d25f879320664c4d539f61ee20bab3b4282b"
+  2002:
+    filename: ET_2002_050_monthly.nc
+    size: 3574767
+    sha256: "1e7830e94f7980988169f7106468151ba4a4b3f0f0ecb4a25fdc3ba8b23e730e"
+  2003:
+    filename: ET_2003_050_monthly.nc
+    size: 3574849
+    sha256: "2cd9eaca227c4d0fec759fb4caff026011346e4556a0bc1c58562adc29f6ccb4"
+  2004:
+    filename: ET_2004_050_monthly.nc
+    size: 3575474
+    sha256: "e8dc1efbb1b9b7351e2f17b6543ce77e0c588e82d65f4850c5a981644eaf0efe"
+  2005:
+    filename: ET_2005_050_monthly.nc
+    size: 3575220
+    sha256: "fb5f478e6181efdcd40b6ff3eabcf5cdf5aa0b4fdbe524961a61f557572ad1af"
+  2006:
+    filename: ET_2006_050_monthly.nc
+    size: 3574983
+    sha256: "fc7f6810209fa431d80a75bed80c1cb6dfeaf757c57b45744638e13bef0a171c"
+  2007:
+    filename: ET_2007_050_monthly.nc
+    size: 3575379
+    sha256: "ff96908b8b49a75997685e3fbd77aa21275eda8e58bf379fc18664878bc2180e"
+  2008:
+    filename: ET_2008_050_monthly.nc
+    size: 3575219
+    sha256: "19874b9cff38cf583f48d01773006ae157aa03f76b788e55f56a503efc76a073"
+  2009:
+    filename: ET_2009_050_monthly.nc
+    size: 3575075
+    sha256: "7fd9cacf7032fe2312220d16f8469e754b9f085778eff9f23022c278dfba17b2"
+  2010:
+    filename: ET_2010_050_monthly.nc
+    size: 3574546
+    sha256: "b3571e664db5e024dad200185119212885712a04ec1cca0d7482384b05a78575"
+  2011:
+    filename: ET_2011_050_monthly.nc
+    size: 3575760
+    sha256: "19c0d785c65c652cc1b7ead180930983c3f38d16b95b68a145205ea16b7b1630"
+  2012:
+    filename: ET_2012_050_monthly.nc
+    size: 3577022
+    sha256: "cdf5fff050d0fe1ee99561a98f30830176786ac509404a1cbdfee078f877f886"
+  2013:
+    filename: ET_2013_050_monthly.nc
+    size: 3575241
+    sha256: "c0686861ef9fd2ef9ed3441770e953f27458ebf0039f37ba64c6d48e8c9b4dad"
+  2014:
+    filename: ET_2014_050_monthly.nc
+    size: 3577002
+    sha256: "7337317f0c4068f40eb31de631647b2df36e6270703d3bda6655f6158ae20af8"
+  2015:
+    filename: ET_2015_050_monthly.nc
+    size: 3577266
+    sha256: "46a2ef264d2fd70de77b3a1e0faa1b9b2ab11f391bf8b7ee99aee5318441ef85"
+  2016:
+    filename: ET_2016_050_monthly.nc
+    size: 3575834
+    sha256: "cf438bccc2fca73d7663b12749edf607eede60d5aceefcd7e096674ffb679a5b"
+  2017:
+    filename: ET_2017_050_monthly.nc
+    size: 3575535
+    sha256: "07e4f502e25c11444f7d8e1b816abf8806394349c61185ac94bce1e2f4d08fa3"
+  2018:
+    filename: ET_2018_050_monthly.nc
+    size: 3577315
+    sha256: "1816588122e18c30e863ac9980219a1871f6a16e3993375c5dc841a6f9c9a316"
+  2019:
+    filename: ET_2019_050_monthly.nc
+    size: 3576734
+    sha256: "fc2d3bffd208b39767ea3291ad6f35e53149717a9757b33b80eef650a1e8e796"
+  2020:
+    filename: ET_2020_050_monthly.nc
+    size: 3576134
+    sha256: "27ffd41aa39c6b599924895e8346f1bafeb0038f1ee18d3cd9760677287544a1"

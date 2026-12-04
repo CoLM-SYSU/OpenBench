@@ -1,0 +1,82 @@
+record_id: 24826713
+years:
+  2001:
+    filename: NEE_2001_050_monthly.nc
+    size: 3547825
+    sha256: "e59c4ab09e35884ba4fa20865b675a9d016bf90f40a784bc103168ad213a74b4"
+  2002:
+    filename: NEE_2002_050_monthly.nc
+    size: 3545930
+    sha256: "d820bae17191d515222556f25699251675d97badd7e65c76b40a8d10a9416487"
+  2003:
+    filename: NEE_2003_050_monthly.nc
+    size: 3547670
+    sha256: "8f6dd3b5c9180aac104554f8dda243e767410be3d1a73cf27e4c676aa190bde2"
+  2004:
+    filename: NEE_2004_050_monthly.nc
+    size: 3545791
+    sha256: "aec542fa78ad74a7522bbe4ebbe2a45e2e00ab25079aae96603744cf46728a88"
+  2005:
+    filename: NEE_2005_050_monthly.nc
+    size: 3545653
+    sha256: "85bd0fdef15b151d5c64e6b3620898e6c9bd13dec9b697a8c54db0410de27c54"
+  2006:
+    filename: NEE_2006_050_monthly.nc
+    size: 3545525
+    sha256: "6690f619cdfa269a0cf9463f0512a4f89b800af42d64ef4f645ebc49f6c3ac9b"
+  2007:
+    filename: NEE_2007_050_monthly.nc
+    size: 3546698
+    sha256: "da5dc8e4043b5a68009579bfab8268b65136c2306e975d8e554f40d573e1168b"
+  2008:
+    filename: NEE_2008_050_monthly.nc
+    size: 3546817
+    sha256: "f8e8c9e1959e51f8d6bf2984619c4feb5dc5be0b26dfc067a24b73beb3eb76ef"
+  2009:
+    filename: NEE_2009_050_monthly.nc
+    size: 3546553
+    sha256: "53bf897caa9a61aa919c422dc4880e3a79c8e60603ea6a6eee7528a76abcfe6e"
+  2010:
+    filename: NEE_2010_050_monthly.nc
+    size: 3544432
+    sha256: "58a5fa416668007037ddf162c3babfbb856662bcedbd4cc8e246db11f816299c"
+  2011:
+    filename: NEE_2011_050_monthly.nc
+    size: 3547974
+    sha256: "2891a94c7b21d1b29a73bd2027ef4085ed0e5a0d335c44ddbc45d3997c6d19e7"
+  2012:
+    filename: NEE_2012_050_monthly.nc
+    size: 3546375
+    sha256: "f132cafcc09b164c1223115a9ad6a51c1ff29b1fc2633ad8fefeb8ffcd0defb2"
+  2013:
+    filename: NEE_2013_050_monthly.nc
+    size: 3546534
+    sha256: "aef140bddbb2fdc204639622e7977667109128ea3fef2fda089a2e7879de3a18"
+  2014:
+    filename: NEE_2014_050_monthly.nc
+    size: 3547556
+    sha256: "60015c1d041fbccb7e14e7a869ffce6eaf0b3883bea76628869ebf05cb4d2a41"
+  2015:
+    filename: NEE_2015_050_monthly.nc
+    size: 3549087
+    sha256: "04afa208885b672998f7c24c3eb62e692aad4b85817c99ca6809ec0f739a65b7"
+  2016:
+    filename: NEE_2016_050_monthly.nc
+    size: 3548109
+    sha256: "bea07c6cdda39449e884f363879e253840c65b13d661c5984b2f0eb502da6a57"
+  2017:
+    filename: NEE_2017_050_monthly.nc
+    size: 3547475
+    sha256: "a1410600787f7047b9cfd259078d533caeea2d8a26fc6bc554a922defecdbcac"
+  2018:
+    filename: NEE_2018_050_monthly.nc
+    size: 3547967
+    sha256: "328a0d6246636d59b7ba04f47c9c5e84775355ea46f81163737ed9d4dcc7cfb9"
+  2019:
+    filename: NEE_2019_050_monthly.nc
+    size: 3548339
+    sha256: "f4a825abf4d66cee230cc028889be354ce7506bc0c77e5dad36ce65b4a5a3ade"
+  2020:
+    filename: NEE_2020_050_monthly.nc
+    size: 3550729
+    sha256: "2fdafcacc9ac1626e55353405d6b38a2b796b689d9e5344c4c0a08693be12024"
