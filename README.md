@@ -676,14 +676,23 @@ filename, size in bytes, and SHA-256 into the single-file configuration above.
 | Dataset | Evaluation variable | Record ID | Filename | Size (bytes) | SHA-256 |
 | --- | --- | --- | --- | ---: | --- |
 | AH4GUC_LowRes | Urban_Anthropogenic_Heat_Flux | [24805701](https://doi.org/10.5281/zenodo.24805701) | `AH4GUC_2010_monmean_settime.nc` | 1295285 | `262b8c74f2900667ca662f40007a407b19af59cf0e9079bbdf01ae7295ddf013` |
+| CERES_EBAF_Ed4.2_LowRes | Net_Radiation | [24829497](https://doi.org/10.5281/zenodo.24829497) | `CERES_EBAF_Ed4.2_land_sfc_net_tot_all_mon.nc` | 15646383 | `facc7b548976de3a39adbcf2bc51e5251810ffa3a46d5c0558a05eebf43d78df` |
+| CERES_EBAF_Ed4.2_LowRes | Surface_Downward_LW_Radiation | [24829497](https://doi.org/10.5281/zenodo.24829497) | `CERES_EBAF_Ed4.2_land_sfc_lw_down_all_mon.nc` | 15173067 | `a550b1901f77c5eebf8ee99fb25015edcd3a1f0834436afcc818e9fbd08f7b87` |
+| CERES_EBAF_Ed4.2_LowRes | Surface_Downward_SW_Radiation | [24829497](https://doi.org/10.5281/zenodo.24829497) | `CERES_EBAF_Ed4.2_land_sfc_sw_down_all_mon.nc` | 15233404 | `deb3185a0eb0dd3425c432d92bca477cf393af82ed0b0124058b07cf2b5ff361` |
+| CERES_EBAF_Ed4.2_LowRes | Surface_Net_LW_Radiation | [24829497](https://doi.org/10.5281/zenodo.24829497) | `CERES_EBAF_Ed4.2_land_sfc_net_lw_all_mon.nc` | 15617552 | `7f2ce65693b7d234f1d29ffdacf5c1e480f55a2cf87d31805406f3257c8af306` |
+| CERES_EBAF_Ed4.2_LowRes | Surface_Net_SW_Radiation | [24829497](https://doi.org/10.5281/zenodo.24829497) | `CERES_EBAF_Ed4.2_land_sfc_net_sw_all_mon.nc` | 15294381 | `ee7203a13b80c3843ff0480402d23c821a53abf734f15c2c08ac5f725791a5d7` |
+| CERES_EBAF_Ed4.2_LowRes | Surface_Upward_LW_Radiation | [24829497](https://doi.org/10.5281/zenodo.24829497) | `CERES_EBAF_Ed4.2_land_sfc_lw_up_all_mon.nc` | 15190794 | `dc275ca0c429644a32980ecb95d34beaa53592a0982f013c7da4e39ac7f14b01` |
+| CERES_EBAF_Ed4.2_LowRes | Surface_Upward_SW_Radiation | [24829497](https://doi.org/10.5281/zenodo.24829497) | `CERES_EBAF_Ed4.2_land_sfc_sw_up_all_mon.nc` | 15559598 | `69d2dd25a0b2c5b5f7b9664df1635f0698fc619f161eb77334d0e5e9adcb3533` |
 | GCP-CLASSIC-GSWP3_LowRes | Wetland_Methane_Emission | [24805679](https://doi.org/10.5281/zenodo.24805679) | `GCP-CLASSIC-GSWP3_FCH4.nc` | 6443304 | `c956d1892b18d05f87f5d7f4ac5a83dabc6c2ccffaf27dfb6027ce3eca6dc47b` |
 | GCP-CLASSIC-GSWP3_LowRes | Wetland_Fraction | [24805679](https://doi.org/10.5281/zenodo.24805679) | `GCP-CLASSIC-GSWP3_fw.nc` | 6442415 | `f9e3b486c83c2a08eeb9234c7c60f649ab0f70f51be75fa65af682186e83d858` |
 | GCP-Ensemble_LowRes | Wetland_Methane_Emission | [24817454](https://doi.org/10.5281/zenodo.24817454) | `GCP-Ensemble_FCH4.nc` | 64212203 | `40cf88564e3f0e6fd2bea2db7a126a060ae45ea864a535a9ea8b7ddd2938e72f` |
 | GCP-Ensemble_LowRes | Wetland_Fraction | [24817454](https://doi.org/10.5281/zenodo.24817454) | `GCP-Ensemble_fw.nc` | 63038616 | `d23ceb411b196109b5e5f670206460d9c57eb03adb63042164554d25bfb13068` |
 | GIEMS-MC_v1.1_LowRes | Wetland_Fraction | [24806924](https://doi.org/10.5281/zenodo.24806924) | `GIEMS-MC_v1.1_fw.nc` | 158366367 | `464df2ae924564b42fd468585491c57fca6de5e9d0046396615a1a70bb894fb0` |
+| GLDAS-2.2_LowRes | Ground_Heat | [24829586](https://doi.org/10.5281/zenodo.24829586) | `GLDAS_CLSM025_DA1_D.G_monmean.nc` | 248578383 | `8007f081775dff2ee73bc2a769dfdc545090d0188c86a65a643034326827ea76` |
 | GLWD_v2.0_LowRes | Rice_Area_Fraction | [24806466](https://doi.org/10.5281/zenodo.24806466) | `GLWD_v2.0_rice_fraction.nc` | 38022208 | `8943417c781bec449483cdcbe532cd06105b0bcaf7176a6e9f750beb69ecd9b1` |
 | GLWD_v2.0_LowRes | Lake_Fraction | [24807338](https://doi.org/10.5281/zenodo.24807338) | `GLWD_v2.0_lake_fraction.nc` | 144766384 | `ac40d94034103243fe7d93ef85f6a1532aa0976b7778dd2282b62b29bf1e2946` |
 | GLWD_v2.0_LowRes | Wetland_Fraction | [24807338](https://doi.org/10.5281/zenodo.24807338) | `GLWD_v2.0_wetland_fraction.nc` | 232707580 | `5a9d784668d67a4d506216516e2277cf9dae053b2ad7a2482edf13f5017987fc` |
+| GPCC_LowRes | Precipitation | [24827100](https://doi.org/10.5281/zenodo.24827100) | `precip.mon.total.0.5x0.5.v2022_mm_day.nc` | 387404733 | `10986a3d61ecd5c019e5469bd1155a5f1a1913ae27ea7ff39d8395b731e958c9` |
 | GRAiCE_LowRes | Terrestrial_Water_Storage_Change | [24806843](https://doi.org/10.5281/zenodo.24806843) | `GRAiCE_twsc_ensmean.nc` | 107387338 | `2567ec04e365d210a40c31168460d496d8f27d6c8a49b07bcd23bf10381669f8` |
 | GRUN_ENSEMBLE_LowRes | Total_Runoff | [24807435](https://doi.org/10.5281/zenodo.24807435) | `G-RUN_ENSEMBLE_MMM.nc` | 356056475 | `6cc9282a3a777db332c8e414240c4fc8793b94b6140014055e131e7070ba857c` |
 | MODIS_LST_LowRes | Urban_Surface_Temperature | [24825248](https://doi.org/10.5281/zenodo.24825248) | `MODIS_LST_2003-2020.nc` | 42755143 | `a6a1025a35bc95255886835e7c16aa2a3416a6dbdc7635ea8d4461509e2ce65f` |
@@ -697,12 +706,14 @@ filename, size in bytes, and SHA-256 into the single-file configuration above.
 | WAD2M_v2.0_LowRes | Wetland_Fraction | [24805472](https://doi.org/10.5281/zenodo.24805472) | `WAD2M_v2.0_fw.nc` | 148886152 | `67f99e61fc8d2cea10d15e4afcc7a603292dd9df948e59cdc210f97ab913a3d6` |
 | globsnow_v3_LowRes | Snow_Water_Equivalent | [24827041](https://doi.org/10.5281/zenodo.24827041) | `globsnow_v3_swe_monthly_lonlat_0.25deg.nc` | 18609112 | `8e8467af4495bd91ec932a27d3b19ecf88b717939a151b4fcc321fa12da6904d` |
 
-For GlobSnow, set `grid_res: 0.25` in the source's reference override.
-The monthly data cover February through May of each year from 1979 to 2018.
+Set `grid_res: 1.0` in the reference override for CERES EBAF Edition 4.2.
+Its monthly files cover March 2000 through May 2024. Set `grid_res: 0.25`
+for GLDAS-2.2 ground heat and GlobSnow. GlobSnow covers February through
+May of each year from 1979 to 2018.
 
 The single-file configuration supports one download per dataset in each run.
-If an evaluation uses multiple variables from the same GCP or GLWD dataset,
-pin one missing file and make the remaining files available locally.
+When an evaluation uses multiple variables from one dataset, pin one
+missing file and make the remaining files available locally.
 The [GCP model file list](docs/manual/gcp-models-zenodo.md) includes the
 download metadata for 21 additional model and forcing combinations.
 
