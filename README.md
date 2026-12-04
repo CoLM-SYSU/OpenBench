@@ -633,6 +633,8 @@ filename, size in bytes, and SHA-256 into the single-file configuration above.
 | AH4GUC_LowRes | Urban_Anthropogenic_Heat_Flux | [24805701](https://doi.org/10.5281/zenodo.24805701) | `AH4GUC_2010_monmean_settime.nc` | 1295285 | `262b8c74f2900667ca662f40007a407b19af59cf0e9079bbdf01ae7295ddf013` |
 | GCP-CLASSIC-GSWP3_LowRes | Wetland_Methane_Emission | [24805679](https://doi.org/10.5281/zenodo.24805679) | `GCP-CLASSIC-GSWP3_FCH4.nc` | 6443304 | `c956d1892b18d05f87f5d7f4ac5a83dabc6c2ccffaf27dfb6027ce3eca6dc47b` |
 | GCP-CLASSIC-GSWP3_LowRes | Wetland_Fraction | [24805679](https://doi.org/10.5281/zenodo.24805679) | `GCP-CLASSIC-GSWP3_fw.nc` | 6442415 | `f9e3b486c83c2a08eeb9234c7c60f649ab0f70f51be75fa65af682186e83d858` |
+| GCP-Ensemble_LowRes | Wetland_Methane_Emission | [24817454](https://doi.org/10.5281/zenodo.24817454) | `GCP-Ensemble_FCH4.nc` | 64212203 | `40cf88564e3f0e6fd2bea2db7a126a060ae45ea864a535a9ea8b7ddd2938e72f` |
+| GCP-Ensemble_LowRes | Wetland_Fraction | [24817454](https://doi.org/10.5281/zenodo.24817454) | `GCP-Ensemble_fw.nc` | 63038616 | `d23ceb411b196109b5e5f670206460d9c57eb03adb63042164554d25bfb13068` |
 | GIEMS-MC_v1.1_LowRes | Wetland_Fraction | [24806924](https://doi.org/10.5281/zenodo.24806924) | `GIEMS-MC_v1.1_fw.nc` | 158366367 | `464df2ae924564b42fd468585491c57fca6de5e9d0046396615a1a70bb894fb0` |
 | GLWD_v2.0_LowRes | Rice_Area_Fraction | [24806466](https://doi.org/10.5281/zenodo.24806466) | `GLWD_v2.0_rice_fraction.nc` | 38022208 | `8943417c781bec449483cdcbe532cd06105b0bcaf7176a6e9f750beb69ecd9b1` |
 | GLWD_v2.0_LowRes | Lake_Fraction | [24807338](https://doi.org/10.5281/zenodo.24807338) | `GLWD_v2.0_lake_fraction.nc` | 144766384 | `ac40d94034103243fe7d93ef85f6a1532aa0976b7778dd2282b62b29bf1e2946` |
