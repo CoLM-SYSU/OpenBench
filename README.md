@@ -667,6 +667,8 @@ filename, size in bytes, and SHA-256 into the single-file configuration above.
 The single-file configuration supports one download per dataset in each run.
 If an evaluation uses multiple variables from the same GCP or GLWD dataset,
 pin one missing file and make the remaining files available locally.
+The [GCP model file list](docs/manual/gcp-models-zenodo.md) includes the
+download metadata for 21 additional model and forcing combinations.
 
 ## Model Profiles
 
