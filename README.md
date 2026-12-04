@@ -623,6 +623,26 @@ Only missing files needed for the configured evaluation period are fetched.
 A missing year must be covered by the selected record or already available
 locally. Check and dry-run show the planned paths without downloading them.
 
+For precipitation, the [annual GPCP v3.2 dataset](https://doi.org/10.5281/zenodo.24824611)
+covers 1983–2023 on the original 0.5° monthly grid. Download the
+[GPCP manifest](docs/manual/gpcpv32-zenodo.yaml) next to the project YAML and
+include it under the registered dataset name. The annual directory can coexist
+with the original monthly files.
+
+```yaml
+reference:
+  data_root: /path/to/Reference/Grid/LowRes
+  Precipitation: GPCPv3.2_LowRes
+  overrides:
+    GPCPv3.2_LowRes:
+      variables:
+        Precipitation:
+          sub_dir: Water/Precipitation/GPCPv3.2/annual
+          suffix: _V3.2
+  zenodo:
+    GPCPv3.2_LowRes: !include gpcpv32-zenodo.yaml
+```
+
 #### Additional single-file references
 
 Use the dataset name as the key under `reference.zenodo` and copy the record ID,
@@ -641,6 +661,7 @@ filename, size in bytes, and SHA-256 into the single-file configuration above.
 | GLWD_v2.0_LowRes | Wetland_Fraction | [24807338](https://doi.org/10.5281/zenodo.24807338) | `GLWD_v2.0_wetland_fraction.nc` | 232707580 | `5a9d784668d67a4d506216516e2277cf9dae053b2ad7a2482edf13f5017987fc` |
 | GRAiCE_LowRes | Terrestrial_Water_Storage_Change | [24806843](https://doi.org/10.5281/zenodo.24806843) | `GRAiCE_twsc_ensmean.nc` | 107387338 | `2567ec04e365d210a40c31168460d496d8f27d6c8a49b07bcd23bf10381669f8` |
 | GRUN_ENSEMBLE_LowRes | Total_Runoff | [24807435](https://doi.org/10.5281/zenodo.24807435) | `G-RUN_ENSEMBLE_MMM.nc` | 356056475 | `6cc9282a3a777db332c8e414240c4fc8793b94b6140014055e131e7070ba857c` |
+| MODIS_LST_LowRes | Urban_Surface_Temperature | [24825248](https://doi.org/10.5281/zenodo.24825248) | `MODIS_LST_2003-2020.nc` | 42755143 | `a6a1025a35bc95255886835e7c16aa2a3416a6dbdc7635ea8d4461509e2ce65f` |
 | WAD2M_v2.0_LowRes | Wetland_Fraction | [24805472](https://doi.org/10.5281/zenodo.24805472) | `WAD2M_v2.0_fw.nc` | 148886152 | `67f99e61fc8d2cea10d15e4afcc7a603292dd9df948e59cdc210f97ab913a3d6` |
 
 The single-file configuration supports one download per dataset in each run.

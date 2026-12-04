@@ -1,0 +1,166 @@
+record_id: 24824611
+years:
+  1983:
+    filename: GPCPMON_L3_1983_V3.2.nc
+    size: 9546250
+    sha256: "3895b87224da5e19f3087e41fee9ba2c1a91c551bf6a9485e79c0f464d4cde85"
+  1984:
+    filename: GPCPMON_L3_1984_V3.2.nc
+    size: 9546447
+    sha256: "abb2540690ab82e02bf15fdc073cccbe5d16c07c772aa4d7d427ff108c58f5e3"
+  1985:
+    filename: GPCPMON_L3_1985_V3.2.nc
+    size: 9558550
+    sha256: "53f4b561ae5f0e5d3baa1285699eaa9b017f57bc2f13fc97d7d14eab76ea4e74"
+  1986:
+    filename: GPCPMON_L3_1986_V3.2.nc
+    size: 9588442
+    sha256: "7992d8cc69cbf1978b10de9db728532a03c883906ff24840e133c6af900bfa8f"
+  1987:
+    filename: GPCPMON_L3_1987_V3.2.nc
+    size: 9567806
+    sha256: "e06a0939878d268ff2b6ff5b27e5fd733a3b4abccac98df0345ea9356449a729"
+  1988:
+    filename: GPCPMON_L3_1988_V3.2.nc
+    size: 9549245
+    sha256: "88fbc69a79389bfec275f7f6e36db4f4b076b600fd70fcf0b5ce9b0b6512200f"
+  1989:
+    filename: GPCPMON_L3_1989_V3.2.nc
+    size: 9580677
+    sha256: "343ddd023973f00de9243bdb7c7f0367cccac85d95c9da4d32e333f273f08e5f"
+  1990:
+    filename: GPCPMON_L3_1990_V3.2.nc
+    size: 9571956
+    sha256: "cd205d14347b679648599ef6cb64ec9a28a7f03bf0539222116d96fde57fa232"
+  1991:
+    filename: GPCPMON_L3_1991_V3.2.nc
+    size: 9577926
+    sha256: "a81ea590ca3b4683679cb7bea5b5d427893cfd818e74df32774f8bce0afa7308"
+  1992:
+    filename: GPCPMON_L3_1992_V3.2.nc
+    size: 9608608
+    sha256: "d454c083b032a6af15c2f7236e316c280224c8d5d7653046686872e32c78cc7a"
+  1993:
+    filename: GPCPMON_L3_1993_V3.2.nc
+    size: 9607579
+    sha256: "2b86ca76c08cd00c4f92178028ff7bb9fa5e60c12e3bb36137180366267a6d19"
+  1994:
+    filename: GPCPMON_L3_1994_V3.2.nc
+    size: 9599836
+    sha256: "ddcf5a08f158e3d6990d59f3f371496aa7ef20f1a4a03411bb3a544f0114811f"
+  1995:
+    filename: GPCPMON_L3_1995_V3.2.nc
+    size: 9611928
+    sha256: "18cc96f00b673d12da751ea82d5d3121e29165c637909fff6e5322ce00e9045c"
+  1996:
+    filename: GPCPMON_L3_1996_V3.2.nc
+    size: 9608898
+    sha256: "9e148a246d57379c1e16cbc42098a53f79f23619895268784b2c50defd97c483"
+  1997:
+    filename: GPCPMON_L3_1997_V3.2.nc
+    size: 9630255
+    sha256: "15c07a06da62735cf3ec064b6037e029339fabb14349aaf6dd605d2cd89908fb"
+  1998:
+    filename: GPCPMON_L3_1998_V3.2.nc
+    size: 9602974
+    sha256: "077042686d48d96bca9c7d89fb179605dd01deb9e1da6addfd01a9e66fd886d8"
+  1999:
+    filename: GPCPMON_L3_1999_V3.2.nc
+    size: 9594285
+    sha256: "0179b6e8fb54f712e58970edf00c21b6b18623b9b40ed22950bc9122d604c00b"
+  2000:
+    filename: GPCPMON_L3_2000_V3.2.nc
+    size: 9533963
+    sha256: "a686ffd923e5a99a06234d6cad2ce54384119264f5c352b0801bc6b64948f457"
+  2001:
+    filename: GPCPMON_L3_2001_V3.2.nc
+    size: 9555558
+    sha256: "4f5feb0aa9df1bebc0cdff2ea9c52c2d086e01fe8de642dca4e2eca69fb95fd2"
+  2002:
+    filename: GPCPMON_L3_2002_V3.2.nc
+    size: 9550307
+    sha256: "4c31cf0901c626b0d120617705681e707232abb609f2d16a873f5f308966ca7e"
+  2003:
+    filename: GPCPMON_L3_2003_V3.2.nc
+    size: 9421901
+    sha256: "6a704855bb8e045e4cbea62727f81f4dddf67d0b1fdd3b8b33eddce31d8135e8"
+  2004:
+    filename: GPCPMON_L3_2004_V3.2.nc
+    size: 9443572
+    sha256: "6e142dd791e52b790347f0741953378e8b552ab1812699ed569a8ff9cd8b747d"
+  2005:
+    filename: GPCPMON_L3_2005_V3.2.nc
+    size: 9434194
+    sha256: "7ed75656300215a875a530d681965df813ae05c56b3b9bb0121e3993e8153880"
+  2006:
+    filename: GPCPMON_L3_2006_V3.2.nc
+    size: 9445642
+    sha256: "1b334b8cdca202ad110a345870908e4d752c84cea786df0a271fb7ef0161d240"
+  2007:
+    filename: GPCPMON_L3_2007_V3.2.nc
+    size: 9432467
+    sha256: "fe31e3bcd726db37da50d3a8aee38ca18453eb585b71d1c0101cfed065de1531"
+  2008:
+    filename: GPCPMON_L3_2008_V3.2.nc
+    size: 9444962
+    sha256: "571bf14bace8ec361cffc8b61c38e6826cfc74c284d27f62bc8cb3c5fc45f814"
+  2009:
+    filename: GPCPMON_L3_2009_V3.2.nc
+    size: 9434393
+    sha256: "98803333f5b4daed551e7b49cf131bde1095b233a15f892de6ee5ad352adf3a0"
+  2010:
+    filename: GPCPMON_L3_2010_V3.2.nc
+    size: 9401022
+    sha256: "1abbedfafdeb3e152c5524bdc985bac56fb3720593b7059563b5b00347064bcf"
+  2011:
+    filename: GPCPMON_L3_2011_V3.2.nc
+    size: 9399883
+    sha256: "e5bfa67ed0ce65f89d5e1086bb5883e32eccddd6ff30c8f25f3c1fc97b28290f"
+  2012:
+    filename: GPCPMON_L3_2012_V3.2.nc
+    size: 9442071
+    sha256: "9658399e6eec875d105e11341582957cd094533886db2b08c17f706f6128b2af"
+  2013:
+    filename: GPCPMON_L3_2013_V3.2.nc
+    size: 9425182
+    sha256: "4cd6a5b200aefae62353b78db10dc65b69bc60569a07621a94c2b0cd1bb7d534"
+  2014:
+    filename: GPCPMON_L3_2014_V3.2.nc
+    size: 9428183
+    sha256: "5b7b3c2217d48e41f24c79bedd9e4f5a9c4eccb718a4e50163c1dc0cd8490175"
+  2015:
+    filename: GPCPMON_L3_2015_V3.2.nc
+    size: 9462094
+    sha256: "008ea2f8bfccb986675fdd521e72410fe43bd388ef06329e5a1870a21b19a1f9"
+  2016:
+    filename: GPCPMON_L3_2016_V3.2.nc
+    size: 9435274
+    sha256: "81654c6500e05d82118690691d6f1b8e27c5f8b35e96deddab6c05a4f79bf501"
+  2017:
+    filename: GPCPMON_L3_2017_V3.2.nc
+    size: 9424106
+    sha256: "56d9729c39dceffc51bf843328a7fb2c67d1494f85366380d3843b0c5c2f74e6"
+  2018:
+    filename: GPCPMON_L3_2018_V3.2.nc
+    size: 9430480
+    sha256: "83cdce54fc0a0960ac925997f1904e2c89d073a60f3f888ddba210b5829c495b"
+  2019:
+    filename: GPCPMON_L3_2019_V3.2.nc
+    size: 9438884
+    sha256: "6300833a5d10d39c7b716e05fa7b27806d37cb85297c678abdc9e1d0a3ac52cd"
+  2020:
+    filename: GPCPMON_L3_2020_V3.2.nc
+    size: 9424649
+    sha256: "e206b2232d99c953f03e4cd489ba1b789df2f9e90688fe55f74da9ebdbe5cdde"
+  2021:
+    filename: GPCPMON_L3_2021_V3.2.nc
+    size: 9415231
+    sha256: "28a3015a384cd213e540c7b86f583f010b577fb687e109b55fc46f6975e53580"
+  2022:
+    filename: GPCPMON_L3_2022_V3.2.nc
+    size: 9386060
+    sha256: "28851261d9978b54bd8394c2cd8eeefd594e1d2e2d671eadac9a06558bbf04d9"
+  2023:
+    filename: GPCPMON_L3_2023_V3.2.nc
+    size: 9431273
+    sha256: "e02eea1ce8fee808eaeb2466ebb07b926a2047513ae47a36905f8601e53e4d1d"
