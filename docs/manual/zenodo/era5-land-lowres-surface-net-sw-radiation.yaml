@@ -1,0 +1,206 @@
+record_id: 24829173
+years:
+  1970:
+    filename: ERA5LAND_1970_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13456851
+    sha256: 582284d1c5858df5531dc27d71ef1e17acdd5fae894a233b670c8dcf206cba37
+  1971:
+    filename: ERA5LAND_1971_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13462884
+    sha256: b9330965223eb0946ceaa8995381d7eca98c489584c8f82ea084358a743775db
+  1972:
+    filename: ERA5LAND_1972_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13454980
+    sha256: 3110e739f4310f9a92f7e055c9c598f7c6c1861e5bd698e92390637da32fae00
+  1973:
+    filename: ERA5LAND_1973_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13468137
+    sha256: 291398e480b21245159aaca5b2b30b8b417c22a21afefb863254c15073a7ab64
+  1974:
+    filename: ERA5LAND_1974_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13467923
+    sha256: c5ac2482bd6105ee30d0a956107d2451b0ee928c8d8add673ea3e44dab720ebe
+  1975:
+    filename: ERA5LAND_1975_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13462900
+    sha256: 9b6847e3210458d822b42eef98e1ca0f31e24e97247f289294b433089cf7afea
+  1976:
+    filename: ERA5LAND_1976_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13472548
+    sha256: 79e3a7b8aac6c887742dc4c660f5ce479dc456c01a6c2090e0ce044ba442a1a9
+  1977:
+    filename: ERA5LAND_1977_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13481018
+    sha256: 201515efb99bdf96ccf53174549c0c9500d7ab6078315f781835041c6bca2d64
+  1978:
+    filename: ERA5LAND_1978_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13480741
+    sha256: e3a5f5da387eac254c91a12f56835a184196b64234181a470de91cb1824a3df5
+  1979:
+    filename: ERA5LAND_1979_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13472720
+    sha256: 55bfa4e80565a2744958a86483a192d4636beab5467ba5048a1e837887e23d30
+  1980:
+    filename: ERA5LAND_1980_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13472645
+    sha256: a0e6760995376258d8f5ed72bb1cb0eab2e43a56cfb6af20d9c5c9452e05dc3c
+  1981:
+    filename: ERA5LAND_1981_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13466546
+    sha256: 1d2eedf5b3f642ef07adf108f160a16197feefc4d2f79c465cba7409fd21c54a
+  1982:
+    filename: ERA5LAND_1982_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13474731
+    sha256: 9143ee7da3652d830f3c2bebf5611ef678fed01e9c68558fc664f090d6e976c9
+  1983:
+    filename: ERA5LAND_1983_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13469648
+    sha256: 529adc92056259a5bc95a3a22f0c364a398cb04ddf88d3e24a203fad8827584a
+  1984:
+    filename: ERA5LAND_1984_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13471730
+    sha256: 75f49cabbf1032c6df405d1ad5147f7f89472881838b811baf358043abe84c5f
+  1985:
+    filename: ERA5LAND_1985_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13466691
+    sha256: 6eb476b90a00c7f217d42840b854bda17d8384f43888cf4041e9d142abca0db8
+  1986:
+    filename: ERA5LAND_1986_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13468409
+    sha256: 64b1d69854147c3a75874abee232528290f0b7800abb95383a723ccaba08c94c
+  1987:
+    filename: ERA5LAND_1987_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13470434
+    sha256: 313521d9982f5e2098c31aef23275cfd4a5e5730889681cebf551e563b4651d2
+  1988:
+    filename: ERA5LAND_1988_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13475318
+    sha256: 38914a48d2b2454ccb1eb2f75428f1fc6405398b05ac5a74c087f350a5cf1cc5
+  1989:
+    filename: ERA5LAND_1989_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13477715
+    sha256: ab4e4b5460c0ccf599077010e827efaeb78dae33d221ac68bba8645be694717c
+  1990:
+    filename: ERA5LAND_1990_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13453989
+    sha256: d5877d0d5004d94e0fe5f1adf71cdf6f170b77f5c4ffd8a69c80f1f4c61a20f2
+  1991:
+    filename: ERA5LAND_1991_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13458500
+    sha256: fa0bff3ffed7df696b86ef3faae39a97af7267813b64037abb5ede70b6a68c48
+  1992:
+    filename: ERA5LAND_1992_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13442107
+    sha256: 07ff734efe4e68b49fe23c1446da704e71dff97b12a12cb1e87e69da272f233e
+  1993:
+    filename: ERA5LAND_1993_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13468381
+    sha256: ec8f7ae45642c18f96711591ff151c96b8c6b2c020e88871ce27c75f9b7bd60b
+  1994:
+    filename: ERA5LAND_1994_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13460250
+    sha256: 8302ad55fce041e71e8b0b43cccfb2cc0ac6817aa0bc47a0ee605a9e2609750e
+  1995:
+    filename: ERA5LAND_1995_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13457212
+    sha256: 842c96d05f493870194899057bcfc6e02937c06eb9ff5521c08bcefa47536716
+  1996:
+    filename: ERA5LAND_1996_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13469862
+    sha256: 1aab91b38399612053b5584c2ca0f46aa20a2ae844b0022739f944d13449f617
+  1997:
+    filename: ERA5LAND_1997_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13464516
+    sha256: c0ffa4aa1c503ff29ca59fdbd26f90345448a5e503dd9da4ec2c9a6d6fbc8e2f
+  1998:
+    filename: ERA5LAND_1998_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13480246
+    sha256: 7c7a3c9a67829f097e2b4e2dda549ba4089091a5232f03e79a6398601a247247
+  1999:
+    filename: ERA5LAND_1999_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13469176
+    sha256: 1efdb17aff13139544db732ba0fbe0db11b2333150c87ec767a067335c51ad53
+  2000:
+    filename: ERA5LAND_2000_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13471034
+    sha256: 8119e4d5537b9a63b6d3e0504e2214a4bc45283e5285e88ac182cd96ba2ee11c
+  2001:
+    filename: ERA5LAND_2001_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13468495
+    sha256: 994e23b15ff3d007a56fad8aabf49ba9bdf2eb575fae2d3bcd4630fcaab0c20e
+  2002:
+    filename: ERA5LAND_2002_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13463701
+    sha256: 3e01d29e3bcbdc5f25a8acebafb724f08d23eba66877964e1a8ac66997d76ad4
+  2003:
+    filename: ERA5LAND_2003_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13458516
+    sha256: 1f6179a8b42abe2ca1f3001ad0f202ae12578667bb3c8cb863e3c0332e0c1903
+  2004:
+    filename: ERA5LAND_2004_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13461433
+    sha256: 323ba189f6f0f2f90dd7e9dbb559774a3f06e4dc7546e21ea39e786367095086
+  2005:
+    filename: ERA5LAND_2005_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13439032
+    sha256: adb1982bb751e89799d0bf14a3454b1b1ee4ba6e78dc2dc37dd6dc879831d078
+  2006:
+    filename: ERA5LAND_2006_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13462425
+    sha256: f0b0d4a0e9db7b66cc7789ab0e3125e6f438ac86ebb15b02062c15268396e516
+  2007:
+    filename: ERA5LAND_2007_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13462454
+    sha256: 91e1746964eb0febffc79d910ac312f253a455c0d35f25c5b597f10bd4945783
+  2008:
+    filename: ERA5LAND_2008_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13461537
+    sha256: d4c3a3da3185e8e45fb467e2139dc1cd8f1b4f31a577526df845a533638560b9
+  2009:
+    filename: ERA5LAND_2009_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13458838
+    sha256: 1643ff028d6afe617a187cfb88fb76a7e3c9968ba54e9f155a3b4d8bb7d26473
+  2010:
+    filename: ERA5LAND_2010_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13460108
+    sha256: d14b889a575f0e0c59e254511e59736df342a538632a607a0ace72b25e6efb23
+  2011:
+    filename: ERA5LAND_2011_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13462807
+    sha256: 95b976965959e560089a3ef384bf3e405b229e56b35b61d9f1fac0dc6a1246d4
+  2012:
+    filename: ERA5LAND_2012_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13459956
+    sha256: 83bf44e9f462a1a97d432ed45f359a58b7e7337838c1ce4af61fe0ebbe114708
+  2013:
+    filename: ERA5LAND_2013_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13468004
+    sha256: 11da0758c71a5d652530ae09b087795e22a659785179311f3e5d7128590dd852
+  2014:
+    filename: ERA5LAND_2014_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13471896
+    sha256: c28b656d5f5389644e02485631b959003184ef6fa38d32503b437efaab7a29fc
+  2015:
+    filename: ERA5LAND_2015_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13469010
+    sha256: 35314710621b1b407ded4c5a182d255bc11b5eba2e7a4d4929d03b913da9abe2
+  2016:
+    filename: ERA5LAND_2016_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13553429
+    sha256: e26da20ee67208b442a5e7eb11951327737a1d11920b7f6b9e98826a809077d3
+  2017:
+    filename: ERA5LAND_2017_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13460431
+    sha256: 5bad4d0dc3c719188933bc28f4a7cf880bbae65365bd4a3734741982be35ded9
+  2018:
+    filename: ERA5LAND_2018_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13469880
+    sha256: 203aab077322568ce3a84c39967cf1595d544d7e8456cb14b14ca2a8aad5b4eb
+  2019:
+    filename: ERA5LAND_2019_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13483470
+    sha256: 69bcda8b88cc99fdb2c112a5b91fd436d04ce3d9ae5f0a3660f3a8e7e2ff48b6
+  2020:
+    filename: ERA5LAND_2020_daymean_surface_net_solar_radiation_1D_0p25.nc
+    size: 13472397
+    sha256: 7e573c39fe8b7e8df0e4a7b792bde12b703a3681419484f1f92ff642c4f36ff7

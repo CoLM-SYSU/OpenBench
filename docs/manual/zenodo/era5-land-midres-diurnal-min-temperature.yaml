@@ -1,0 +1,294 @@
+record_id: 24842720
+years:
+  1950:
+    filename: ERA5LAND_1950_daymin_2m_temperature_1D_0p25.nc
+    size: 442961565
+    sha256: ca08faf4d35c1bd5db80397fac84c5d41bd0e061b773aa67feb1190eca504cbc
+  1951:
+    filename: ERA5LAND_1951_daymin_2m_temperature_1D_0p25.nc
+    size: 442763009
+    sha256: 94624a9e4818107313e9f3d0e4532bc7b92a82c637274c0b254c2088c3bbe2f0
+  1952:
+    filename: ERA5LAND_1952_daymin_2m_temperature_1D_0p25.nc
+    size: 444070505
+    sha256: 3ec13525f17c8de1be46b485a5a9ef7719994c8309620aff42be76b518718e0b
+  1953:
+    filename: ERA5LAND_1953_daymin_2m_temperature_1D_0p25.nc
+    size: 442868886
+    sha256: 394364a213da065a8e8cdbee9cd09d10b5c2ac17987bd6110b65afebaf652e34
+  1954:
+    filename: ERA5LAND_1954_daymin_2m_temperature_1D_0p25.nc
+    size: 442724090
+    sha256: 8b2930585fe2727c4eb6ef05dae3f04206e7db34fe3533fc04b709e85ea60e50
+  1955:
+    filename: ERA5LAND_1955_daymin_2m_temperature_1D_0p25.nc
+    size: 442918242
+    sha256: 99940bbcbf16bec22938dadb576f883bb760ff36e182977bd70145f5b9c04f32
+  1956:
+    filename: ERA5LAND_1956_daymin_2m_temperature_1D_0p25.nc
+    size: 444173807
+    sha256: eff42a9d314f2351b708d8671bee2209d46e5f48aafc6c7db4012d760216b2be
+  1957:
+    filename: ERA5LAND_1957_daymin_2m_temperature_1D_0p25.nc
+    size: 442905852
+    sha256: 3eda0c54fbf6b9ba404734659f3aab8d2be2e6242e410244d954a9be5a54d2bb
+  1958:
+    filename: ERA5LAND_1958_daymin_2m_temperature_1D_0p25.nc
+    size: 442425432
+    sha256: 13debc45fc0944217c767f0123c8a079c468c5bab2131bc525c9512f595b74a1
+  1959:
+    filename: ERA5LAND_1959_daymin_2m_temperature_1D_0p25.nc
+    size: 442674446
+    sha256: 8480fa2d3343aa11329cf4bdbe03a53099040cd82f1a951e2273b18f9c948557
+  1960:
+    filename: ERA5LAND_1960_daymin_2m_temperature_1D_0p25.nc
+    size: 444028238
+    sha256: 62bc55d73e5c5b0b1f0a7d59ce12c6eddeddf1cd3604681ff934c54aeec87f10
+  1961:
+    filename: ERA5LAND_1961_daymin_2m_temperature_1D_0p25.nc
+    size: 443067554
+    sha256: 5ed71a37b188750600e8b0e4c16fd1c60db11d185ca07a8a876b6a499728a71c
+  1962:
+    filename: ERA5LAND_1962_daymin_2m_temperature_1D_0p25.nc
+    size: 442622914
+    sha256: e0bf95a8a796b7c0030ea61ec53f7fa646729fde5495fa0943fd6c8c5c8088b8
+  1963:
+    filename: ERA5LAND_1963_daymin_2m_temperature_1D_0p25.nc
+    size: 442836418
+    sha256: 9ff44bece289944b6ea84430384f29c62a6acfd99da73e8c5dd4fbef542feeb0
+  1964:
+    filename: ERA5LAND_1964_daymin_2m_temperature_1D_0p25.nc
+    size: 444173957
+    sha256: 3d5211235c626bf1985176af9e7b3722ff9fca1703bd5a7d032d5ed8786a820e
+  1965:
+    filename: ERA5LAND_1965_daymin_2m_temperature_1D_0p25.nc
+    size: 442957603
+    sha256: e664713c3ec5ef846b5874655973037ad9552ddacbdba0e90910ee7f5712a5fb
+  1966:
+    filename: ERA5LAND_1966_daymin_2m_temperature_1D_0p25.nc
+    size: 442873927
+    sha256: 77dd928ac58a0505a3cf94bf172706250e25599ed4f4233a54b65ecd0ace7c0a
+  1967:
+    filename: ERA5LAND_1967_daymin_2m_temperature_1D_0p25.nc
+    size: 442825224
+    sha256: d10998b34f2a80a8c39d2d92d0ce45618d44fcf76cf19ec2294662c489de6a40
+  1968:
+    filename: ERA5LAND_1968_daymin_2m_temperature_1D_0p25.nc
+    size: 443953861
+    sha256: 44e46c8bd0b84820817f83a559df97202d5d2c193ff27d67004997df7365c02e
+  1969:
+    filename: ERA5LAND_1969_daymin_2m_temperature_1D_0p25.nc
+    size: 442926866
+    sha256: 2c8bb1649e4596ff759060260b2d7c14006fbe3c11dfb8f88b0f2f76c711fa0b
+  1970:
+    filename: ERA5LAND_1970_daymin_2m_temperature_1D_0p25.nc
+    size: 439280242
+    sha256: 40046b98a5396d6802f3ecc357a7b1bf76d90854427c48b2bfd5f134f7dd3c75
+  1971:
+    filename: ERA5LAND_1971_daymin_2m_temperature_1D_0p25.nc
+    size: 442346399
+    sha256: f90e6e30d7cc591f316d7d75730c4bcd9ec85b34fb81844cf24b9e5f8bb667a2
+  1972:
+    filename: ERA5LAND_1972_daymin_2m_temperature_1D_0p25.nc
+    size: 443859418
+    sha256: 7776b193f836e0d4fba2dad997585ca369397de538ec8de00932be29f1a52136
+  1973:
+    filename: ERA5LAND_1973_daymin_2m_temperature_1D_0p25.nc
+    size: 442452238
+    sha256: a38eb53f7757c112bd90053a0f51227f18224af7d86cd19301876be699d81ebd
+  1974:
+    filename: ERA5LAND_1974_daymin_2m_temperature_1D_0p25.nc
+    size: 442823145
+    sha256: c976eb15f4bef105663f73a7d2237d3a6bc275e420da8696a060955a7db60852
+  1975:
+    filename: ERA5LAND_1975_daymin_2m_temperature_1D_0p25.nc
+    size: 442462455
+    sha256: 63dfcc9a7544dfbdcc2f81ed15dc9fada3afe2d025d5d45cff7010e11b00319f
+  1976:
+    filename: ERA5LAND_1976_daymin_2m_temperature_1D_0p25.nc
+    size: 430176126
+    sha256: 068e1a5b1fcf9d96b1a01225423eabfab94a3a6a4a1ebd8eaad8c5eddbfb34f2
+  1977:
+    filename: ERA5LAND_1977_daymin_2m_temperature_1D_0p25.nc
+    size: 442455015
+    sha256: f4230b1bfa72b0f767f12b48c936c49eb958462b0300dbdce00ff3f401e7994f
+  1978:
+    filename: ERA5LAND_1978_daymin_2m_temperature_1D_0p25.nc
+    size: 442189259
+    sha256: 4338e7b2621b039f0a1f09761f866dcb144f2fbd01ae964344127f7bb63d9272
+  1979:
+    filename: ERA5LAND_1979_daymin_2m_temperature_1D_0p25.nc
+    size: 442533254
+    sha256: 3912011f80cf38c273bcdccbf9fddb943f0708b5a3e4d6aa81980ad42ec9fbb0
+  1980:
+    filename: ERA5LAND_1980_daymin_2m_temperature_1D_0p25.nc
+    size: 443641635
+    sha256: 93337cd1e4f4aa61b687abba69b913d4d33b2076872b2c77b1a9eb1b02c9b69d
+  1981:
+    filename: ERA5LAND_1981_daymin_2m_temperature_1D_0p25.nc
+    size: 442165025
+    sha256: 3a415213072cba4baff5cfe41714d5bcde52693bbbc1143bc5fd1ec84b2e3831
+  1982:
+    filename: ERA5LAND_1982_daymin_2m_temperature_1D_0p25.nc
+    size: 442424701
+    sha256: d420f107f0e08e1ac690e2577da7ce7a0883ed29e77390e40fedbe9368f55f8c
+  1983:
+    filename: ERA5LAND_1983_daymin_2m_temperature_1D_0p25.nc
+    size: 442360963
+    sha256: b8fa02540ed645d35fab41330fe22ab32e9d38cf13f1e75c8eef00bdd7c4245f
+  1984:
+    filename: ERA5LAND_1984_daymin_2m_temperature_1D_0p25.nc
+    size: 443827580
+    sha256: bc7e965a1b4286a34883972d84fdd301df49015d5bb9a3c606eb6fac32aa134a
+  1985:
+    filename: ERA5LAND_1985_daymin_2m_temperature_1D_0p25.nc
+    size: 442405509
+    sha256: 2ce19bf9ff94a0194552ebc61ab616b9dfd4e6e97e17a5093268a96941b9fc2d
+  1986:
+    filename: ERA5LAND_1986_daymin_2m_temperature_1D_0p25.nc
+    size: 442111804
+    sha256: 02d7f4faa2dae9a0ac666694b1ef04fed9d01f9fe0358667a729314bf17115c4
+  1987:
+    filename: ERA5LAND_1987_daymin_2m_temperature_1D_0p25.nc
+    size: 442576290
+    sha256: 54ed6a0763fe2970b2406983612a6d13749e184ef6c783263ec4703db1633ddd
+  1988:
+    filename: ERA5LAND_1988_daymin_2m_temperature_1D_0p25.nc
+    size: 443573234
+    sha256: a87f19b6da9b18390c60e11daae50ed2c332fae6249dd2cc57514c3863bb9ad1
+  1989:
+    filename: ERA5LAND_1989_daymin_2m_temperature_1D_0p25.nc
+    size: 442420562
+    sha256: 5b543b5fe7af6aaf2a8db927194dd52636d24952b99b8fa3c8f40ec2280be7e8
+  1990:
+    filename: ERA5LAND_1990_daymin_2m_temperature_1D_0p25.nc
+    size: 442068400
+    sha256: 93d836d0d1c5b0c405f1dbdc6c95a5958abda0fbe6b04171988ceac49e0b6f6c
+  1991:
+    filename: ERA5LAND_1991_daymin_2m_temperature_1D_0p25.nc
+    size: 442178718
+    sha256: 93c64c426785007f8a03a7c96fa0cc76bec3a4c153208f991ed2dfaeb4a9aeb2
+  1992:
+    filename: ERA5LAND_1992_daymin_2m_temperature_1D_0p25.nc
+    size: 443728600
+    sha256: f81fd3f381b1e5be13ba2a0070124130d4fe09a21b83dcf9e51f93721b00d351
+  1993:
+    filename: ERA5LAND_1993_daymin_2m_temperature_1D_0p25.nc
+    size: 442294268
+    sha256: 9752042e9b2386d0c41be4603017146517f844fd8a6dd7ef4c9a13437fa991c3
+  1994:
+    filename: ERA5LAND_1994_daymin_2m_temperature_1D_0p25.nc
+    size: 442251222
+    sha256: 13146c0b7566c7f55afcdd39434c6ed614bff5eef8cbf750d0f3138d9fe09ee0
+  1995:
+    filename: ERA5LAND_1995_daymin_2m_temperature_1D_0p25.nc
+    size: 442226195
+    sha256: 0d9753fb57e795035e89af2aadf0b24a684b4ea1e343e64234579bee08dbd50d
+  1996:
+    filename: ERA5LAND_1996_daymin_2m_temperature_1D_0p25.nc
+    size: 443631188
+    sha256: 3bf1d44df225317773f6f7601f5c13fbb9315a3d30a8fd86d3826a79de39bb25
+  1997:
+    filename: ERA5LAND_1997_daymin_2m_temperature_1D_0p25.nc
+    size: 442235935
+    sha256: f90ea90adfbece719e1421cb7a68c8cd350bba1de9577bdc4cf5d00c4feb5fb0
+  1998:
+    filename: ERA5LAND_1998_daymin_2m_temperature_1D_0p25.nc
+    size: 442532227
+    sha256: a9c4099010db2a9f5520483dc25e9d077b7c76c97a10ca0f86dd411573e1b2e9
+  1999:
+    filename: ERA5LAND_1999_daymin_2m_temperature_1D_0p25.nc
+    size: 442386510
+    sha256: 7eab4d7a280d01d0ecbb5d89214fd3b62be62bdf22926ab8da5e415e5cafdad9
+  2000:
+    filename: ERA5LAND_2000_daymin_2m_temperature_1D_0p25.nc
+    size: 443702908
+    sha256: a09ecaffebd78795f26b2ec3079f8735d30539739fa9c943c0e0e5183cc5d825
+  2001:
+    filename: ERA5LAND_2001_daymin_2m_temperature_1D_0p25.nc
+    size: 442220047
+    sha256: e6b6dcd49661c9ab13464fa3eb1e6e13e305a2195cce548e2318e7398e75a566
+  2002:
+    filename: ERA5LAND_2002_daymin_2m_temperature_1D_0p25.nc
+    size: 442111753
+    sha256: fa116ee0967bdddbc6fc5cc68ec71434994863c52dde809969c8871c7eeac439
+  2003:
+    filename: ERA5LAND_2003_daymin_2m_temperature_1D_0p25.nc
+    size: 442317457
+    sha256: a5efe742f00af80de51bb6bf907c46c0fa28e53594d2c177a969a82f2daebffc
+  2004:
+    filename: ERA5LAND_2004_daymin_2m_temperature_1D_0p25.nc
+    size: 443105096
+    sha256: 2a5d7f615fb092b6bca8ab6bce39e9d340d107e63852a1420ccdcc5140165787
+  2005:
+    filename: ERA5LAND_2005_daymin_2m_temperature_1D_0p25.nc
+    size: 441902332
+    sha256: 8b9809949fbbed1f60f785ba9a639c5596f1dd640859fddb1ed40c944609f88b
+  2006:
+    filename: ERA5LAND_2006_daymin_2m_temperature_1D_0p25.nc
+    size: 442357282
+    sha256: ccf396709a0a4a5954d176554857452b636c86f0f73027a4e7ac529d14446c2f
+  2007:
+    filename: ERA5LAND_2007_daymin_2m_temperature_1D_0p25.nc
+    size: 441967736
+    sha256: 8cebfc7fb2dcc9aa4f8ed808d5249acc5a78a64e31cece10991cc8820dff8c80
+  2008:
+    filename: ERA5LAND_2008_daymin_2m_temperature_1D_0p25.nc
+    size: 443235563
+    sha256: 1acf1d5deab7b0e518ba70abb9b4cee4e454f82f251c9e9336b2ecaa966386a9
+  2009:
+    filename: ERA5LAND_2009_daymin_2m_temperature_1D_0p25.nc
+    size: 441851670
+    sha256: bd2165c90f73cc5698e69c7c26887a4ebd83338475352d8eb1e897801ca51806
+  2010:
+    filename: ERA5LAND_2010_daymin_2m_temperature_1D_0p25.nc
+    size: 442156745
+    sha256: 247e0f4bd4b133850d2edb2e5280b8abeadaba5ecb44a363c702b4d7d460ac57
+  2011:
+    filename: ERA5LAND_2011_daymin_2m_temperature_1D_0p25.nc
+    size: 442263478
+    sha256: 7a795c6a3ed20d5488fdc7eef59893bf694284bf6b96d48288b50800ef517522
+  2012:
+    filename: ERA5LAND_2012_daymin_2m_temperature_1D_0p25.nc
+    size: 443751438
+    sha256: df99744144e63b7b08aed6641aaea1b43371546cc62d41ccc0fa1bc5bcb4d4cf
+  2013:
+    filename: ERA5LAND_2013_daymin_2m_temperature_1D_0p25.nc
+    size: 442049994
+    sha256: 12a2a726c95f12b3b3348ec7bb45f65f2c0566339c03cb2912f138a7f19858e7
+  2014:
+    filename: ERA5LAND_2014_daymin_2m_temperature_1D_0p25.nc
+    size: 442209530
+    sha256: 6e198c6f7e1b707832500884aa572da517153cb805c73c1e5f8f92d6363e1dc5
+  2015:
+    filename: ERA5LAND_2015_daymin_2m_temperature_1D_0p25.nc
+    size: 441962887
+    sha256: c5b9966646869380db26508c0857f6a77306269ccc27ecebadb6d4236b4463c5
+  2016:
+    filename: ERA5LAND_2016_daymin_2m_temperature_1D_0p25.nc
+    size: 443270014
+    sha256: 0b328779e82890f0b782f8e02ddcfb0aa126d7be4a999d3d03640cc17463fb87
+  2017:
+    filename: ERA5LAND_2017_daymin_2m_temperature_1D_0p25.nc
+    size: 441920389
+    sha256: ccc30110e850c0ec34fa40efb60db772a6fce50150230f6d5063ec4d236af024
+  2018:
+    filename: ERA5LAND_2018_daymin_2m_temperature_1D_0p25.nc
+    size: 442027986
+    sha256: 234862cf890df96ea91a54be461a8ba0e4ed3f87f3dab630e9e63f2485e29637
+  2019:
+    filename: ERA5LAND_2019_daymin_2m_temperature_1D_0p25.nc
+    size: 441924026
+    sha256: e0343e0dcab3e7d5f28261de16b48a9cffb8b0ab615b788d09f4b407ee1682b4
+  2020:
+    filename: ERA5LAND_2020_daymin_2m_temperature_1D_0p25.nc
+    size: 442866806
+    sha256: e431387edc61d2799b77c411405b542b72d7ff41ac5fcd2b2838ef85216e42a8
+  2021:
+    filename: ERA5LAND_2021_daymin_2m_temperature_1D_0p25.nc
+    size: 442097404
+    sha256: b281186a06cf021dd5798837e3fb1e4dc165b63ca7d179a8df080ca913d6cb4f
+  2022:
+    filename: ERA5LAND_2022_daymin_2m_temperature_1D_0p25.nc
+    size: 442098415
+    sha256: 637e61d579038dd3f63b98d5038d4909f3c666e616bbd0b1866009bc1fcbcb15

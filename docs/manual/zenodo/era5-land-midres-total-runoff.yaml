@@ -1,0 +1,294 @@
+record_id: 24871716
+years:
+  1950:
+    filename: ERA5LAND_1950_runoff_1D_0p25.nc
+    size: 270235037
+    sha256: deeb7b11162e7062fcbb33efb2a2f5166024587d42f0afbbde4a6bec95ac5238
+  1951:
+    filename: ERA5LAND_1951_runoff_1D_0p25.nc
+    size: 268158765
+    sha256: eddbcbd73ba0a6ce39b2a39d5718b1d42b9e0ccde82f43179513b6ecb7eafc63
+  1952:
+    filename: ERA5LAND_1952_runoff_1D_0p25.nc
+    size: 267495562
+    sha256: 338bfa79bdaf28f31cb52469964b99878c234367bf720cb3f62b2579436bab57
+  1953:
+    filename: ERA5LAND_1953_runoff_1D_0p25.nc
+    size: 270058039
+    sha256: d8298b240e48b60b86da8e393235c924732d8f750049b32fe3a122fe9e6bd61d
+  1954:
+    filename: ERA5LAND_1954_runoff_1D_0p25.nc
+    size: 271504799
+    sha256: 5f59f700bc47cf2ce4ee7622f8f416c217caf26abf1ca03a101ad41d2585497f
+  1955:
+    filename: ERA5LAND_1955_runoff_1D_0p25.nc
+    size: 274168691
+    sha256: 017346ec902801b8fb0b6795e9be136381f58e4dfba4d43ca790d4b1d7bc601a
+  1956:
+    filename: ERA5LAND_1956_runoff_1D_0p25.nc
+    size: 273373749
+    sha256: f8736cb55de6e930f08e31c63bf732b4bd2ce258a571011de039ed817c3f94b6
+  1957:
+    filename: ERA5LAND_1957_runoff_1D_0p25.nc
+    size: 274844653
+    sha256: ce35dc8235254aa91f1d3c8c130ed8827ef118fca50fdadfe157c71713003cd9
+  1958:
+    filename: ERA5LAND_1958_runoff_1D_0p25.nc
+    size: 274480303
+    sha256: 0c8c4a0d0b5fe158b1b80af24dd88bbbbedc73715e0e1fc61ade515f990a3576
+  1959:
+    filename: ERA5LAND_1959_runoff_1D_0p25.nc
+    size: 271596485
+    sha256: d90cf332a49667dcbf5d0a45f2b85163a22b42bc40e5baa3bd81fffdcd89cf27
+  1960:
+    filename: ERA5LAND_1960_runoff_1D_0p25.nc
+    size: 272381012
+    sha256: 4f80f8da5f4ed590a9212865ae6a3a5eb750e3e609aa1b117bb946a2127d1a1c
+  1961:
+    filename: ERA5LAND_1961_runoff_1D_0p25.nc
+    size: 270660202
+    sha256: c1c559d1700ed0eaf25d79088a60c5f01a2a6bb52b01f0f04f890ee57d5b84c2
+  1962:
+    filename: ERA5LAND_1962_runoff_1D_0p25.nc
+    size: 271904644
+    sha256: 6564069ea03078aa34f1054c4739451ab410c32718774eb6f0327969d5f714ec
+  1963:
+    filename: ERA5LAND_1963_runoff_1D_0p25.nc
+    size: 272681300
+    sha256: 9e6c874c244ce9f13ac6cdc5ac0265921b8037968c9be2d33b77be04d8f574c5
+  1964:
+    filename: ERA5LAND_1964_runoff_1D_0p25.nc
+    size: 271319703
+    sha256: dee559e40228cfe60f7967ab72de783a3248723dcd4ff63993ad136f3670d71f
+  1965:
+    filename: ERA5LAND_1965_runoff_1D_0p25.nc
+    size: 269915143
+    sha256: c8e13ebf300b7a34697a9e565054bdceeac58f49cd864966d7436c6a99808da5
+  1966:
+    filename: ERA5LAND_1966_runoff_1D_0p25.nc
+    size: 265879823
+    sha256: 892172299399a5d8037be980f543b2659d3d0a1f0c113d71c861488e0151fd0e
+  1967:
+    filename: ERA5LAND_1967_runoff_1D_0p25.nc
+    size: 269417259
+    sha256: bfa3336dacb44ce8fa08bdddcc324fbf03693ae1dea758d676d81db44ef8178a
+  1968:
+    filename: ERA5LAND_1968_runoff_1D_0p25.nc
+    size: 273234539
+    sha256: 55e8cf19cdd2db1abaa818afa3c77cb07ab26b720f8e9d8f735cbde9b482dc21
+  1969:
+    filename: ERA5LAND_1969_runoff_1D_0p25.nc
+    size: 272587953
+    sha256: 695acc191f984529261ad45e8ab77cc9ee8d38c7b5fd1b754e6ba4659825f88d
+  1970:
+    filename: ERA5LAND_1970_runoff_1D_0p25.nc
+    size: 270516232
+    sha256: e9208de58398e36bd9ed8e9745bba19b6df147955a48684e271bb1cad7ea76a8
+  1971:
+    filename: ERA5LAND_1971_runoff_1D_0p25.nc
+    size: 272933073
+    sha256: 9b33b42d1d44ef42512d283a7800156b8fd5d482dcf3094cc2a780dceb7cc918
+  1972:
+    filename: ERA5LAND_1972_runoff_1D_0p25.nc
+    size: 274338676
+    sha256: 276c59c9bdc73ee2c744ce71b701d99567b121478c3e06cb1921bde77c6520ff
+  1973:
+    filename: ERA5LAND_1973_runoff_1D_0p25.nc
+    size: 273562922
+    sha256: ffe144da73176a9c790fc59b7925e8f787fc903f550e815712b23eaeff2b1182
+  1974:
+    filename: ERA5LAND_1974_runoff_1D_0p25.nc
+    size: 277725217
+    sha256: 69f1bae26bffbe762440fdcf4283d30f1ab9625744cb0f83491601bb280d6a7f
+  1975:
+    filename: ERA5LAND_1975_runoff_1D_0p25.nc
+    size: 278222489
+    sha256: 4f0187c41605423b2c0501a51587ec10d5ddefd7dd83ee7f602bede06a8458cd
+  1976:
+    filename: ERA5LAND_1976_runoff_1D_0p25.nc
+    size: 279386046
+    sha256: 0724436e2c4dbd6c43e7569d89c0758e60709fc747e3fdd34b0d230b0ade7f18
+  1977:
+    filename: ERA5LAND_1977_runoff_1D_0p25.nc
+    size: 275409871
+    sha256: 0355904dcfcb1c5f58a5731fbba24cd578ce37c0c7b5e4b68000547ce52f31fb
+  1978:
+    filename: ERA5LAND_1978_runoff_1D_0p25.nc
+    size: 276086711
+    sha256: eee8bda867639f95cec3fa7cdecd72b51bdc246ff4d33504e095b9771a8ca377
+  1979:
+    filename: ERA5LAND_1979_runoff_1D_0p25.nc
+    size: 275749137
+    sha256: 444517d09370ff59e70189327362e80c2d287494a8a377f45cb14bc69fa4bbe3
+  1980:
+    filename: ERA5LAND_1980_runoff_1D_0p25.nc
+    size: 275934757
+    sha256: 5dd668a24fea95d06ffb41450a151cc369b961cace852bcb3d6356b30aa8cd20
+  1981:
+    filename: ERA5LAND_1981_runoff_1D_0p25.nc
+    size: 273547551
+    sha256: f192d9097cb701b8ac24c2ad1e9c597d301c491c1e0ad715c3d5ce2d9676e7d4
+  1982:
+    filename: ERA5LAND_1982_runoff_1D_0p25.nc
+    size: 273608826
+    sha256: a3a721402e27bc072e7992a0344d1aad54cf11e7d093b69ffa7e72db5d991dab
+  1983:
+    filename: ERA5LAND_1983_runoff_1D_0p25.nc
+    size: 271084631
+    sha256: 02f1c89fe28fbb362b2906a3c0ac17cfd1bcd4505de341a388294d4157d86fa9
+  1984:
+    filename: ERA5LAND_1984_runoff_1D_0p25.nc
+    size: 273804530
+    sha256: 7bf3ccf7f03948caf635938c130753a1bebc77411cac17bf7494779e86ebb065
+  1985:
+    filename: ERA5LAND_1985_runoff_1D_0p25.nc
+    size: 275211127
+    sha256: 3075e4d7a871e75f4e524d5832a926b813b0f52fd7d39d2b32113f26716fb1c9
+  1986:
+    filename: ERA5LAND_1986_runoff_1D_0p25.nc
+    size: 273946733
+    sha256: 0b22ab861c55258801bc94b61c00564634fef485e0be6919b6880eac0ac8a709
+  1987:
+    filename: ERA5LAND_1987_runoff_1D_0p25.nc
+    size: 272734720
+    sha256: 1cf7582cd54c10e75582a5a95be90ac507c196ace084875714e006428bb30d4f
+  1988:
+    filename: ERA5LAND_1988_runoff_1D_0p25.nc
+    size: 274507425
+    sha256: be1385c6f82ac51a5f20eba9c4cc54b94eaab90e55ba43ac6a6660a9e1820658
+  1989:
+    filename: ERA5LAND_1989_runoff_1D_0p25.nc
+    size: 274910469
+    sha256: e37920bb4794ad04c98914b24f25d536e1f972d48c4c0ab63e25679d9295ed24
+  1990:
+    filename: ERA5LAND_1990_runoff_1D_0p25.nc
+    size: 273921331
+    sha256: dc231adaa6d680babbcfeaedb14992b1419c3094aa3294a7b58b674da916fb54
+  1991:
+    filename: ERA5LAND_1991_runoff_1D_0p25.nc
+    size: 273942013
+    sha256: 1a3803e0672af909d6080736ba65d11f4b11f8c76ddcab90d930bcff78cc0dd3
+  1992:
+    filename: ERA5LAND_1992_runoff_1D_0p25.nc
+    size: 275246952
+    sha256: b7d5fd6d3700a715522247ea252845c65e0c00a01f1745bbbd96c29e0e38f4ba
+  1993:
+    filename: ERA5LAND_1993_runoff_1D_0p25.nc
+    size: 275358108
+    sha256: 305f7c8abcdf613183efec7af1e66252494d8d478fb28cd0556ee501a971fffb
+  1994:
+    filename: ERA5LAND_1994_runoff_1D_0p25.nc
+    size: 274602772
+    sha256: 6e915ca907a218b77c5629a25ca2f957face3a7a093f635ff67431fc7985ade5
+  1995:
+    filename: ERA5LAND_1995_runoff_1D_0p25.nc
+    size: 276301089
+    sha256: 9d8622eec20c2c55add55fe8840be07e5a2d8176e00c76a15c8a0e2d545f7166
+  1996:
+    filename: ERA5LAND_1996_runoff_1D_0p25.nc
+    size: 275545609
+    sha256: ed852f75d6516f97f186c0e5e64d9095173d36a3e6e535c6a15e2d99f308c776
+  1997:
+    filename: ERA5LAND_1997_runoff_1D_0p25.nc
+    size: 276270856
+    sha256: 2d234a5b7eeac11dd491ead7d37e3abc94bf3abfa7c9af675c254ea5bf521b4a
+  1998:
+    filename: ERA5LAND_1998_runoff_1D_0p25.nc
+    size: 275746573
+    sha256: 47fddf2497d30320a8a3b802f6cf7ce10c9388e0b3309c173d0d34d5678748c7
+  1999:
+    filename: ERA5LAND_1999_runoff_1D_0p25.nc
+    size: 276480643
+    sha256: 5f08042d477c16e5ad56f57e37fcd6bfbe3ea81b2847c7d95febe80514617ceb
+  2000:
+    filename: ERA5LAND_2000_runoff_1D_0p25.nc
+    size: 270040046
+    sha256: 10b13bc9421d15f7bf756a2f4f1a528abac1e6514881160f9126f3943abf3699
+  2001:
+    filename: ERA5LAND_2001_runoff_1D_0p25.nc
+    size: 272434146
+    sha256: a0464235519a964476ad1a69de987bd9cf398b7618b1601631666be6e5e15ac5
+  2002:
+    filename: ERA5LAND_2002_runoff_1D_0p25.nc
+    size: 259101867
+    sha256: d95265c6ad0dbb47079688587a28f4636084986aa59b086a5434ec4de821fcf0
+  2003:
+    filename: ERA5LAND_2003_runoff_1D_0p25.nc
+    size: 258261260
+    sha256: ec713b7d338d823c67172d91c7c4264238513fc2660494dc179275e4494d4eda
+  2004:
+    filename: ERA5LAND_2004_runoff_1D_0p25.nc
+    size: 260024029
+    sha256: 90f986674bfa7b37715df44d8cda68f555d82ab7da6ab64eca74ee2ceb79b891
+  2005:
+    filename: ERA5LAND_2005_runoff_1D_0p25.nc
+    size: 258324068
+    sha256: 9ad86bef59930322edfeb6b1a44575cb28fa671e820008f0b0816b4cdbf1551a
+  2006:
+    filename: ERA5LAND_2006_runoff_1D_0p25.nc
+    size: 259529848
+    sha256: a1d4ef0b71ec14d14e6e56b2c14a0a1e8bff9144b97bfede375bd8aaaad2df01
+  2007:
+    filename: ERA5LAND_2007_runoff_1D_0p25.nc
+    size: 258066974
+    sha256: e5a99f8ade135c53674dcd95aafc054347bf4a68fc06954d57a59161039199fb
+  2008:
+    filename: ERA5LAND_2008_runoff_1D_0p25.nc
+    size: 260219042
+    sha256: 612f7885c01b20cdf38000b3ef73d7a1e8a90759ba8f8fd7aa6bea51ede302b3
+  2009:
+    filename: ERA5LAND_2009_runoff_1D_0p25.nc
+    size: 268623426
+    sha256: d249297491c805c6cccc9c53366c1da33a2dfc0f9d676abe121c497c3ff2be85
+  2010:
+    filename: ERA5LAND_2010_runoff_1D_0p25.nc
+    size: 258709471
+    sha256: 5143bd6a40e717aaeae0d4584f30fd0e008209b17df6766e167cbaf0e47847d5
+  2011:
+    filename: ERA5LAND_2011_runoff_1D_0p25.nc
+    size: 260626549
+    sha256: 4433ba63491393dddc04a68f6c6edc1128a886d32c84cc61c6645eaa64ecae8e
+  2012:
+    filename: ERA5LAND_2012_runoff_1D_0p25.nc
+    size: 260873528
+    sha256: 23c8285f04a4172d232ca30b8c264a4cf628d0519a254c4c7a319f0a82ba418a
+  2013:
+    filename: ERA5LAND_2013_runoff_1D_0p25.nc
+    size: 256299196
+    sha256: 6937bdb0cd398f572d8cc8270d5b9a7518467b0324a10c5a7d9ddb606929414f
+  2014:
+    filename: ERA5LAND_2014_runoff_1D_0p25.nc
+    size: 257641887
+    sha256: 2d68127f55c6dddaa906616af139bffb43ea5ed092fc7a95e643b24fc6b00904
+  2015:
+    filename: ERA5LAND_2015_runoff_1D_0p25.nc
+    size: 258094188
+    sha256: e25ddb8d2415f7c49db19f7e5b8254d63937897a1eb109cc80cb090db96229f0
+  2016:
+    filename: ERA5LAND_2016_runoff_1D_0p25.nc
+    size: 260332936
+    sha256: beecc8827da0c5038248058b328bc0b2d873aee631c0c53e94ea297b5645792a
+  2017:
+    filename: ERA5LAND_2017_runoff_1D_0p25.nc
+    size: 259043960
+    sha256: 535013721fd39effb955cc6f255903845f1ee6193004adae8683a80a15a08c94
+  2018:
+    filename: ERA5LAND_2018_runoff_1D_0p25.nc
+    size: 272531621
+    sha256: c19d648a28a3081f94e9340e082b06992ebe93ab46db188a52594a25db0b664b
+  2019:
+    filename: ERA5LAND_2019_runoff_1D_0p25.nc
+    size: 273165578
+    sha256: 5e9742d15da49ef52e974794709b2805749b4a8277cab41282d4c9807f739bb0
+  2020:
+    filename: ERA5LAND_2020_runoff_1D_0p25.nc
+    size: 271521980
+    sha256: 440b0e92335c9984273774dea8110724fcf8d115b9ab213c1d53d1f71ace8779
+  2021:
+    filename: ERA5LAND_2021_runoff_1D_0p25.nc
+    size: 272312291
+    sha256: 15d1ef4583933f3b005400e8fdc41b0c6803ab83c5ace53f374a431437713868
+  2022:
+    filename: ERA5LAND_2022_runoff_1D_0p25.nc
+    size: 572516195
+    sha256: c799630431c086cba0b76f2c7ae4edcb3f09f7bc638583cbe53c5a57e655fac7

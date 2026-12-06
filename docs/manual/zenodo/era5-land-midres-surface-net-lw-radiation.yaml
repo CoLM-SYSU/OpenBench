@@ -1,0 +1,206 @@
+record_id: 24872839
+years:
+  1970:
+    filename: ERA5LAND_1970_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439419833
+    sha256: f1567e2b35a6ed2f46a006deacdd41d5244a3ea21b5b5e260ac2241b11b652bf
+  1971:
+    filename: ERA5LAND_1971_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439078977
+    sha256: c21a85ba546fd2a596e440e4f9770d77244ba146d9d9c8477c191c98eeca8548
+  1972:
+    filename: ERA5LAND_1972_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 440938916
+    sha256: ae635c62c7c15d680b21ac3a2470223ee26539e1b55afed1d695f093684a6aa9
+  1973:
+    filename: ERA5LAND_1973_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439570651
+    sha256: 924309cc9c71e4edf0f219020bcf3f2d76e2937d3cfd00b9e9c6e39b20ceab50
+  1974:
+    filename: ERA5LAND_1974_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 438745915
+    sha256: 852c9f648829516131119aa56367211962b55e89794013cd549c78e6a32d8bdf
+  1975:
+    filename: ERA5LAND_1975_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439801881
+    sha256: 3ff4d1b62e59322825300b8937ca6ca371a6131fb09a13f7b4ee95cfed1a37cb
+  1976:
+    filename: ERA5LAND_1976_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439964931
+    sha256: bf92ca0c729ffa037a83446697ee90b83ba97bedf9095c8eb13f4a9a93995280
+  1977:
+    filename: ERA5LAND_1977_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439776865
+    sha256: 94c86764b76f8b844489316d60e1a71e4cb81c26c0107484d02b81aa13012431
+  1978:
+    filename: ERA5LAND_1978_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 438869596
+    sha256: dea9d754d24df7b76d945a02e057d13b3fa6c8d33e15e516ec370200af1e9bfd
+  1979:
+    filename: ERA5LAND_1979_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439710157
+    sha256: cca28c251ea82223048b20420572bc9636e8145329208f0e381eee774522e351
+  1980:
+    filename: ERA5LAND_1980_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 441167299
+    sha256: 5eedaebcb9854c6f61793bd6ae9e0dead47ee2ffa02adaca1c2116a485352d88
+  1981:
+    filename: ERA5LAND_1981_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439522080
+    sha256: fca8b13a8e2810a376ca535930b6ecd52335775808b52de57cf75dd6488a78cf
+  1982:
+    filename: ERA5LAND_1982_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 440005204
+    sha256: c658c6dd1bff8fc05f06206fd0a36435030e6c3632ba5cc41d08da1b0c1bbfb9
+  1983:
+    filename: ERA5LAND_1983_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439791184
+    sha256: a626dd69f9c076b3229140269f60365473ce7aa656f7b22097ed14949ed7748b
+  1984:
+    filename: ERA5LAND_1984_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 441280248
+    sha256: 9249420e87a20f23f1f58348080a7d675d744851239b4c2150049d7ecdc747af
+  1985:
+    filename: ERA5LAND_1985_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439801141
+    sha256: 16e77ea5c21f9d1676860c179ab569ff9da4169669cef83cf328af89bcf3c887
+  1986:
+    filename: ERA5LAND_1986_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439945481
+    sha256: 7fa082e90b5193acb462f36572d892bb2c769ff615913eb82c6052352c9867bd
+  1987:
+    filename: ERA5LAND_1987_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439546858
+    sha256: 53c62cc4803c8b32e4719dad7e51694b203b7fc0697319ad744deb20be3271d6
+  1988:
+    filename: ERA5LAND_1988_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 440840176
+    sha256: 41a88fc27c2c68b3436fa326473d8259f0ecefb182c2e3d22d08ed2cb89c3554
+  1989:
+    filename: ERA5LAND_1989_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439680421
+    sha256: ebecadda1f171d8d4e880563046cad55609f3e74fbdedbedfcfdb4bb41734416
+  1990:
+    filename: ERA5LAND_1990_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 440292653
+    sha256: 9ef256f7addd5d07db0afe742b68e26929ef4e3c74a627171e0f254300de4247
+  1991:
+    filename: ERA5LAND_1991_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439150552
+    sha256: f1715102d5e0c7278a3de19ee79362a2d3b6c4ef3fba6c2db77238f180a06503
+  1992:
+    filename: ERA5LAND_1992_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 441512805
+    sha256: 7eaba2ef1f29b2b4835304e410b88110433e6d2ed3e9e81a02db97b45f35fea8
+  1993:
+    filename: ERA5LAND_1993_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 440302850
+    sha256: 4ec244acb030fd822eb6faa172bc360116b834820deb7361008d40f174ba59be
+  1994:
+    filename: ERA5LAND_1994_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439742102
+    sha256: c2ccffa2c1e710447ad959bab6daa6f6c3045234fb69c28a76d193568fb8c94a
+  1995:
+    filename: ERA5LAND_1995_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439053977
+    sha256: 9efc7c0a8735936c54a38e035d7e3ac96aafab155a676fc183c08a0091e5df99
+  1996:
+    filename: ERA5LAND_1996_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 441209135
+    sha256: 38acc167e32696b4dfc297e4a86675b95cf53eb24fb3f4e42cb072d0845eb909
+  1997:
+    filename: ERA5LAND_1997_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439210310
+    sha256: a66a3fca8621860e16712fe44d82ea3bdf5a2570603fd8ed88fd1c7fdfa658e4
+  1998:
+    filename: ERA5LAND_1998_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 440040675
+    sha256: 5791520fcf7797ef7db152c3cb7a357e8cc84bff2d7f80f371ed853f3fa23a22
+  1999:
+    filename: ERA5LAND_1999_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439697515
+    sha256: fcc28bd2397d60eed6fa0ca2adbdda329b5a5c67c75a8e0bfb1b21910ae86f05
+  2000:
+    filename: ERA5LAND_2000_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 440596711
+    sha256: 82b795c1fe0378671649fbdc59e5d0de2c00b1959ebd12ae86902240ca75d7b0
+  2001:
+    filename: ERA5LAND_2001_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 438220904
+    sha256: 3336c760e0dac1a806ab71480159b197ffc97d20463a844db7e404765c56ef98
+  2002:
+    filename: ERA5LAND_2002_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439390770
+    sha256: 1e10670b2747a9b70f1ec27e647b97bc123fdd3d7790f543bdf9c689b4772782
+  2003:
+    filename: ERA5LAND_2003_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 438974968
+    sha256: 7f2bf9b8f9d28751b42c097bd116d6a950c210304445d4853dc0b998590b1a1c
+  2004:
+    filename: ERA5LAND_2004_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 440320310
+    sha256: 5e7fc7ba71b4ffea88d355591af8d33c27ade0d6d7ac29acbf4c3b43f2454831
+  2005:
+    filename: ERA5LAND_2005_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439637258
+    sha256: 5272dbb0d8fcd1234a9ea27498c8a469459c215026d4e674b2c8b208b2a4b8b3
+  2006:
+    filename: ERA5LAND_2006_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439620019
+    sha256: b4588db858fe185670f3460ac58560465df41dc09cb1c4b6308541f76cb02c3e
+  2007:
+    filename: ERA5LAND_2007_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 438807675
+    sha256: f50659a629ee428e22c49c6e0e8fe5ff3ba5c3fa416928c3d29a7abb695007a5
+  2008:
+    filename: ERA5LAND_2008_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 431646864
+    sha256: 855fe288346d8cf2efdef186f0c1062f47af1b2bffc6337e6a7c8c4520d9a597
+  2009:
+    filename: ERA5LAND_2009_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439339921
+    sha256: fd3a61206845a400123fed68416a7d9a9826eea7b3f710bea24015e809f253ae
+  2010:
+    filename: ERA5LAND_2010_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439845228
+    sha256: 58dc0ac59a37cfb5ec787a99bc3db1f4440a5b8a20ce90416d5086a2d708041d
+  2011:
+    filename: ERA5LAND_2011_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 438785002
+    sha256: dcaa6245d5176b767c1fa711928727b9bfbc380771deecb1fbac981f7de7f5a7
+  2012:
+    filename: ERA5LAND_2012_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 440608848
+    sha256: ddb64b238b203c7734e80af5528fa102d1a74c4a71b467e4e39acf4434233cf0
+  2013:
+    filename: ERA5LAND_2013_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 421274458
+    sha256: 436ef3924108f13b20673f73bcf26147391d4842b35efc3f9a323f68974936e7
+  2014:
+    filename: ERA5LAND_2014_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 438725108
+    sha256: eed35c4da8169d5d84ce2e3a84b4f6b8f39e43655e25ddffa618d039a914e906
+  2015:
+    filename: ERA5LAND_2015_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439935286
+    sha256: 413c2aa10be78aab23f2e448178c3e1eb8dcdd9f43042e8dcc2f7240310f01b1
+  2016:
+    filename: ERA5LAND_2016_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 440610580
+    sha256: 80aab95950d56dda1213cb99d1f549a4d6495bd6b6b6f4c1c2c686ee17a12cb0
+  2017:
+    filename: ERA5LAND_2017_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439841795
+    sha256: 604492b9c336372d6f145d32423a94f8057a1a96cee8b38f82d68fd27d96e633
+  2018:
+    filename: ERA5LAND_2018_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 438843853
+    sha256: 527f2cc4b6d054c6ac39ed4f423f9fb4e8ff9c8492a46442d152614470f0d39a
+  2019:
+    filename: ERA5LAND_2019_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 439901266
+    sha256: bfaaaa5a9f11f96b19975b618376c6ac9810cf814aaba81cdc25aa10d379907d
+  2020:
+    filename: ERA5LAND_2020_daymean_surface_net_thermal_radiation_1D_0p25.nc
+    size: 440208496
+    sha256: 51cc3a7c9cf87327d40d51830b51f84d201407fba42e9453ee1ee952d34a5e90

@@ -655,16 +655,15 @@ Keep any other variables from the same dataset available locally.
 | Surface_Soil_Temperature | [YAML](docs/manual/zenodo/smap-l4-surface-soil-temperature.yaml) |
 | Root_Zone_Soil_Temperature | [YAML](docs/manual/zenodo/smap-l4-root-zone-soil-temperature.yaml) |
 
-For the other annual datasets, choose a manifest matching the evaluation
-variable and include it under the corresponding dataset key. Set
-`grid_res: 0.25` in the reference override for ERA5-Land surface albedo,
-ERA5-Land latent heat, and GIMMS LAI4g.
+Find the dataset IDs, variables, year ranges and annual YAML files for the public
+ERA5-Land records in the [ERA5-Land Zenodo catalog](docs/manual/zenodo/era5-land.md).
+
+For the other annual datasets, choose the manifest for the evaluation variable
+and include it under the corresponding dataset key. Set `grid_res: 0.25` in the
+reference override for GIMMS LAI4g.
 
 | Dataset | Evaluation variable | Annual manifest |
 | --- | --- | --- |
-| ERA5LAND_LowRes | Surface_Wind_Speed | [1950–2022 YAML](docs/manual/zenodo/era5-land-wind-speed.yaml) |
-| ERA5LAND_LowRes | Surface_Albedo | [1979–2020 YAML](docs/manual/zenodo/era5-land-surface-albedo.yaml) |
-| ERA5LAND_LowRes | Latent_Heat | [1980–2022 YAML](docs/manual/zenodo/era5-land-latent-heat.yaml) |
 | FLUXCOM-X-BASE_LowRes | Gross_Primary_Productivity | [2001–2020 YAML](docs/manual/zenodo/fluxcom-x-base-gpp.yaml) |
 | FLUXCOM-X-BASE_LowRes | Net_Ecosystem_Exchange | [2001–2020 YAML](docs/manual/zenodo/fluxcom-x-base-nee.yaml) |
 | FLUXCOM-X-BASE_LowRes | Evapotranspiration | [2001–2020 YAML](docs/manual/zenodo/fluxcom-x-base-et.yaml) |

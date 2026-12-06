@@ -1,0 +1,294 @@
+record_id: 24841597
+years:
+  1950:
+    filename: ERA5LAND_1950_tp_1D_0p25.nc
+    size: 189150558
+    sha256: ec32c1c2bdac35a7d2de0fb88489f71cbd082d7e2ad0a591ff27e64d9647d971
+  1951:
+    filename: ERA5LAND_1951_tp_1D_0p25.nc
+    size: 188465722
+    sha256: dd4810add5b3272d4f47b010814d198c588b661c3bcfe231ddcb9a7528f1ad76
+  1952:
+    filename: ERA5LAND_1952_tp_1D_0p25.nc
+    size: 189799901
+    sha256: 96cf4ad6c59148f84bf45af93d61824f30c822931b46962998634b1f317f176b
+  1953:
+    filename: ERA5LAND_1953_tp_1D_0p25.nc
+    size: 195264878
+    sha256: 8cb27785345ade13d85d0e1664f71ad1387fb3e35da7e7eac30aad3a434cbd9f
+  1954:
+    filename: ERA5LAND_1954_tp_1D_0p25.nc
+    size: 191493317
+    sha256: 4790af6cce9cb1c53dc313698e7f80fdd80d551f2b5dcce74a2ed0ff8cba75e0
+  1955:
+    filename: ERA5LAND_1955_tp_1D_0p25.nc
+    size: 194269165
+    sha256: 6ade872eec87eb7183968497d0c9e0bebb5b84151a2fe071649c6e3bd6ef7079
+  1956:
+    filename: ERA5LAND_1956_tp_1D_0p25.nc
+    size: 195456159
+    sha256: 95ca1f96084347c0554cb822023c52ebf817ef8cb6fd8e35410be95c0b536940
+  1957:
+    filename: ERA5LAND_1957_tp_1D_0p25.nc
+    size: 193946821
+    sha256: ffa8dfe6074f8a94d6b448ba7ad87934f5bc351b32e55b93b1c35bd459b97913
+  1958:
+    filename: ERA5LAND_1958_tp_1D_0p25.nc
+    size: 190950502
+    sha256: c20f7bb6a17f2fbd1fb0462d8d08f4700a1eb0dae5477dbb55ae7ca3204735c2
+  1959:
+    filename: ERA5LAND_1959_tp_1D_0p25.nc
+    size: 192515532
+    sha256: 9e3e90b39a5d174b686b472c16167bcd3b04bf284f86a01546736769a44664e3
+  1960:
+    filename: ERA5LAND_1960_tp_1D_0p25.nc
+    size: 192172677
+    sha256: 21649393d90eacf58bc567c96b9a5ef692f56f4fc2fb729a5774e4d446f894cd
+  1961:
+    filename: ERA5LAND_1961_tp_1D_0p25.nc
+    size: 190955109
+    sha256: cc98ad8dc71e5cde0311840d0d430915db287f33a53036ff910f7b692554c199
+  1962:
+    filename: ERA5LAND_1962_tp_1D_0p25.nc
+    size: 195566085
+    sha256: 7e085307f8372b8beb1bb9d8e62063b09d1b8ec483629f84873d405c4ef5b156
+  1963:
+    filename: ERA5LAND_1963_tp_1D_0p25.nc
+    size: 194609102
+    sha256: 366a61cb8229126eb2e352d7940b74441df237cf6522b6a415c93ca377a7a97d
+  1964:
+    filename: ERA5LAND_1964_tp_1D_0p25.nc
+    size: 191394221
+    sha256: b46ce9621f77337ea6caa69dd31c8259bb155f89746e8fbfe7a9db974447bbed
+  1965:
+    filename: ERA5LAND_1965_tp_1D_0p25.nc
+    size: 192551469
+    sha256: 101ee4f16018f6d930d49e7941720d3975a482d1aa8b6ac10d7a4eb3b41d2643
+  1966:
+    filename: ERA5LAND_1966_tp_1D_0p25.nc
+    size: 189346225
+    sha256: bb71a26655c9f081fedebf589775a55df65ed3236a33d1ec69c491a46c6ef65f
+  1967:
+    filename: ERA5LAND_1967_tp_1D_0p25.nc
+    size: 190898665
+    sha256: f563dc7a0437e1d3edc70f119fda0192d59bdcb96ef2795dc25f7613d606c756
+  1968:
+    filename: ERA5LAND_1968_tp_1D_0p25.nc
+    size: 194395759
+    sha256: adfa50b466644a2e512b4dd0db446244348ce97baac405e2813fc887e703c045
+  1969:
+    filename: ERA5LAND_1969_tp_1D_0p25.nc
+    size: 193379723
+    sha256: c9b15b66648611e302067de1d3ce9aa6cf051237d78624126c818a0e890b9e7c
+  1970:
+    filename: ERA5LAND_1970_tp_1D_0p25.nc
+    size: 193097114
+    sha256: b7a0279c6782d554bad97db917609368eeab45561e75a96c6dab398358e71a4f
+  1971:
+    filename: ERA5LAND_1971_tp_1D_0p25.nc
+    size: 196547021
+    sha256: a432d101f63ab25c57bcb907efa037057082193b47c2d3f1e8f275a2e190765e
+  1972:
+    filename: ERA5LAND_1972_tp_1D_0p25.nc
+    size: 197307266
+    sha256: bde3b69c33d5a35a10f5984cc35b3caf4f86d432d901db0251356159d43bbb7f
+  1973:
+    filename: ERA5LAND_1973_tp_1D_0p25.nc
+    size: 196238365
+    sha256: 92800b1e68a937202d7e95ac14579e66edc21b50327e71bd3166b176fa578fcb
+  1974:
+    filename: ERA5LAND_1974_tp_1D_0p25.nc
+    size: 193040664
+    sha256: 496f550413765a0e5c47c8750704ff182cba0b2c678e56615ea0863f07770543
+  1975:
+    filename: ERA5LAND_1975_tp_1D_0p25.nc
+    size: 196417147
+    sha256: a89d8a13ca30885b1ae46a4ed4eb3d0a1891c814e9d702eb694bad53b648eb7a
+  1976:
+    filename: ERA5LAND_1976_tp_1D_0p25.nc
+    size: 198070608
+    sha256: 53233d5bceb38ab4f820958e8fbff557bcf5c6f24826d8e44b9e30a682d2619b
+  1977:
+    filename: ERA5LAND_1977_tp_1D_0p25.nc
+    size: 197486473
+    sha256: bcd66b717d8391c076d0ca2348fd6cd60c8a58393e55c0f398cb686d1ddbe32f
+  1978:
+    filename: ERA5LAND_1978_tp_1D_0p25.nc
+    size: 194526085
+    sha256: 1f5ff4d32dd009f48c2ce07b4f2097ae9a6bfa3e9441e7098cbe71d280217def
+  1979:
+    filename: ERA5LAND_1979_tp_1D_0p25.nc
+    size: 195757279
+    sha256: 81f41583809a17555c5620ff3acbc8ca3c80c24b0e3f082a7cf325d91bad9832
+  1980:
+    filename: ERA5LAND_1980_tp_1D_0p25.nc
+    size: 197218664
+    sha256: 58c9839288ac2580bcccc9df38559e38733d90024e8287a13ee5e51460599bce
+  1981:
+    filename: ERA5LAND_1981_tp_1D_0p25.nc
+    size: 197244270
+    sha256: b425269a8315a0531b43d11d036cdb377c469fa3f2c42fb6f288357f35415bc4
+  1982:
+    filename: ERA5LAND_1982_tp_1D_0p25.nc
+    size: 197833176
+    sha256: 2c78a7f47ecd9709acb6e22255a30371f7b7b1cdd8b3e557da40832f9cb29d37
+  1983:
+    filename: ERA5LAND_1983_tp_1D_0p25.nc
+    size: 195031405
+    sha256: 358bccb771dd34a38dd8a12b536a666a325e7f497ca48ab5a9c010d1dd02f4bb
+  1984:
+    filename: ERA5LAND_1984_tp_1D_0p25.nc
+    size: 198399910
+    sha256: 1937ed951a45c4905c2e7d8360f049e6c976bb38c91327e317fe834d4f6448ab
+  1985:
+    filename: ERA5LAND_1985_tp_1D_0p25.nc
+    size: 198607178
+    sha256: 0e60e25334f1b9c10a10c3e1b760e78fb6ad3165b1fbb6adb86ebb6e06695137
+  1986:
+    filename: ERA5LAND_1986_tp_1D_0p25.nc
+    size: 197329475
+    sha256: 58f522f3fd5419cb7748de38d670d5f17b64d06eff66b283e3e70ec19476128b
+  1987:
+    filename: ERA5LAND_1987_tp_1D_0p25.nc
+    size: 192389291
+    sha256: caf86fd5cb39c2b8ea53ef580fbec34382fc11977cd681a14049110766d9f2e3
+  1988:
+    filename: ERA5LAND_1988_tp_1D_0p25.nc
+    size: 195285255
+    sha256: 0c351a3d9fd06e2ebd2147444eef41fccee64c4fa6c8cd6c0c4901cdc4fd1ee5
+  1989:
+    filename: ERA5LAND_1989_tp_1D_0p25.nc
+    size: 195523444
+    sha256: 72d2aa520bb776c922dae8f1fa59235daa6bbcab5a36feb354253a16763bd8f0
+  1990:
+    filename: ERA5LAND_1990_tp_1D_0p25.nc
+    size: 195551672
+    sha256: 612425ff8adfd700f1e6b605571b9f6d6083764afee4803a69605cca775f30ab
+  1991:
+    filename: ERA5LAND_1991_tp_1D_0p25.nc
+    size: 194239552
+    sha256: 466056ece007babd35ac1420f80fc630fa843823ea15dca8f21d608e2449bdc2
+  1992:
+    filename: ERA5LAND_1992_tp_1D_0p25.nc
+    size: 197688765
+    sha256: 7a3a1e78a7e820d76494883d72819842343a25d4e2fe83f01ea12f6997aa5746
+  1993:
+    filename: ERA5LAND_1993_tp_1D_0p25.nc
+    size: 196966893
+    sha256: a5c71ad1c27aad33bb3b529493a4b93b77482452b3993e595fc6be4d8152c61e
+  1994:
+    filename: ERA5LAND_1994_tp_1D_0p25.nc
+    size: 193531299
+    sha256: 637be9ffabf4f39a9dbf1015867cbf63f812c5d2028dcdf5387f1457c9a17d66
+  1995:
+    filename: ERA5LAND_1995_tp_1D_0p25.nc
+    size: 195314891
+    sha256: 92d062e2c2f28343e65f6f657236bf6713f3a4f48b042a308f4295e59d932d99
+  1996:
+    filename: ERA5LAND_1996_tp_1D_0p25.nc
+    size: 192295779
+    sha256: d4ae99123cae8b75bf343cce3a202de4f2f533f4cd95d64702251d4ec1e2febc
+  1997:
+    filename: ERA5LAND_1997_tp_1D_0p25.nc
+    size: 195055350
+    sha256: acfd5ed27a6ee46c97b617ae212e35934caac172af73fcd0c2f8ea9e23915d7b
+  1998:
+    filename: ERA5LAND_1998_tp_1D_0p25.nc
+    size: 191243898
+    sha256: a08db299347022d51550eca02e8dc5e83353024ae999cb3d2dcd90f7eef1b800
+  1999:
+    filename: ERA5LAND_1999_tp_1D_0p25.nc
+    size: 194876408
+    sha256: ff7f7564d2ce8fcf48e5c1430da27d2a781129c3764950e1dfb6673230470bfc
+  2000:
+    filename: ERA5LAND_2000_tp_1D_0p25.nc
+    size: 192104513
+    sha256: f847456de9121c5104160ddfed1439255b21a03e9e0a981434fc791b4ac6cab1
+  2001:
+    filename: ERA5LAND_2001_tp_1D_0p25.nc
+    size: 192823330
+    sha256: 74198a6ccaebfa2aa6ffa9b0b29eb951243af8a937959d1dbc24b3cffdef85a2
+  2002:
+    filename: ERA5LAND_2002_tp_1D_0p25.nc
+    size: 192992763
+    sha256: 2225d84be6cb0af26157f9f86ce6c9411e2c5931c8f8bbda5487ef589ae271ea
+  2003:
+    filename: ERA5LAND_2003_tp_1D_0p25.nc
+    size: 192158859
+    sha256: 32d7945edf26fa3bb5a2ad83a0f1695345e18e202fc0cf6db5a06adba032c2b2
+  2004:
+    filename: ERA5LAND_2004_tp_1D_0p25.nc
+    size: 196391217
+    sha256: bd6caa43b268881c4c6fab4bbb2a267b34d3891a8e1319b2db851b9177b8d56d
+  2005:
+    filename: ERA5LAND_2005_tp_1D_0p25.nc
+    size: 194164295
+    sha256: 31f30d2545f6038745a87b9c3687bf8cc79288dfe0380cc64808d940cae43488
+  2006:
+    filename: ERA5LAND_2006_tp_1D_0p25.nc
+    size: 196256013
+    sha256: 5d91c44a46c067e076b40fa45820cddf19503df93d76ca6cfcb9c41fd8c8c589
+  2007:
+    filename: ERA5LAND_2007_tp_1D_0p25.nc
+    size: 191738092
+    sha256: 4708722ff529af0f2c54d3198c2d4de4c58066b922af3689624ab5f1bfdf4d87
+  2008:
+    filename: ERA5LAND_2008_tp_1D_0p25.nc
+    size: 195441581
+    sha256: a2ea52dae8450d82183c262aaba3558e779643d300cc1c1c5ed04ce26de2fa16
+  2009:
+    filename: ERA5LAND_2009_tp_1D_0p25.nc
+    size: 190737042
+    sha256: 47494f36d393cfcb2bf0b0b505566bf8ba696c8e1b17d1970a32f51d9b891880
+  2010:
+    filename: ERA5LAND_2010_tp_1D_0p25.nc
+    size: 195943359
+    sha256: 46d31ce38f122888b71522bb89d52fb8ba1a14b900dd741ddb99650f95704265
+  2011:
+    filename: ERA5LAND_2011_tp_1D_0p25.nc
+    size: 192647900
+    sha256: e944c676b67d68ba64e82a80373c8f42508c4b99dd354a41529d4b107a2d161e
+  2012:
+    filename: ERA5LAND_2012_tp_1D_0p25.nc
+    size: 195808527
+    sha256: 3bc7f3a46394165dcc01a8d531fa5a0023c523326b4cbff028d12f599ff54ec6
+  2013:
+    filename: ERA5LAND_2013_tp_1D_0p25.nc
+    size: 192714923
+    sha256: 7b572317ebeaa83c1bdcb15218c3e546739e71463d3308823098491c953d73ac
+  2014:
+    filename: ERA5LAND_2014_tp_1D_0p25.nc
+    size: 194967945
+    sha256: b6c0f257e674ed906222cfb715f21ce8cfa0c081461ba3157c6e61ac0480d56b
+  2015:
+    filename: ERA5LAND_2015_tp_1D_0p25.nc
+    size: 195421965
+    sha256: 7265b077c2ab5a86d5c043c7429c1b1f4a9fa7c3e256c86e27a128cacb8ababf
+  2016:
+    filename: ERA5LAND_2016_tp_1D_0p25.nc
+    size: 195980312
+    sha256: bf0a8eeb9104a3a7ebae7f1f13e2a2e8a48e35d8da1c9d8ec109287e32c2c2cd
+  2017:
+    filename: ERA5LAND_2017_tp_1D_0p25.nc
+    size: 191751309
+    sha256: 38180decf3ba5530c872bcd242d9aef5ca202329e8460f300ff9c930f5780ecc
+  2018:
+    filename: ERA5LAND_2018_tp_1D_0p25.nc
+    size: 197035637
+    sha256: ca54034f78fa2f93e2cdd3527a43326d43a9a0cad2f57ad677cb3e57bdfe81e2
+  2019:
+    filename: ERA5LAND_2019_tp_1D_0p25.nc
+    size: 195399656
+    sha256: ff67c4ed9f367da2f6f2a9a85b4642b4afc8f547362c1b54b2166d5e0bd435c7
+  2020:
+    filename: ERA5LAND_2020_tp_1D_0p25.nc
+    size: 189871965
+    sha256: e1f9a04a3caff1c97496f54dc6fc58b1b6d8a0ec5439196b69f20cfeb3537fb7
+  2021:
+    filename: ERA5LAND_2021_tp_1D_0p25.nc
+    size: 193265171
+    sha256: 89ab0fc5922081a19a4b607a8117e9ab9fa4c6d0efff74355f9318f0e0a095de
+  2022:
+    filename: ERA5LAND_2022_tp_1D_0p25.nc
+    size: 195399704
+    sha256: 4b9c996ea29302a2f08a27472342d994facc249ab4cfeb3d8ad7179a55696295

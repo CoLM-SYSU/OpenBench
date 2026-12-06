@@ -1,0 +1,214 @@
+record_id: 24875725
+years:
+  1970:
+    filename: ERA5LAND_1970_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 474156857
+    sha256: 1db5964e8085b75dc753b8c2bda9e38fc70298974f892e56dac5cf9a3e69ca1a
+  1971:
+    filename: ERA5LAND_1971_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 473926120
+    sha256: 4bc991d2a85e3ab23d9bd8626f03f9bc5c45652ac7f5e0abcf73311dce160050
+  1972:
+    filename: ERA5LAND_1972_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 475217173
+    sha256: f2c100d3891042c651f68cd49357ee615a9230cdd2935e6f22d512231935c600
+  1973:
+    filename: ERA5LAND_1973_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 472637371
+    sha256: 0a50dc0b2e4492c66ff874611fc50a419f3221d518b1f5a0da75538a8f561c00
+  1974:
+    filename: ERA5LAND_1974_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 472203698
+    sha256: c6bb012090f25315dcbb6d4983a14337edb23086407b5984c712ddb8afc110e2
+  1975:
+    filename: ERA5LAND_1975_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 471905973
+    sha256: d3403c24ff6044e0f15f8aa29dd0b70b42bb6179129c80e240b232b329365891
+  1976:
+    filename: ERA5LAND_1976_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 472481628
+    sha256: 026ff19f70cd5425de7eee83edca6bc6f47cf0c1b53d4319a996cf8fd141a423
+  1977:
+    filename: ERA5LAND_1977_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 473076126
+    sha256: c428144a0731499696152a3ddab0a44883f2dbb7156331dbd443b112124c43bd
+  1978:
+    filename: ERA5LAND_1978_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 472056882
+    sha256: cc2082529e78988e4bc07ce3f4451f8a928dd34af64175cde06145291f088366
+  1979:
+    filename: ERA5LAND_1979_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 473361396
+    sha256: 26600af6b3f33de9bc1ec1b415badfec8a57378088f219a3609ac786f0529d3a
+  1980:
+    filename: ERA5LAND_1980_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 478888173
+    sha256: cd94d93ae6250e2befd674b2c453fe8ecfc51b02985587d7a3ae6137897e6591
+  1981:
+    filename: ERA5LAND_1981_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 477075629
+    sha256: 80bb4c6ba65f40e2016d08dfba41e34183996652163a1a7f54db87e93b8eccfa
+  1982:
+    filename: ERA5LAND_1982_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 474641902
+    sha256: fbf43600f91ad2b3142df67d8932d15f3a0132dc26531e0ffd83e82c6659ff3f
+  1983:
+    filename: ERA5LAND_1983_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 474658226
+    sha256: c811f9d921a3e6eadf3319d1f8aa85e6c69504f9342c618a6fe763117a6b2883
+  1984:
+    filename: ERA5LAND_1984_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 477194533
+    sha256: ecdc379faa43dbd8cadb190e4212bb209d4530ea87f7f7164ed9b9290839a8c8
+  1985:
+    filename: ERA5LAND_1985_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 474547315
+    sha256: 0af896631fd31a62a287f0b8898cc08a59f8ba744ed3904bf20f2cbd565bf9cb
+  1986:
+    filename: ERA5LAND_1986_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 475129664
+    sha256: f8d29031ff5c0b23c26f89670a64392cacacad6a7445139f1490b25a7dac4042
+  1987:
+    filename: ERA5LAND_1987_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 474180619
+    sha256: 6f7b001ff7a70822dc524fa5b91633a25a4239d365ea6879dbefe76b33ef7edb
+  1988:
+    filename: ERA5LAND_1988_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 475804527
+    sha256: 9fb647be5fbb5d71ea47429251628c445e47e8cbb4e25eb888a2f17dc7358998
+  1989:
+    filename: ERA5LAND_1989_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 474369639
+    sha256: d1f3447c2a6828a1c959b7e38f56a200e9230ac280be4a404b0e3b4b2f92dd10
+  1990:
+    filename: ERA5LAND_1990_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 475725254
+    sha256: e2e586f05fb49c3bcb9c0e9b980d699a126dd2acfbf0a50f4ed086c5b48ff410
+  1991:
+    filename: ERA5LAND_1991_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 476404402
+    sha256: bec89039cbf7dbfd89bcc1a1b376f0c96af7eff3679b91cd698773ee7de8a39c
+  1992:
+    filename: ERA5LAND_1992_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 476233027
+    sha256: d8ba28a8f8a2c60c5458ef0e9b599184a20c97c662e41c2e2f6723f4d4d49bb7
+  1993:
+    filename: ERA5LAND_1993_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 474497359
+    sha256: 8f17ee81e74e74cd01dcab6f5a5ca77667c76dbcb0d6f9d2f74621e7ecba5994
+  1994:
+    filename: ERA5LAND_1994_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 473959252
+    sha256: 3c8008a61f76b22ac51b916bb5076442a6e52a4259f3728f94f620348a063f78
+  1995:
+    filename: ERA5LAND_1995_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 474225887
+    sha256: 21589e8bfb2f994bdcf09d038b6944308cd2a5bd0557778ba0e9fb57a25f901c
+  1996:
+    filename: ERA5LAND_1996_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 476622818
+    sha256: c5861b3b6d5ccb9d345aad4cf051b83f1daf2276a43f51492fa3c338723ef09b
+  1997:
+    filename: ERA5LAND_1997_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 473240441
+    sha256: eaa8d7c57466cd1220c75bb57a94a923456729a50bb3fb53521f3a52d80699af
+  1998:
+    filename: ERA5LAND_1998_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 474011171
+    sha256: 8c812f672115a3dcaef3d990b2ae3fa6c24d44cd65856bc4789c9e899e7ad092
+  1999:
+    filename: ERA5LAND_1999_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 475630732
+    sha256: 606f75ce8ad55ba93c211e4271fcecb33005d3cd714775a658caabb1b4422f17
+  2000:
+    filename: ERA5LAND_2000_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 475084019
+    sha256: f3825231328499e89c60f25c4973f9d2aee259c3f66baebfb521c0de3c5f2ae5
+  2001:
+    filename: ERA5LAND_2001_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 475436257
+    sha256: 1ec428de7ebd94439953c8a47568585432a0aa513bd0c066c601d38855b83d35
+  2002:
+    filename: ERA5LAND_2002_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 475996298
+    sha256: e70f9c56a53f9ba186eafc1b9727f00e66a26073ebd5ccd2b6c742de33302597
+  2003:
+    filename: ERA5LAND_2003_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 474844688
+    sha256: fa9f3ad4c0782143bccde2dd36b497bca72c7532b37f264e8743b6b39abd789a
+  2004:
+    filename: ERA5LAND_2004_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 475033241
+    sha256: 04fcfc4d27d81babde7e6e906cd578fa7f0f6b08a65f7b8ccbef304167deded0
+  2005:
+    filename: ERA5LAND_2005_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 475720931
+    sha256: 8d74b631dc4561546ba8448927be653fef1b0c4ebb633b2e2f85351c2443dba4
+  2006:
+    filename: ERA5LAND_2006_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 474190672
+    sha256: 57f2a76e1b29e2e055dbb618656e793089586a6320cc8c785ceaf243e32598dc
+  2007:
+    filename: ERA5LAND_2007_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 476552316
+    sha256: 037e2f339a4c9d58c9d8c89518efd1011c232c204361415226006aecfac3b410
+  2008:
+    filename: ERA5LAND_2008_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 475585614
+    sha256: 0f53909cb7f7e99bf6e195e93e0af1333c749b575427a426facfc14fc78390ae
+  2009:
+    filename: ERA5LAND_2009_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 476786142
+    sha256: d9ada34f4df813c8dd1f1781dae1d97b3aa016783688cc5526a459aee1bc4337
+  2010:
+    filename: ERA5LAND_2010_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 475173350
+    sha256: f8683316c371cc6eb575172e032ff1b3ab09da35b24bb2c2a88faaf962a95b6e
+  2011:
+    filename: ERA5LAND_2011_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 476267294
+    sha256: a10a0130aa4649c774094cb1aae4e7a3edc4841227f73910bd39ffba9813055b
+  2012:
+    filename: ERA5LAND_2012_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 475434140
+    sha256: e910a81b1bd65112989a3a94a93676ebd1f25836f64bd598dd8ea3171a610b9f
+  2013:
+    filename: ERA5LAND_2013_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 475898805
+    sha256: 3312229376445505553f0a0beb78d0457377d5cc4b6f447b6070f2c266be3eb8
+  2014:
+    filename: ERA5LAND_2014_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 474604063
+    sha256: 082977d880655f5d72a35634514dee119e8fb9a5ab58b300abd84c3939c72c03
+  2015:
+    filename: ERA5LAND_2015_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 474360024
+    sha256: a1c7d4113a683db718aa2a67bda074c1fff0945e6c7ed7a9b0e5d3935cc551dd
+  2016:
+    filename: ERA5LAND_2016_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 477225795
+    sha256: d247f7739877597ae6d8659e942138d35d2e78a62fc67b8a3dd0bed7528be7f2
+  2017:
+    filename: ERA5LAND_2017_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 475769959
+    sha256: 7f0f9e46b428a85a83e20db303fb187a949cafd1f07f7b2a36b52ff80efd75e7
+  2018:
+    filename: ERA5LAND_2018_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 477540779
+    sha256: 7d5532a02739b83633199478df028539c33d8dd1daf0563354c01a2db9cf7a68
+  2019:
+    filename: ERA5LAND_2019_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 476224995
+    sha256: 14f2902871cf0c2138a3455bc8b91b227ce81b870b7b1be634a1f1954f86d461
+  2020:
+    filename: ERA5LAND_2020_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 478791625
+    sha256: b70d7a78728bc0dc9ed763a4ff702639d55943205bc90cb6d46dd1a592fd2b78
+  2021:
+    filename: ERA5LAND_2021_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 476936342
+    sha256: 874a8832c391822337ac703175d6cd1512c08b59772cb93ea70f9ef45c9b5f2c
+  2022:
+    filename: ERA5LAND_2022_daymean_surface_latent_heat_flux_1D_0p25.nc
+    size: 477242053
+    sha256: 519cd42179d392cc44065433d72ce0a6ebdf7f2a08f392944dc9080f5079f45f

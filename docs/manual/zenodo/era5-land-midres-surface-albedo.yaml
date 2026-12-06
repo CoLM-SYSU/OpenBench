@@ -1,0 +1,170 @@
+record_id: 24841787
+years:
+  1979:
+    filename: ERA5LAND_1979_albedo_1D_0p25.nc
+    size: 381367960
+    sha256: 3ed5d4f2cf2e25a988bc27ab3033011472d333a9db991a21e37eb084c1112153
+  1980:
+    filename: ERA5LAND_1980_albedo_1D_0p25.nc
+    size: 382303136
+    sha256: 72d1dcc840f262ca9d856df69fa2102c090a9aff454147009c470b76650ec9c0
+  1981:
+    filename: ERA5LAND_1981_albedo_1D_0p25.nc
+    size: 381472476
+    sha256: 9096df25f7d164bf6b4a78e60a0f5ec1edb57b28e19bd887c6cf53c18144c474
+  1982:
+    filename: ERA5LAND_1982_albedo_1D_0p25.nc
+    size: 381534905
+    sha256: 0444341e2433fa017ba90c6633dd9d0313a75d664b32af66a456656f9682c70b
+  1983:
+    filename: ERA5LAND_1983_albedo_1D_0p25.nc
+    size: 381052522
+    sha256: 40941f35c60a7ff38d90fb8d9360f8233702a5601bf6f025f6b7f3f8e21abc45
+  1984:
+    filename: ERA5LAND_1984_albedo_1D_0p25.nc
+    size: 382355678
+    sha256: 1e21ed6b85481ea4d994d225f8b02e9beb6f266f67a3b77c038c6a23c8a06091
+  1985:
+    filename: ERA5LAND_1985_albedo_1D_0p25.nc
+    size: 381164722
+    sha256: 4219b9b8269f6bd58314516b081e9411b6f8705501350b6b149c210deec390ce
+  1986:
+    filename: ERA5LAND_1986_albedo_1D_0p25.nc
+    size: 381145306
+    sha256: 50aae96e98941d3613a75bd318fbbfce625680061b3bfb24b60f2ff6331106f9
+  1987:
+    filename: ERA5LAND_1987_albedo_1D_0p25.nc
+    size: 381240573
+    sha256: 3cb9f38e5ca0d517791f6d011b4f60a249a88796959b865c7d48c3ae59aab4ef
+  1988:
+    filename: ERA5LAND_1988_albedo_1D_0p25.nc
+    size: 382385497
+    sha256: 216f9488edfbb4d4eac248163341edc1a331be4d138994a34ff7a82a1e2989dc
+  1989:
+    filename: ERA5LAND_1989_albedo_1D_0p25.nc
+    size: 381189055
+    sha256: e1e461fe64b69180081e149527796cd82e461da955783a187e89324749cb0f3e
+  1990:
+    filename: ERA5LAND_1990_albedo_1D_0p25.nc
+    size: 381285606
+    sha256: e7524108792517925e3c46bc5a8a49c440a4477e3ec30761b322405d28743aa9
+  1991:
+    filename: ERA5LAND_1991_albedo_1D_0p25.nc
+    size: 381241420
+    sha256: d62040312acd69e6b833078cca270b4752be1aaa07005ef752f2470edc0c38a3
+  1992:
+    filename: ERA5LAND_1992_albedo_1D_0p25.nc
+    size: 382005474
+    sha256: 93aaeefc83e3ed2700f4db2cc0d4c894620469ab5ca41c0bf902682030586798
+  1993:
+    filename: ERA5LAND_1993_albedo_1D_0p25.nc
+    size: 381438742
+    sha256: 98e86dbfd0d79de14a8405cd23ec5d69904b72ae40dbc0052676d1449ad700a1
+  1994:
+    filename: ERA5LAND_1994_albedo_1D_0p25.nc
+    size: 381094734
+    sha256: f6267db3b4c26245934dac6540a7db8e89a77b633ec735bebdada3b43f059a09
+  1995:
+    filename: ERA5LAND_1995_albedo_1D_0p25.nc
+    size: 380893253
+    sha256: 0d4ec5f2c659dbb7ce410ba0f40e0ed41150dbc9ee669c92d941ba59b968c6d9
+  1996:
+    filename: ERA5LAND_1996_albedo_1D_0p25.nc
+    size: 382427644
+    sha256: f09880a50fcdd094bf9f0887cb00ffc4e911458d7a8ec102cf13557f73df9823
+  1997:
+    filename: ERA5LAND_1997_albedo_1D_0p25.nc
+    size: 381213455
+    sha256: 8ccb91be3c63125222a8e9cf70a19591674378110f88933a133a23e36de1ebca
+  1998:
+    filename: ERA5LAND_1998_albedo_1D_0p25.nc
+    size: 381468117
+    sha256: 99f1c7fc8f073b0c0281ff57437a973676170815efdb0c8f5c638840393e8555
+  1999:
+    filename: ERA5LAND_1999_albedo_1D_0p25.nc
+    size: 381388719
+    sha256: 755277cc2b1383033106a938df655c821a06c14a0100dc32415cbce3a5be26af
+  2000:
+    filename: ERA5LAND_2000_albedo_1D_0p25.nc
+    size: 382217770
+    sha256: 39a204ff7aa107d04ca3f5ea96d8cb95c82ef0ae901e1b7fe677724ecc7df6c4
+  2001:
+    filename: ERA5LAND_2001_albedo_1D_0p25.nc
+    size: 381020068
+    sha256: 55e03997df665c2deb757168f2210e135b8bc50d8c702e9143b2ece23c9ebe34
+  2002:
+    filename: ERA5LAND_2002_albedo_1D_0p25.nc
+    size: 381329659
+    sha256: 05c9aa2806095dab6b0ea1bd290df890c38d5f17367dc5c6a96afc2960e92e50
+  2003:
+    filename: ERA5LAND_2003_albedo_1D_0p25.nc
+    size: 381183398
+    sha256: fe46ea79c11955ef8e86544b51181e2b9b96e3f58d537b5d56ac9eceaa73f5c9
+  2004:
+    filename: ERA5LAND_2004_albedo_1D_0p25.nc
+    size: 382010155
+    sha256: 280b8b8303e40a7240ed4351264bb461b8811bf4220ab74958fe148195f14da7
+  2005:
+    filename: ERA5LAND_2005_albedo_1D_0p25.nc
+    size: 381121017
+    sha256: 6c8fbcfb3d9b71e01d53fa2d83ce12df9e4e009c9ce076cee21b2537fc2af23a
+  2006:
+    filename: ERA5LAND_2006_albedo_1D_0p25.nc
+    size: 381356398
+    sha256: cc71cd5cad8bd25ab06787e2fa11395fa354f47d00babea13f8d53686b80b631
+  2007:
+    filename: ERA5LAND_2007_albedo_1D_0p25.nc
+    size: 381157781
+    sha256: 101240b39b6098d83066c8e4edebb2fcd94cda93da6d1aa53edcdea9c8a3eb04
+  2008:
+    filename: ERA5LAND_2008_albedo_1D_0p25.nc
+    size: 382265298
+    sha256: 2b5d760857ccaea99c38a954a5c85282ec41e900c03e5b4bac24cc19bb8710c2
+  2009:
+    filename: ERA5LAND_2009_albedo_1D_0p25.nc
+    size: 381202633
+    sha256: 6d66f74efab96a457b351329bac53b2071f025b3b878cb7154ac7ab937ba507a
+  2010:
+    filename: ERA5LAND_2010_albedo_1D_0p25.nc
+    size: 381474091
+    sha256: becb35ca36d5e9883a9cc78d86bdd85df44858cb89033390b1479869bb795f47
+  2011:
+    filename: ERA5LAND_2011_albedo_1D_0p25.nc
+    size: 380887600
+    sha256: 787a78fd62c9af26eb6edd13f9bcf628c37692407018896417966e599942759f
+  2012:
+    filename: ERA5LAND_2012_albedo_1D_0p25.nc
+    size: 382396743
+    sha256: d3ecdaa49fc6b7aa281aa1b422f97f533285e6fcbbd103f965ee766b5022d799
+  2013:
+    filename: ERA5LAND_2013_albedo_1D_0p25.nc
+    size: 381455098
+    sha256: c64ab7ecc1c16a70c94e42b8cad1045708f93c49926e8674a4b3b92e1ff9f562
+  2014:
+    filename: ERA5LAND_2014_albedo_1D_0p25.nc
+    size: 381074271
+    sha256: 754c4bfb8e2e5e15816adf1764a022e60dad7cc96cb42e5419f1cbc05d0eca59
+  2015:
+    filename: ERA5LAND_2015_albedo_1D_0p25.nc
+    size: 381689474
+    sha256: 871a1942e7a9ffd3f0dedc3940251d6f475d2188248145b5f1d2076cf03a7254
+  2016:
+    filename: ERA5LAND_2016_albedo_1D_0p25.nc
+    size: 382785736
+    sha256: 61e2832e15d0dd8e82a08795944fa98da6b165ff18652ec8fcbe8d1c9048d25f
+  2017:
+    filename: ERA5LAND_2017_albedo_1D_0p25.nc
+    size: 381259190
+    sha256: 9bc8c4d52aeaa26694707f374ad9f5d875508cc276bf90849bb3954dca23dea4
+  2018:
+    filename: ERA5LAND_2018_albedo_1D_0p25.nc
+    size: 381210151
+    sha256: 3d2b6d611f59ffb6dcc501b05817f55d34da1f899ae88f878c1589734aa8e372
+  2019:
+    filename: ERA5LAND_2019_albedo_1D_0p25.nc
+    size: 381490931
+    sha256: 9578fb06c06bf3135138de180eb04c0d46ae634ca991ec0981c0d23f87fb76ae
+  2020:
+    filename: ERA5LAND_2020_albedo_1D_0p25.nc
+    size: 382985748
+    sha256: 311ef06cc86fd051d75f995d8c52bfcbdaa8665842f4c13d1cd4291fa8ea45a9

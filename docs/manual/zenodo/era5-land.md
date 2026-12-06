@@ -1,0 +1,68 @@
+# ERA5-Land on Zenodo
+
+Select the record for the evaluation variable and matching OpenBench dataset ID.
+Each manifest pins the published record ID, size and SHA-256 for every annual
+NetCDF file. OpenBench downloads only the missing years in the evaluation period.
+
+Download the selected YAML next to the project configuration and include it under
+the corresponding dataset ID in the reference Zenodo mapping. One annual manifest
+can be selected per dataset ID. For an evaluation with several variables from the
+same dataset ID, make the annual files for the other variables available locally.
+
+ERA5LAND_LowRes defaults to 0.5° in the catalog. Set the reference override to
+0.25° for the LowRes records listed at 0.25° below. The monthly LowRes wind-speed
+record uses the 0.5° default. The daily MidRes records use the 0.25° default.
+Use the cadence and grid in the table when interpreting legacy filenames.
+
+This configuration fetches missing monthly surface net shortwave radiation files.
+
+```yaml
+reference:
+  data_root: /path/to/Reference/Grid/LowRes
+  Surface_Net_SW_Radiation: ERA5LAND_LowRes
+  overrides:
+    ERA5LAND_LowRes:
+      grid_res: 0.25
+  zenodo:
+    ERA5LAND_LowRes: !include era5-land-lowres-surface-net-sw-radiation.yaml
+```
+
+| Dataset ID | Evaluation variable | Years | Cadence and grid | Zenodo DOI | Annual manifest |
+| --- | --- | --- | --- | --- | --- |
+| ERA5LAND_LowRes | Diurnal_Max_Temperature | 1950–2022 | Monthly · 0.25° | [24837633](https://doi.org/10.5281/zenodo.24837633) | [YAML](era5-land-lowres-diurnal-max-temperature.yaml) |
+| ERA5LAND_LowRes | Diurnal_Min_Temperature | 1950–2022 | Monthly · 0.25° | [24837675](https://doi.org/10.5281/zenodo.24837675) | [YAML](era5-land-lowres-diurnal-min-temperature.yaml) |
+| ERA5LAND_LowRes | Latent_Heat | 1980–2022 | Monthly · 0.25° | [24829214](https://doi.org/10.5281/zenodo.24829214) | [YAML](era5-land-latent-heat.yaml) |
+| ERA5LAND_LowRes | Precipitation | 1950–2022 | Monthly · 0.25° | [24840957](https://doi.org/10.5281/zenodo.24840957) | [YAML](era5-land-lowres-precipitation.yaml) |
+| ERA5LAND_LowRes | Sensible_Heat | 1970–2020 | Monthly · 0.25° | [24836540](https://doi.org/10.5281/zenodo.24836540) | [YAML](era5-land-lowres-sensible-heat.yaml) |
+| ERA5LAND_LowRes | Surface_Air_Temperature | 1950–2022 | Monthly · 0.25° | [24837287](https://doi.org/10.5281/zenodo.24837287) | [YAML](era5-land-lowres-surface-air-temperature.yaml) |
+| ERA5LAND_LowRes | Surface_Albedo | 1979–2020 | Monthly · 0.25° | [24828833](https://doi.org/10.5281/zenodo.24828833) | [YAML](era5-land-surface-albedo.yaml) |
+| ERA5LAND_LowRes | Surface_Downward_LW_Radiation | 1950–2022 | Monthly · 0.25° | [24839039](https://doi.org/10.5281/zenodo.24839039) | [YAML](era5-land-lowres-surface-downward-lw-radiation.yaml) |
+| ERA5LAND_LowRes | Surface_Downward_SW_Radiation | 1950–2022 | Monthly · 0.25° | [24837036](https://doi.org/10.5281/zenodo.24837036) | [YAML](era5-land-lowres-surface-downward-sw-radiation.yaml) |
+| ERA5LAND_LowRes | Surface_Net_LW_Radiation | 1970–2020 | Monthly · 0.25° | [24835384](https://doi.org/10.5281/zenodo.24835384) | [YAML](era5-land-lowres-surface-net-lw-radiation.yaml) |
+| ERA5LAND_LowRes | Surface_Net_SW_Radiation | 1970–2020 | Monthly · 0.25° | [24829173](https://doi.org/10.5281/zenodo.24829173) | [YAML](era5-land-lowres-surface-net-sw-radiation.yaml) |
+| ERA5LAND_LowRes | Surface_Pressure | 1950–2022 | Monthly · 0.25° | [24838443](https://doi.org/10.5281/zenodo.24838443) | [YAML](era5-land-lowres-surface-pressure.yaml) |
+| ERA5LAND_LowRes | Surface_Soil_Moisture | 1950–2022 | Monthly · 0.25° | [24840830](https://doi.org/10.5281/zenodo.24840830) | [YAML](era5-land-lowres-surface-soil-moisture.yaml) |
+| ERA5LAND_LowRes | Surface_Specific_Humidity | 1980–2022 | Monthly · 0.25° | [24830458](https://doi.org/10.5281/zenodo.24830458) | [YAML](era5-land-lowres-surface-specific-humidity.yaml) |
+| ERA5LAND_LowRes | Surface_Wind_Speed | 1950–2022 | Monthly · 0.5° | [24826724](https://doi.org/10.5281/zenodo.24826724) | [YAML](era5-land-wind-speed.yaml) |
+| ERA5LAND_LowRes | Surface_Wind_Speed_U10 | 1950–2022 | Monthly · 0.25° | [24840978](https://doi.org/10.5281/zenodo.24840978) | [YAML](era5-land-lowres-surface-wind-speed-u10.yaml) |
+| ERA5LAND_LowRes | Surface_Wind_Speed_V10 | 1950–2022 | Monthly · 0.25° | [24841559](https://doi.org/10.5281/zenodo.24841559) | [YAML](era5-land-lowres-surface-wind-speed-v10.yaml) |
+| ERA5LAND_LowRes | Total_Runoff | 1950–2022 | Monthly · 0.25° | [24831433](https://doi.org/10.5281/zenodo.24831433) | [YAML](era5-land-lowres-total-runoff.yaml) |
+| ERA5LAND_MidRes | Diurnal_Max_Temperature | 1950–2022 | Daily · 0.25° | [24848361](https://doi.org/10.5281/zenodo.24848361) | [YAML](era5-land-midres-diurnal-max-temperature.yaml) |
+| ERA5LAND_MidRes | Diurnal_Min_Temperature | 1950–2022 | Daily · 0.25° | [24842720](https://doi.org/10.5281/zenodo.24842720) | [YAML](era5-land-midres-diurnal-min-temperature.yaml) |
+| ERA5LAND_MidRes | Evapotranspiration | 1970–2022 | Daily · 0.25° | [24842576](https://doi.org/10.5281/zenodo.24842576) | [YAML](era5-land-midres-evapotranspiration.yaml) |
+| ERA5LAND_MidRes | Latent_Heat | 1970–2022 | Daily · 0.25° | [24875725](https://doi.org/10.5281/zenodo.24875725) | [YAML](era5-land-midres-latent-heat.yaml) |
+| ERA5LAND_MidRes | Precipitation | 1950–2022 | Daily · 0.25° | [24841597](https://doi.org/10.5281/zenodo.24841597) | [YAML](era5-land-midres-precipitation.yaml) |
+| ERA5LAND_MidRes | Sensible_Heat | 1970–2020 | Daily · 0.25° | [24842586](https://doi.org/10.5281/zenodo.24842586) | [YAML](era5-land-midres-sensible-heat.yaml) |
+| ERA5LAND_MidRes | Soil_Moisture_Lev2 | 1950–2022 | Daily · 0.25° | [24848723](https://doi.org/10.5281/zenodo.24848723) | [YAML](era5-land-midres-soil-moisture-lev2.yaml) |
+| ERA5LAND_MidRes | Surface_Air_Temperature | 1950–2022 | Daily · 0.25° | [24842693](https://doi.org/10.5281/zenodo.24842693) | [YAML](era5-land-midres-surface-air-temperature.yaml) |
+| ERA5LAND_MidRes | Surface_Albedo | 1979–2020 | Daily · 0.25° | [24841787](https://doi.org/10.5281/zenodo.24841787) | [YAML](era5-land-midres-surface-albedo.yaml) |
+| ERA5LAND_MidRes | Surface_Downward_LW_Radiation | 1950–2022 | Daily · 0.25° | [24851892](https://doi.org/10.5281/zenodo.24851892) | [YAML](era5-land-midres-surface-downward-lw-radiation.yaml) |
+| ERA5LAND_MidRes | Surface_Downward_SW_Radiation | 1950–2022 | Daily · 0.25° | [24842574](https://doi.org/10.5281/zenodo.24842574) | [YAML](era5-land-midres-surface-downward-sw-radiation.yaml) |
+| ERA5LAND_MidRes | Surface_Net_LW_Radiation | 1970–2020 | Daily · 0.25° | [24872839](https://doi.org/10.5281/zenodo.24872839) | [YAML](era5-land-midres-surface-net-lw-radiation.yaml) |
+| ERA5LAND_MidRes | Surface_Net_SW_Radiation | 1970–2020 | Daily · 0.25° | [24842150](https://doi.org/10.5281/zenodo.24842150) | [YAML](era5-land-midres-surface-net-sw-radiation.yaml) |
+| ERA5LAND_MidRes | Surface_Pressure | 1950–2022 | Daily · 0.25° | [24848579](https://doi.org/10.5281/zenodo.24848579) | [YAML](era5-land-midres-surface-pressure.yaml) |
+| ERA5LAND_MidRes | Surface_Soil_Moisture | 1950–2022 | Daily · 0.25° | [24852489](https://doi.org/10.5281/zenodo.24852489) | [YAML](era5-land-midres-surface-soil-moisture.yaml) |
+| ERA5LAND_MidRes | Surface_Specific_Humidity | 1950–2022 | Daily · 0.25° | [24855480](https://doi.org/10.5281/zenodo.24855480) | [YAML](era5-land-midres-surface-specific-humidity.yaml) |
+| ERA5LAND_MidRes | Surface_Wind_Speed_U10 | 1950–2022 | Daily · 0.25° | [24852517](https://doi.org/10.5281/zenodo.24852517) | [YAML](era5-land-midres-surface-wind-speed-u10.yaml) |
+| ERA5LAND_MidRes | Surface_Wind_Speed_V10 | 1950–2022 | Daily · 0.25° | [24854247](https://doi.org/10.5281/zenodo.24854247) | [YAML](era5-land-midres-surface-wind-speed-v10.yaml) |
+| ERA5LAND_MidRes | Total_Runoff | 1950–2022 | Daily · 0.25° | [24871716](https://doi.org/10.5281/zenodo.24871716) | [YAML](era5-land-midres-total-runoff.yaml) |
