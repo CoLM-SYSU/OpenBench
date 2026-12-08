@@ -43,9 +43,12 @@ These ERA5-Land LowRes series support Concept DOI lookup.
 | Evaluation variable | Concept DOI | First version with a manifest |
 | --- | --- | --- |
 | Precipitation | [24840956](https://doi.org/10.5281/zenodo.24840956) | [1.0.1](https://doi.org/10.5281/zenodo.24972792) |
+| Surface_Air_Temperature | [24837286](https://doi.org/10.5281/zenodo.24837286) | [1.0.1](https://doi.org/10.5281/zenodo.24973453) |
 | Surface_Downward_LW_Radiation | [24839038](https://doi.org/10.5281/zenodo.24839038) | [1.0.1](https://doi.org/10.5281/zenodo.24973292) |
 | Surface_Downward_SW_Radiation | [24837035](https://doi.org/10.5281/zenodo.24837035) | [1.0.1](https://doi.org/10.5281/zenodo.24973293) |
 | Surface_Net_SW_Radiation | [24829172](https://doi.org/10.5281/zenodo.24829172) | [1.0.1](https://doi.org/10.5281/zenodo.24966291) |
+| Surface_Pressure | [24838442](https://doi.org/10.5281/zenodo.24838442) | [1.0.1](https://doi.org/10.5281/zenodo.24973454) |
+| Surface_Specific_Humidity | [24830457](https://doi.org/10.5281/zenodo.24830457) | [1.0.1](https://doi.org/10.5281/zenodo.24973455) |
 
 This example requests 2020 for precipitation and surface net shortwave radiation.
 
