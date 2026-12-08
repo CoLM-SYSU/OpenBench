@@ -1322,7 +1322,7 @@ GGMSEUD_LowRes:
     grid_res: scan
 GIEMS_MC_LowRes:
   name: GIEMS_MC_LowRes
-  description: GIEMS-MC Global Inundation Extent (LowRes)
+  description: Legacy sum of GIEMS-MC wetlands, permanent water and rice paddies (can exceed 100%; diagnostic only)
   category: Water
   data_type: grid
   tim_res: Month
@@ -4584,7 +4584,7 @@ GCP-VISIT-GSWP3_LowRes:
       suffix: ''
 GIEMS-MC_v1.1_LowRes:
   name: GIEMS-MC_v1.1_LowRes
-  description: GIEMS-MC_v1.1 wetland fraction (LowRes)
+  description: GIEMS-MC v1.1 inundated and saturated wetlands plus peatlands (0.25-degree monthly)
   category: Water
   data_type: grid
   tim_res: Month
