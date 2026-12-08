@@ -196,6 +196,27 @@ def test_check_time_repairs_unparseable_time_without_dropping_level_dimension():
     assert np.issubdtype(out["time"].dtype, np.datetime64)
 
 
+def test_check_time_reads_cdo_absolute_dates_instead_of_filling_requested_years():
+    from openbench.data.processing import DatasetProcessing
+
+    data = xr.DataArray(
+        np.arange(4).reshape(4, 1, 1),
+        dims=("time", "lat", "lon"),
+        coords={
+            "time": ("time", [20011215.5, 20020115.5, 20020215.25, 20020315], {"units": "day as %Y%m%d.%f"}),
+            "lat": [0.0],
+            "lon": [10.0],
+        },
+    )
+    processor = object.__new__(DatasetProcessing)
+    result = processor.check_time(data, 2002, 2002, "ME").sel(time="2002")
+    np.testing.assert_array_equal(
+        result.time.values,
+        np.array(["2002-01-15T12:00", "2002-02-15T06:00", "2002-03-15T00:00"], dtype="datetime64[ns]"),
+    )
+    np.testing.assert_array_equal(result.values[:, 0, 0], [1, 2, 3])
+
+
 def test_grid_fallback_conversion_failure_is_fatal(monkeypatch):
     import openbench.data.processing as processing
 
