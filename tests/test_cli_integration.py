@@ -577,13 +577,34 @@ def online_smap_config(annual_smap_config, monkeypatch, tmp_path):
     return config, ref_dir, published, lookups
 
 
-def test_zenodo_concept_preflight_download_provenance_and_resume(online_smap_config, monkeypatch, tmp_path):
+@pytest.mark.parametrize("manifest_dataset", [None, "SMAPL3_Monthly_Archive"])
+def test_zenodo_concept_preflight_download_provenance_and_resume(
+    online_smap_config, monkeypatch, tmp_path, manifest_dataset
+):
     from openbench.config.adapter import build_runner_bindings
     from openbench.data import zenodo, zenodo_latest
     from openbench.runner import local
     from openbench.runner.orchestration import _write_run_manifest
 
     config, ref_dir, published, lookups = online_smap_config
+    if manifest_dataset:
+        resolve_original = zenodo_latest.resolve_zenodo_manifest
+
+        def resolve_archive(concept_doi):
+            record_id, manifest = resolve_original(concept_doi)
+            return record_id, {**manifest, "dataset": manifest_dataset}
+
+        monkeypatch.setattr(zenodo_latest, "resolve_zenodo_manifest", resolve_archive)
+        result = runner.invoke(cli, ["check", str(config)])
+        assert result.exit_code == 1
+        assert "wrong dataset or variable" in result.output
+        lookups.clear()
+
+        project = yaml.safe_load(config.read_text(encoding="utf-8"))
+        settings = project["reference"]["zenodo"]["SMAPL3_LowRes"]["variables"]["Surface_Soil_Moisture"]
+        settings["manifest_dataset"] = manifest_dataset
+        config.write_text(yaml.safe_dump(project), encoding="utf-8")
+
     first = ref_dir / "SMAPL3_05deg_monthly_2025.nc"
     second = ref_dir / "SMAPL3_05deg_monthly_2026.nc"
     first.parent.mkdir(parents=True)
@@ -633,6 +654,7 @@ def test_zenodo_concept_preflight_download_provenance_and_resume(online_smap_con
     assert provenance["concept_doi"] == "10.5281/zenodo.1234"
     assert provenance["doi"] == "10.5281/zenodo.1235"
     assert provenance["record_id"] == 1235
+    assert provenance.get("manifest_dataset") == manifest_dataset
     assert provenance["years"]["2026"]["sha256"] == sha256(published[second.name]).hexdigest()
 
     resolve = zenodo_latest.resolve_zenodo_manifest
@@ -657,6 +679,15 @@ def test_zenodo_concept_preflight_download_provenance_and_resume(online_smap_con
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     provenance = manifest["zenodo_references"]["SMAPL3_LowRes"]["Surface_Soil_Moisture"]
     assert provenance["record_id"] == 1236 and provenance["doi"] == "10.5281/zenodo.1236"
+
+    if manifest_dataset:
+        settings["manifest_dataset"] = "Another_Archive"
+        config.write_text(yaml.safe_dump(project), encoding="utf-8")
+        lookups.clear()
+        result = runner.invoke(cli, ["run", str(config), "--resume"])
+        assert result.exit_code == 1
+        assert "Saved Zenodo manifest dataset differs" in result.output
+        assert not lookups
 
 
 def test_zenodo_concept_refuses_changed_local_file_before_downloading(online_smap_config, monkeypatch):

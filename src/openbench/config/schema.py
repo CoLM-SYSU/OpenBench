@@ -160,6 +160,7 @@ class ZenodoVersion:
     years: dict[int, ZenodoFile] = field(default_factory=dict)
     file: ZenodoFile | None = None
     coverage: tuple[int, int] | None = None
+    manifest_dataset: str | None = None
 
 
 @dataclass

@@ -72,11 +72,14 @@ def prepare_zenodo(cfg: OpenBenchConfig, *, resolved=None, resume=False, output_
             continue
         concept_doi = options["concept_doi"]
         dataset, variable = ref.resolved_name, ref.var_name
+        manifest_dataset = options.get("manifest_dataset", dataset)
         previous = saved.get(dataset, {}).get(variable)
 
         if previous is not None:
             if not isinstance(previous, dict) or previous.get("concept_doi") != concept_doi:
                 raise DataProcessingError(f"Saved Zenodo Concept DOI differs for {dataset}/{variable}")
+            if previous.get("manifest_dataset", dataset) != manifest_dataset:
+                raise DataProcessingError(f"Saved Zenodo manifest dataset differs for {dataset}/{variable}")
             record_id = previous.get("record_id")
             if type(record_id) is not int or record_id <= 0:
                 raise DataProcessingError(f"Invalid saved Zenodo record ID for {dataset}/{variable}")
@@ -93,7 +96,7 @@ def prepare_zenodo(cfg: OpenBenchConfig, *, resolved=None, resume=False, output_
                 fetched[concept_doi] = resolve_zenodo_manifest(concept_doi)
             record_id, manifest = fetched[concept_doi]
             whole_file, groups = _manifest_variable_entries(manifest, f"Zenodo record {record_id}")
-            if manifest.get("dataset") != dataset or variable not in groups:
+            if manifest.get("dataset") != manifest_dataset or variable not in groups:
                 raise DataProcessingError(
                     f"Zenodo record {record_id} has the wrong dataset or variable for {dataset}/{variable}"
                 )
@@ -117,6 +120,8 @@ def prepare_zenodo(cfg: OpenBenchConfig, *, resolved=None, resume=False, output_
                 version = ZenodoVersion(concept_doi, record_id, doi, years)
         except ConfigError as exc:
             raise DataProcessingError(str(exc)) from exc
+        if manifest_dataset != dataset:
+            version = replace(version, manifest_dataset=manifest_dataset)
         versions.setdefault(dataset, {})[variable] = version
     return replace(cfg, reference=replace(cfg.reference, _zenodo_versions=versions))
 
@@ -132,6 +137,8 @@ def zenodo_run_metadata(cfg: OpenBenchConfig) -> dict:
         result[dataset] = {}
         for variable, version in variables.items():
             entry = {"concept_doi": version.concept_doi, "record_id": version.record_id, "doi": version.doi}
+            if version.manifest_dataset is not None:
+                entry["manifest_dataset"] = version.manifest_dataset
             if version.file is not None:
                 entry["file"] = {**_file_metadata(version.file), "coverage": list(version.coverage)}
             else:

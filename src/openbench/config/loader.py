@@ -1112,14 +1112,25 @@ def _validate_zenodo_concepts(entry, evaluation_lookup: dict[str, str], path: st
     for variable, value in variables.items():
         if not isinstance(variable, str) or not variable.strip():
             raise ConfigError(f"{path}.variables keys must be variable names")
-        if not isinstance(value, dict) or set(value) != {"concept_doi"}:
-            raise ConfigError(f"{path}.variables.{variable} requires concept_doi")
+        variable_path = f"{path}.variables.{variable}"
+        if (
+            not isinstance(value, dict)
+            or "concept_doi" not in value
+            or set(value) - {"concept_doi", "manifest_dataset"}
+        ):
+            raise ConfigError(f"{variable_path} requires concept_doi and allows manifest_dataset")
         doi = value["concept_doi"]
         if isinstance(doi, str):
             doi = doi.strip().removeprefix("https://doi.org/")
         if not isinstance(doi, str) or not re.fullmatch(r"10\.5281/zenodo\.[1-9][0-9]{0,18}", doi):
-            raise ConfigError(f"{path}.variables.{variable}.concept_doi must be a Zenodo Concept DOI or DOI URL")
+            raise ConfigError(f"{variable_path}.concept_doi must be a Zenodo Concept DOI or DOI URL")
         normalized[variable] = {"concept_doi": doi}
+        if "manifest_dataset" in value:
+            source = value["manifest_dataset"]
+            source_path = f"{variable_path}.manifest_dataset"
+            if not isinstance(source, str):
+                raise ConfigError(f"{source_path} must be a dataset name")
+            normalized[variable]["manifest_dataset"] = _validate_path_safe_source_name(source, source_path)
     canonical = _canonicalize_variable_mapping_keys(normalized, evaluation_lookup, path=f"{path}.variables")
     return ZenodoConcepts(canonical or {})
 

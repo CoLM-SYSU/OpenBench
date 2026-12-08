@@ -724,6 +724,13 @@ def test_zenodo_concept_doi_config_rejects_other_addresses(tmp_path, concept_doi
         _load_zenodo(tmp_path, {"Annual": {"variables": {"Runoff": {"concept_doi": concept_doi}}}})
 
 
+@pytest.mark.parametrize("manifest_dataset", [None, 42, "../Archive", "Archive "])
+def test_zenodo_concept_doi_config_rejects_invalid_manifest_dataset(tmp_path, manifest_dataset):
+    variable = {"concept_doi": "10.5281/zenodo.42", "manifest_dataset": manifest_dataset}
+    with pytest.raises(ConfigError, match=r"manifest_dataset must be a (dataset|path-safe source) name"):
+        _load_zenodo(tmp_path, {"Annual": {"variables": {"Total_Runoff": variable}}})
+
+
 def test_zenodo_concept_doi_config_rejects_duplicate_variable_keys(tmp_path):
     variables = {"Runoff": {"concept_doi": "10.5281/zenodo.42"}, "RUNOFF": {"concept_doi": "10.5281/zenodo.43"}}
     with pytest.raises(ConfigError, match="duplicate variable keys"):

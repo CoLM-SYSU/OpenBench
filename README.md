@@ -672,6 +672,12 @@ annual downloads by Concept DOI.
 
 Keep the annual layout overrides shown above when selecting SMAPL3 or GPCP.
 
+Two registered names can share one release when they use the same reference
+files. If your project uses the alternate name, add `manifest_dataset` next
+to `concept_doi` for that variable and set it to the dataset ID in the
+published manifest. OpenBench still uses your selected reference's local
+file layout and records the manifest dataset with the pinned version.
+
 When one Zenodo record contains several variables, assign its Concept DOI to
 each matching variable under the dataset's `reference.zenodo` entry. The
 record's OpenBench manifest contains one annual file list for each variable.
