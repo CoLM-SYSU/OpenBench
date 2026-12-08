@@ -676,6 +676,26 @@ annual downloads by Concept DOI.
 | FLUXCOM-X-BASE_LowRes | 2001–2020 | [24826712](https://doi.org/10.5281/zenodo.24826712) | [1.0.1](https://doi.org/10.5281/zenodo.24977216) |
 
 Keep the annual layout overrides shown above when selecting SMAPL3 or GPCP.
+For annual IMERG or SMAP L4 daily snow-depth archives, use the following
+overrides along with the corresponding Zenodo record. The annual subfolders
+allow the monthly source files and the annual archive to coexist.
+
+```yaml
+reference:
+  overrides:
+    IMERG_v7_LowRes:
+      data_groupby: Year
+      variables:
+        Precipitation:
+          sub_dir: Water/Precipitation/IMERG_v7/annual
+          prefix: IMERG_monthly_0p25_
+    SMAP_L4_MidRes:
+      data_groupby: Year
+      variables:
+        Snow_Depth:
+          sub_dir: Water/Snow_Depth/SMAP_L4/annual
+          prefix: SMAP_L4_snow_depth_
+```
 
 Two registered names can share one release when they use the same reference
 files. If your project uses the alternate name, add `manifest_dataset` next
