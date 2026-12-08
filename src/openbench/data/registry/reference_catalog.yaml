@@ -3533,7 +3533,10 @@ LGS_Reco_MidRes:
     grid_res: nc
 SMAP_L4_0p25_MidRes:
   name: SMAP_L4_0p25_MidRes
-  description: SMAP_L4_0p25 reference dataset (MidRes)
+  description: >-
+    SMAP L4 SPL4SMGP v7 daily 0.25-degree composite (2016–2024).
+    Baseflow and snow depth are globally missing on 2016-06-13 in this composite.
+    The separate SMAP_L4_MidRes snow-depth series includes that day.
   category: Water
   data_type: grid
   tim_res: Day
@@ -3551,7 +3554,7 @@ SMAP_L4_0p25_MidRes:
       prefix: SMAP_L4_SM_gph_
     Snow_Depth:
       varname: snow_depth
-      varunit: ''
+      varunit: m
       prefix: SMAP_L4_SM_gph_
   _provenance:
     data_groupby: scan
