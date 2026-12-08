@@ -710,6 +710,10 @@ and include it under the corresponding dataset key.
 Use the dataset name as the key under `reference.zenodo` and copy the record ID,
 filename, size in bytes, and SHA-256 into the single-file configuration above.
 
+For FLUXCOM_LowRes, set `reference.zenodo.FLUXCOM_LowRes.variables.Latent_Heat.concept_doi`
+to [10.5281/zenodo.24983315](https://doi.org/10.5281/zenodo.24983315) to follow
+new versions of the monthly 0.5° GSWP3v1 latent heat flux reference (1980–2014).
+
 | Dataset | Evaluation variable | Record ID | Filename | Size (bytes) | SHA-256 |
 | --- | --- | --- | --- | ---: | --- |
 | AH4GUC_LowRes | Urban_Anthropogenic_Heat_Flux | [24805701](https://doi.org/10.5281/zenodo.24805701) | `AH4GUC_2010_monmean_settime.nc` | 1295285 | `262b8c74f2900667ca662f40007a407b19af59cf0e9079bbdf01ae7295ddf013` |
@@ -720,6 +724,7 @@ filename, size in bytes, and SHA-256 into the single-file configuration above.
 | CERES_EBAF_Ed4.2_LowRes | Surface_Net_SW_Radiation | [24829497](https://doi.org/10.5281/zenodo.24829497) | `CERES_EBAF_Ed4.2_land_sfc_net_sw_all_mon.nc` | 15294381 | `ee7203a13b80c3843ff0480402d23c821a53abf734f15c2c08ac5f725791a5d7` |
 | CERES_EBAF_Ed4.2_LowRes | Surface_Upward_LW_Radiation | [24829497](https://doi.org/10.5281/zenodo.24829497) | `CERES_EBAF_Ed4.2_land_sfc_lw_up_all_mon.nc` | 15190794 | `dc275ca0c429644a32980ecb95d34beaa53592a0982f013c7da4e39ac7f14b01` |
 | CERES_EBAF_Ed4.2_LowRes | Surface_Upward_SW_Radiation | [24829497](https://doi.org/10.5281/zenodo.24829497) | `CERES_EBAF_Ed4.2_land_sfc_sw_up_all_mon.nc` | 15559598 | `69d2dd25a0b2c5b5f7b9664df1635f0698fc619f161eb77334d0e5e9adcb3533` |
+| FLUXCOM_LowRes | Latent_Heat | [24983316](https://doi.org/10.5281/zenodo.24983316) | `le.nc` | 142921946 | `926f3e0a8d6dade66a19ab86c140d916f45707b439954175882ea92c6aa4d879` |
 | GCP-CLASSIC-GSWP3_LowRes | Wetland_Methane_Emission | [24805679](https://doi.org/10.5281/zenodo.24805679) | `GCP-CLASSIC-GSWP3_FCH4.nc` | 6443304 | `c956d1892b18d05f87f5d7f4ac5a83dabc6c2ccffaf27dfb6027ce3eca6dc47b` |
 | GCP-CLASSIC-GSWP3_LowRes | Wetland_Fraction | [24805679](https://doi.org/10.5281/zenodo.24805679) | `GCP-CLASSIC-GSWP3_fw.nc` | 6442415 | `f9e3b486c83c2a08eeb9234c7c60f649ab0f70f51be75fa65af682186e83d858` |
 | GCP-Ensemble_LowRes | Wetland_Methane_Emission | [24817454](https://doi.org/10.5281/zenodo.24817454) | `GCP-Ensemble_FCH4.nc` | 64212203 | `40cf88564e3f0e6fd2bea2db7a126a060ae45ea864a535a9ea8b7ddd2938e72f` |

@@ -94,6 +94,7 @@ project and selected bindings.
 ### MidRes daily references
 
 These ERA5-Land MidRes series use daily 0.25° NetCDF files.
+Surface_Wind_Speed is the magnitude of the daily-mean 10 m wind vector.
 
 | Evaluation variable | Published years | Concept DOI | First version with a manifest |
 | --- | --- | --- | --- |
@@ -116,6 +117,7 @@ These ERA5-Land MidRes series use daily 0.25° NetCDF files.
 | Surface_Specific_Humidity | 1950–2022 | [24855479](https://doi.org/10.5281/zenodo.24855479) | [1.0.1](https://doi.org/10.5281/zenodo.24975099) |
 | Surface_Upward_LW_Radiation | 1979–2020 | [24910132](https://doi.org/10.5281/zenodo.24910132) | [1.0.0](https://doi.org/10.5281/zenodo.24910133) |
 | Surface_Upward_SW_Radiation | 1979–2020 | [24910143](https://doi.org/10.5281/zenodo.24910143) | [1.0.0](https://doi.org/10.5281/zenodo.24910144) |
+| Surface_Wind_Speed | 1950–2022 | [24913911](https://doi.org/10.5281/zenodo.24913911) | [1.0.0](https://doi.org/10.5281/zenodo.24913912) |
 | Surface_Wind_Speed_U10 | 1950–2022 | [24852516](https://doi.org/10.5281/zenodo.24852516) | [1.0.1](https://doi.org/10.5281/zenodo.24975100) |
 | Surface_Wind_Speed_V10 | 1950–2022 | [24854246](https://doi.org/10.5281/zenodo.24854246) | [1.0.1](https://doi.org/10.5281/zenodo.24975101) |
 | Total_Runoff | 1950–2022 | [24871715](https://doi.org/10.5281/zenodo.24871715) | [1.0.1](https://doi.org/10.5281/zenodo.24975102) |
