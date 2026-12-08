@@ -152,12 +152,14 @@ class ZenodoConcepts:
 
 @dataclass(frozen=True)
 class ZenodoVersion:
-    """The published record and annual manifest selected for one invocation."""
+    """The published record and files selected for one invocation."""
 
     concept_doi: str
     record_id: int
     doi: str
-    years: dict[int, ZenodoFile]
+    years: dict[int, ZenodoFile] = field(default_factory=dict)
+    file: ZenodoFile | None = None
+    coverage: tuple[int, int] | None = None
 
 
 @dataclass

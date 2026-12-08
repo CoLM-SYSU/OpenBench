@@ -82,6 +82,28 @@ def test_checks_all_variables_of_a_shared_annual_manifest(zenodo_service, bad_si
         assert zenodo_latest.resolve_zenodo_manifest(CONCEPT_DOI) == (RECORD_ID, manifest)
 
 
+@pytest.mark.parametrize("invalid", ["missing", "mixed", None])
+def test_verifies_whole_period_manifest_files(zenodo_service, invalid):
+    record, manifest, _ = zenodo_service
+    entry = next(iter(manifest["years"].values()))
+    manifest["files"] = {"Net_SW_Radiation": {**entry, "coverage": [2000, 2026]}}
+    if invalid != "mixed":
+        manifest.pop("variable")
+        manifest.pop("years")
+    if invalid == "missing":
+        manifest["files"]["Precipitation"] = {**entry, "filename": "precipitation.nc", "coverage": [2000, 2026]}
+    record["files"][0]["size"] = len(json.dumps(manifest).encode())
+
+    if invalid == "missing":
+        with pytest.raises(DataProcessingError, match="missing file.*Precipitation"):
+            zenodo_latest.resolve_zenodo_manifest(CONCEPT_DOI)
+    elif invalid == "mixed":
+        with pytest.raises(DataProcessingError, match="cannot combine files with an annual manifest"):
+            zenodo_latest.resolve_zenodo_manifest(CONCEPT_DOI)
+    else:
+        assert zenodo_latest.resolve_zenodo_manifest(CONCEPT_DOI) == (RECORD_ID, manifest)
+
+
 def test_allows_the_official_doi_redirect_chain():
     redirect = zenodo_latest._ZenodoVersionRedirect()
     zenodo_doi = f"https://zenodo.org/doi/{CONCEPT_DOI}"

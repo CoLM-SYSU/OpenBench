@@ -420,6 +420,132 @@ def test_zenodo_shared_manifest_plans_a_file_per_variable(annual_smap_config, mo
         assert artifact.filename == variables[ref.var_name] == destination.name
 
 
+def test_zenodo_whole_period_files_use_one_doi_and_keep_resume_version(tmp_path, monkeypatch):
+    from openbench.config.adapter import build_runner_bindings
+    from openbench.data import zenodo, zenodo_latest
+    from openbench.runner import local
+    from openbench.runner.orchestration import _write_run_manifest
+
+    config = _fixture_with_existing_sim_roots(tmp_path, "minimal.yaml")
+    dataset = "CERES_EBAF_Ed4.2_LowRes"
+    doi = "10.5281/zenodo.1234"
+    variables = {
+        "Surface_Downward_LW_Radiation": "CERES_EBAF_Ed4.2_land_sfc_lw_down_all_mon.nc",
+        "Surface_Downward_SW_Radiation": "CERES_EBAF_Ed4.2_land_sfc_sw_down_all_mon.nc",
+    }
+    root = tmp_path / "ref"
+    output = tmp_path / "output" / "test-minimal"
+    data = yaml.safe_load(config.read_text(encoding="utf-8"))
+    data["project"].update(years=[2025, 2025], tim_res="Month", output_dir=str(output.parent))
+    data["evaluation"]["variables"] = list(variables)
+    data["reference"] = {
+        "data_root": str(root),
+        **dict.fromkeys(variables, dataset),
+        "overrides": {dataset: {"grid_res": 1.0}},
+        "zenodo": {dataset: {"variables": {var: {"concept_doi": doi} for var in variables}}},
+    }
+    (tmp_path / "sim" / "CoLM2024" / "2025.nc").touch()
+    config.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    manifest = {
+        "dataset": dataset,
+        "files": {
+            var: {
+                "filename": filename,
+                "size": len(var),
+                "sha256": sha256(var.encode()).hexdigest(),
+                "coverage": [2000, 2025],
+            }
+            for var, filename in variables.items()
+        },
+    }
+    destinations = {
+        root / "Heat" / var / "CERES_EBAF_Ed4.2" / filename: var.encode() for var, filename in variables.items()
+    }
+    lookups, downloaded, evaluations = [], [], []
+    record_id = 1235
+
+    def resolve(concept):
+        lookups.append(concept)
+        return record_id, manifest
+
+    def fetch(request, *, timeout):
+        downloaded.append(request.full_url)
+        filename = request.full_url.split("/")[-2]
+        return BytesIO(next(contents for path, contents in destinations.items() if path.name == filename))
+
+    def evaluate(cfg, *, resume, **_kwargs):
+        bindings = build_runner_bindings(cfg)
+        for var in variables:
+            reference = bindings.namelists.reference[var]
+            assert [reference[f"{dataset}_syear"], reference[f"{dataset}_eyear"]] == [2000, 2025]
+            assert reference[f"{dataset}_zenodo_doi"] == "10.5281/zenodo.1235"
+        assert {path: path.read_bytes() for path in destinations} == destinations
+        _write_run_manifest(cfg, bindings, output, [])
+        evaluations.append(resume)
+        return {"status": "success", "output_dir": str(output)}
+
+    monkeypatch.setattr(zenodo_latest, "resolve_zenodo_manifest", resolve)
+    monkeypatch.setattr(zenodo, "build_opener", lambda *_: SimpleNamespace(open=fetch))
+    monkeypatch.setattr(local, "_run_evaluation_impl", evaluate)
+
+    invalid_entry = manifest["files"][next(iter(variables))]
+    invalid_entry["coverage"] = [2025, 2000]
+    invalid = runner.invoke(cli, ["check", str(config)])
+    assert invalid.exit_code == 1
+    assert "start year (2025) must be <= end year (2000)" in invalid.output
+    invalid_entry["coverage"] = [2000, 2024]
+    outside_coverage = runner.invoke(cli, ["run", str(config)])
+    assert outside_coverage.exit_code == 1
+    assert "covers only 2000–2024" in outside_coverage.output
+    assert not downloaded and not root.exists()
+
+    invalid_entry["coverage"] = [2000, 2025]
+    original_name = invalid_entry["filename"]
+    invalid_entry["filename"] = "unexpected.nc"
+    wrong_layout = runner.invoke(cli, ["check", str(config)])
+    assert wrong_layout.exit_code == 1
+    assert "does not match its reference layout" in wrong_layout.output
+    assert not downloaded and not root.exists()
+    invalid_entry["filename"] = original_name
+    lookups.clear()
+
+    for args in (["check", str(config)], ["run", str(config), "--dry-run"]):
+        result = runner.invoke(cli, args)
+        assert result.exit_code == 0, result.output
+        assert all(filename in result.output for filename in variables.values())
+        assert not downloaded and not root.exists()
+
+    result = runner.invoke(cli, ["run", str(config)])
+    assert result.exit_code == 0, result.output
+    assert lookups == [doi, doi, doi]
+    assert sorted(downloaded) == sorted(
+        f"https://zenodo.org/api/records/1235/files/{filename}/content" for filename in variables.values()
+    )
+    metadata = json.loads((output / "run_manifest.json").read_text(encoding="utf-8"))["zenodo_references"][dataset]
+    assert {var: entry["file"] for var, entry in metadata.items()} == manifest["files"]
+
+    record_id = 1236
+    result = runner.invoke(cli, ["run", str(config), "--resume"])
+    assert result.exit_code == 0, result.output
+    assert lookups == [doi, doi, doi] and len(downloaded) == 2
+    assert evaluations == [False, True]
+
+    bad_path = next(iter(destinations))
+    other_extension = bad_path.with_suffix(".nc4")
+    other_extension.write_bytes(b"other file")
+    result = runner.invoke(cli, ["run", str(config)])
+    assert result.exit_code == 1
+    assert "requires one file" in result.output
+    other_extension.unlink()
+
+    bad_path.write_bytes(b"changed")
+    result = runner.invoke(cli, ["run", str(config)])
+    assert result.exit_code == 1
+    assert "differs from Zenodo record 1236" in result.output
+    assert bad_path.read_bytes() == b"changed"
+    assert len(downloaded) == 2
+
+
 @pytest.fixture
 def online_smap_config(annual_smap_config, monkeypatch, tmp_path):
     from openbench.data import zenodo_latest

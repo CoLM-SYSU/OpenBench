@@ -520,7 +520,7 @@ Example `openbench ref list` output:
 Name                           Category     Type   Res      Years          Variables
 ────────────────────────────────────────────────────────────────────────────────────
 AH4GUC_LowRes                  Urban        grid   0.5°     2010-2010      1
-CERES_EBAF_Ed4.2_LowRes        Energy       grid   0.5°     ...            7
+CERES_EBAF_Ed4.2_LowRes        Energy       grid   1.0°     ...            7
 CLARA_3_LowRes                 Energy       grid   0.5°     1979-2024      8
 CN05.1_MidRes                  Meteorology  grid   0.25°    1961-2021      2
 Caravan_Daily                  Water        stn    stn      1950-2023      1
@@ -644,9 +644,8 @@ reference:
 ```
 
 The [SMAP L4 v7 annual dataset](https://doi.org/10.5281/zenodo.24826660) provides
-monthly 0.5° soil moisture and temperature for 2016–2024. Use the manifest
-for the variable being fetched under `reference.zenodo.SMAP_L4_Soil_LowRes`.
-Keep any other variables from the same dataset available locally.
+monthly 0.5° soil moisture and temperature for 2016–2024. To pin the original
+version for one variable, include its YAML under `reference.zenodo.SMAP_L4_Soil_LowRes`.
 
 | Evaluation variable | Annual manifest |
 | --- | --- |
@@ -657,9 +656,21 @@ Keep any other variables from the same dataset available locally.
 
 Find the dataset IDs, variables, year ranges and annual YAML files for the public
 ERA5-Land records in the [ERA5-Land Zenodo catalog](docs/manual/zenodo/era5-land.md).
-For annual releases that ship an OpenBench manifest, configure a
+For releases that ship an OpenBench manifest, configure a
 [stable Concept DOI](docs/manual/zenodo/era5-land.md#follow-new-versions-through-a-concept-doi)
-to use new published versions automatically.
+to use new published versions automatically. These additional records support
+annual downloads by Concept DOI.
+
+| Dataset | Annual coverage | Concept DOI | First version with a manifest |
+| --- | --- | --- | --- |
+| SMAPL3_LowRes | 2016–2020 | [24788635](https://doi.org/10.5281/zenodo.24788635) | [1.0.1](https://doi.org/10.5281/zenodo.24977212) |
+| GPCPv3.2_LowRes | 1983–2023 | [24824610](https://doi.org/10.5281/zenodo.24824610) | [1.0.1](https://doi.org/10.5281/zenodo.24977213) |
+| GIMMS_LAI4g_LowRes | 1982–2020 | [24827138](https://doi.org/10.5281/zenodo.24827138) | [1.0.1](https://doi.org/10.5281/zenodo.24977217) |
+| SMAP_L4_Soil_LowRes | 2016–2024 | [24826659](https://doi.org/10.5281/zenodo.24826659) | [1.0.1](https://doi.org/10.5281/zenodo.24977215) |
+| FLUXCOM-X-BASE_LowRes | 2001–2020 | [24826712](https://doi.org/10.5281/zenodo.24826712) | [1.0.1](https://doi.org/10.5281/zenodo.24977216) |
+
+Keep the annual layout overrides shown above when selecting SMAPL3 or GPCP.
+Use `grid_res: 0.25` for GIMMS LAI4g.
 
 When one Zenodo record contains several variables, assign its Concept DOI to
 each matching variable under the dataset's `reference.zenodo` entry. The
@@ -713,6 +724,7 @@ filename, size in bytes, and SHA-256 into the single-file configuration above.
 | GLWD_v2.0_LowRes | Wetland_Fraction | [24807338](https://doi.org/10.5281/zenodo.24807338) | `GLWD_v2.0_wetland_fraction.nc` | 232707580 | `5a9d784668d67a4d506216516e2277cf9dae053b2ad7a2482edf13f5017987fc` |
 | GPCC_LowRes | Precipitation | [24827100](https://doi.org/10.5281/zenodo.24827100) | `precip.mon.total.0.5x0.5.v2022_mm_day.nc` | 387404733 | `10986a3d61ecd5c019e5469bd1155a5f1a1913ae27ea7ff39d8395b731e958c9` |
 | GRAiCE_LowRes | Terrestrial_Water_Storage_Change | [24806843](https://doi.org/10.5281/zenodo.24806843) | `GRAiCE_twsc_ensmean.nc` | 107387338 | `2567ec04e365d210a40c31168460d496d8f27d6c8a49b07bcd23bf10381669f8` |
+| GRPI_v1.0_LowRes | Rice_Methane_Emission | [24787802](https://doi.org/10.5281/zenodo.24787802) | `GRPI_v1.0_FCH4.nc` | 2083559 | `a8428c1edad60528863bf156304eeb3a7636ab5f27d25641d8329b379253f8c7` |
 | GRUN_ENSEMBLE_LowRes | Total_Runoff | [24807435](https://doi.org/10.5281/zenodo.24807435) | `G-RUN_ENSEMBLE_MMM.nc` | 356056475 | `6cc9282a3a777db332c8e414240c4fc8793b94b6140014055e131e7070ba857c` |
 | MODIS_LST_LowRes | Urban_Surface_Temperature | [24825248](https://doi.org/10.5281/zenodo.24825248) | `MODIS_LST_2003-2020.nc` | 42755143 | `a6a1025a35bc95255886835e7c16aa2a3416a6dbdc7635ea8d4461509e2ce65f` |
 | HSWUD_v8_MidRes | Domestic_Water_Withdrawal | [24826755](https://doi.org/10.5281/zenodo.24826755) | `HSWUD_v8_dom_mm_day.nc` | 222712644 | `54d6155f4701434b94777dd527b709122f1eaaec3c1be5c24bfba4fa4f610e3b` |
@@ -725,14 +737,21 @@ filename, size in bytes, and SHA-256 into the single-file configuration above.
 | WAD2M_v2.0_LowRes | Wetland_Fraction | [24805472](https://doi.org/10.5281/zenodo.24805472) | `WAD2M_v2.0_fw.nc` | 148886152 | `67f99e61fc8d2cea10d15e4afcc7a603292dd9df948e59cdc210f97ab913a3d6` |
 | globsnow_v3_LowRes | Snow_Water_Equivalent | [24827041](https://doi.org/10.5281/zenodo.24827041) | `globsnow_v3_swe_monthly_lonlat_0.25deg.nc` | 18609112 | `8e8467af4495bd91ec932a27d3b19ecf88b717939a151b4fcc321fa12da6904d` |
 
-Set `grid_res: 1.0` in the reference override for CERES EBAF Edition 4.2.
-Its monthly files cover March 2000 through May 2024. Set `grid_res: 0.25`
-for GLDAS-2.2 ground heat and GlobSnow. GlobSnow covers February through
+CERES EBAF Edition 4.2 uses a 1.0° grid and its monthly files cover March
+2000 through May 2024. Set `grid_res: 0.25` for GLDAS-2.2 ground heat
+and GlobSnow. GlobSnow covers February through
 May of each year from 1979 to 2018.
 
-The single-file configuration supports one download per dataset in each run.
-When an evaluation uses multiple variables from one dataset, pin one
-missing file and make the remaining files available locally.
+The fixed-record configuration above selects one file per dataset. A published
+record with an OpenBench manifest can also supply several whole-period NetCDF
+files under one Concept DOI. Assign that DOI to each evaluation variable you
+want to download. OpenBench fetches one file per missing variable and checks it
+against the selected version before evaluation.
+
+For this layout, `openbench-manifest.json` maps canonical evaluation variables
+under `files`. Each entry provides `filename`, `size`, `sha256`, and `coverage`
+as a pair of inclusive years. A run keeps the exact resolved version and its
+checksums for resume.
 The [GCP model file list](docs/manual/gcp-models-zenodo.md) includes the
 download metadata for 21 additional model and forcing combinations.
 

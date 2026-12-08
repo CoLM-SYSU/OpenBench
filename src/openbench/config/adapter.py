@@ -834,7 +834,8 @@ def _effective_reference_metadata(cfg, resolved_ref, override):
         variable_key = get_mapping_key_case_insensitive(var_overrides, resolved_ref.var_name)
         if "years" not in var_overrides.get(variable_key, {}):
             # Published coverage can extend the catalog's default reference window.
-            var_map = replace(var_map, years=[min(version.years), max(version.years)])
+            coverage = version.coverage or (min(version.years), max(version.years))
+            var_map = replace(var_map, years=list(coverage))
     return ref_ds, var_map
 
 

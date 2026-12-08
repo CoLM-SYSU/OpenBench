@@ -95,25 +95,27 @@ def _public_file_sizes(record: dict, record_id: int, concept_doi: str) -> dict[s
     return sizes
 
 
-def _manifest_variable_years(manifest: dict, label: str) -> dict[str, dict]:
-    if "variables" in manifest:
+def _manifest_variable_entries(manifest: dict, label: str) -> tuple[bool, dict[str, dict]]:
+    whole_files = "files" in manifest
+    if whole_files:
+        if {"variables", "years", "variable"} & manifest.keys():
+            raise DataProcessingError(f"{label} cannot combine files with an annual manifest")
+        groups = manifest["files"]
+    elif "variables" in manifest:
+        if "years" in manifest or "variable" in manifest:
+            raise DataProcessingError(f"{label} cannot combine variables with variable and years")
         groups = manifest["variables"]
-        if not isinstance(groups, dict) or not groups or "years" in manifest or "variable" in manifest:
-            raise DataProcessingError(
-                f"{label} must contain a non-empty variables object instead of variable and years"
-            )
     else:
-        years = manifest.get("years")
-        if not isinstance(years, dict):
-            raise DataProcessingError(f"{label} must contain a years object")
         variable = manifest.get("variable")
         if not isinstance(variable, str) or not variable.strip():
             raise DataProcessingError(f"{label} must name an evaluation variable")
-        groups = {variable: years}
-    for variable, years in groups.items():
-        if not isinstance(variable, str) or not variable.strip() or not isinstance(years, dict) or not years:
-            raise DataProcessingError(f"{label} requires a non-empty years object for each named variable")
-    return groups
+        groups = {variable: manifest.get("years")}
+    if not isinstance(groups, dict) or not groups:
+        raise DataProcessingError(f"{label} must contain file entries for at least one variable")
+    for variable, entries in groups.items():
+        if not isinstance(variable, str) or not variable.strip() or not isinstance(entries, dict) or not entries:
+            raise DataProcessingError(f"{label} requires a non-empty file entry or years object for each variable")
+    return whole_files, groups
 
 
 def resolve_zenodo_manifest(concept_doi: str) -> tuple[int, dict]:
@@ -135,10 +137,14 @@ def resolve_zenodo_manifest(concept_doi: str) -> tuple[int, dict]:
     manifest_url = f"{record_url}/files/{_MANIFEST_FILENAME}/content"
     manifest = _read_json(opener, manifest_url, manifest_size, label, expected_size=manifest_size)
 
-    for variable, years in _manifest_variable_years(manifest, label).items():
-        for year, entry in years.items():
+    whole_files, groups = _manifest_variable_entries(manifest, label)
+    for variable, group in groups.items():
+        entries = (
+            {variable: group} if whole_files else {f"{year!r} ({variable})": entry for year, entry in group.items()}
+        )
+        for name, entry in entries.items():
             if not isinstance(entry, dict):
-                raise DataProcessingError(f"{label} has an invalid file entry for {year!r} ({variable})")
+                raise DataProcessingError(f"{label} has an invalid file entry for {name}")
             filename = entry.get("filename")
             size = entry.get("size")
             if (
@@ -147,7 +153,5 @@ def resolve_zenodo_manifest(concept_doi: str) -> tuple[int, dict]:
                 or type(size) is not int
                 or sizes.get(filename) != size
             ):
-                raise DataProcessingError(
-                    f"{label} references a missing file or mismatched file size for {year!r} ({variable})"
-                )
+                raise DataProcessingError(f"{label} references a missing file or mismatched file size for {name}")
     return record_id, manifest
