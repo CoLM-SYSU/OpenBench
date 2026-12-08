@@ -2493,7 +2493,7 @@ LGS_Reco_LowRes:
     grid_res: scan
 Linetal2023_LowRes:
   name: Linetal2023_LowRes
-  description: Linetal2023 reference dataset (LowRes)
+  description: Yuan, Dai and Li (2020) reprocessed MODIS LAI V6 (8-day, 0.25°)
   category: Carbon
   data_type: grid
   tim_res: 8Day
@@ -2503,7 +2503,7 @@ Linetal2023_LowRes:
   years:
   - 2000
   - 2020
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Leaf_Area_Index:
       varname: lai
@@ -2514,7 +2514,7 @@ Linetal2023_LowRes:
   _provenance:
     data_groupby: profile
     tim_res: nc
-    grid_res: scan
+    grid_res: nc
 MCD43A3_LowRes:
   name: MCD43A3_LowRes
   description: MCD43A3 reference dataset (LowRes)
