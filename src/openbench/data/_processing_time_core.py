@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-from openbench.data.time_utils import CDO_ABSOLUTE_DAY_UNITS, decode_nonstandard_time
+from openbench.data.time_utils import CDO_ABSOLUTE_DAY_UNITS, CDO_ABSOLUTE_YEAR_UNITS, decode_nonstandard_time
 from openbench.util.groupby import without_flox
 
 
@@ -238,7 +238,7 @@ class TimeCoreMixin:
             raise ValueError("Non-climatology data must include a 'time' coordinate; refusing to broadcast static data")
 
         time = ds["time"]
-        if time.attrs.get("units") == CDO_ABSOLUTE_DAY_UNITS:
+        if time.attrs.get("units") in {CDO_ABSOLUTE_DAY_UNITS, CDO_ABSOLUTE_YEAR_UNITS}:
             ds = decode_nonstandard_time(ds)
 
         if not hasattr(ds["time"], "dt"):

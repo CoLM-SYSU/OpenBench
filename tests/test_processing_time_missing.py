@@ -33,6 +33,29 @@ def test_check_time_accepts_pandas_ye_alias_and_reindexes_all_missing_years():
     assert np.isnan(out.values).all()
 
 
+def test_annual_cdo_time_keeps_crop_years_before_preprocessing():
+    processor = object.__new__(DatasetProcessing)
+    data = xr.DataArray([2.0, 3.0], dims="time", coords={"time": [1981.0, 1983.0]})
+    data["time"].attrs["units"] = "year as %Y.%f"
+
+    checked = processor.check_time(data, 1981, 1983, "YE")
+
+    assert checked["time"].dt.year.values.tolist() == [1981, 1983]
+    assert checked.values.tolist() == [2.0, 3.0]
+    completed = processor.make_time_integrity(checked, 1981, 1983, "YE", "ref")
+    assert completed["time"].dt.year.values.tolist() == [1981, 1982, 1983]
+    np.testing.assert_equal(completed.values, [2.0, np.nan, 3.0])
+
+
+def test_fractional_annual_cdo_time_is_not_silently_rounded():
+    processor = object.__new__(DatasetProcessing)
+    data = xr.DataArray([2.0], dims="time", coords={"time": [1981.5]})
+    data["time"].attrs["units"] = "year as %Y.%f"
+
+    with pytest.raises(ValueError, match="finite, whole years"):
+        processor.check_time(data, 1981, 1981, "YE")
+
+
 def test_preprocess_restores_transient_fallback_state(monkeypatch):
     processor = object.__new__(DatasetProcessing)
     processor.sim_dir = "/tmp"

@@ -1282,6 +1282,7 @@ GDHY2019ver:
     root_sub_dir: Grid/LowRes/Anth/Crop/GDHY2019ver
   description: GDHY2019 global historical crop-yield dataset
   category: Bio
+  grid_res: 0.5
   tim_res: Year
   data_groupby: Year
   timezone: 0
@@ -1311,6 +1312,11 @@ GDHY2019ver:
       varunit: t ha-1
       prefix: yield_
       suffix: ''
+
+GRADES_LowRes:
+  tim_res: Month
+GRADES_MidRes:
+  tim_res: Day
 
 GRUN_ENSEMBLE:
   description: G-RUN ENSEMBLE global runoff

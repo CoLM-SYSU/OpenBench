@@ -9,6 +9,7 @@ import xarray as xr
 from openbench.data.station_missing import StationDataUnavailable
 
 CDO_ABSOLUTE_DAY_UNITS = "day as %Y%m%d.%f"
+CDO_ABSOLUTE_YEAR_UNITS = "year as %Y.%f"
 
 # CF calendars that produce cftime objects when xarray decodes them.
 # `proleptic_gregorian` and `gregorian` decode to numpy.datetime64 directly.
@@ -116,6 +117,7 @@ def decode_nonstandard_time(
 
     CDO absolute dates
         ``day as %Y%m%d.%f`` (the fractional part is time within that day)
+        ``year as %Y.%f`` (whole calendar years)
 
     Numeric-only time values (no units string)
         Integer/float arrays that look like ``YYYYMM`` or ``YYYYMMDD`` or ``YYYY``
@@ -160,6 +162,12 @@ def decode_nonstandard_time(
         days = offsets.astype(np.int64)
         dates = pd.to_datetime(days.astype(str), format="%Y%m%d")
         dates += pd.to_timedelta(offsets - days, unit="D")
+        return ds.assign_coords(time=dates.to_numpy(dtype="datetime64[ns]"))
+
+    if units_str == CDO_ABSOLUTE_YEAR_UNITS:
+        if not np.isfinite(offsets).all() or not np.equal(offsets, np.trunc(offsets)).all():
+            raise ValueError("CDO absolute years must contain only finite, whole years")
+        dates = pd.to_datetime(offsets.astype(np.int64).astype(str), format="%Y")
         return ds.assign_coords(time=dates.to_numpy(dtype="datetime64[ns]"))
 
     # ── Strategy 1: "<unit> since <ref_date>" patterns ───────────────────
