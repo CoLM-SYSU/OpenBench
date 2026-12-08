@@ -681,6 +681,8 @@ annual downloads by Concept DOI.
 | MSWEP_V280_LowRes (Precipitation) | 1979–2020 (monthly) | [24987270](https://doi.org/10.5281/zenodo.24987270) | [1.0.0](https://doi.org/10.5281/zenodo.24987271) |
 | GCOS_LowRes | June 1995–December 2023 | [24980592](https://doi.org/10.5281/zenodo.24980592) | [1.0.0](https://doi.org/10.5281/zenodo.24980593) |
 | GCOS_MidRes | June 1995–December 2023 (daily with gaps) | [24983379](https://doi.org/10.5281/zenodo.24983379) | [1.0.0](https://doi.org/10.5281/zenodo.24983380) |
+| CLARA_3_LowRes (Net_Radiation) | 1979–2024 (monthly) | [24989112](https://doi.org/10.5281/zenodo.24989112) | [1.0.0](https://doi.org/10.5281/zenodo.24989113) |
+| CLARA_3_LowRes (Surface_Downward_LW_Radiation) | 1979–2024 (monthly) | [24989157](https://doi.org/10.5281/zenodo.24989157) | [1.0.0](https://doi.org/10.5281/zenodo.24989158) |
 | GLDAS-2.2_MidRes (Ground_Heat) | February 2003–June 2025 | [24984285](https://doi.org/10.5281/zenodo.24984285) | [1.0.0](https://doi.org/10.5281/zenodo.24984286) |
 | globsnow_v3_MidRes | January 1979–May 2018 (seasonal daily retrievals) | [24985374](https://doi.org/10.5281/zenodo.24985374) | [1.0.0](https://doi.org/10.5281/zenodo.24985375) |
 | ESACCI-L4_FIRE-BA-MODIS_LowRes (Burned_Area) | 2001–2020 (monthly) | [24987227](https://doi.org/10.5281/zenodo.24987227) | [1.0.0](https://doi.org/10.5281/zenodo.24987228) |
@@ -696,6 +698,7 @@ annual downloads by Concept DOI.
 | SMAP_L4_Soil_LowRes | 2016–2024 | [24826659](https://doi.org/10.5281/zenodo.24826659) | [1.0.1](https://doi.org/10.5281/zenodo.24977215) |
 | SMAP_L4_Soil_MidRes | 2016–2024 (daily) | [24984879](https://doi.org/10.5281/zenodo.24984879) | [1.0.0](https://doi.org/10.5281/zenodo.24984880) |
 | FLUXCOM-X-BASE_LowRes | 2001–2020 | [24826712](https://doi.org/10.5281/zenodo.24826712) | [1.0.1](https://doi.org/10.5281/zenodo.24977216) |
+| FLUXCOM-X-BASE_MidRes | 2001–2021 (daily) | [24985689](https://doi.org/10.5281/zenodo.24985689) | [1.0.0](https://doi.org/10.5281/zenodo.24985690) |
 
 The FireCCI v5.1 burned area files include the source provider's corrected
 October–December 2019 fields. Cite the [CEDA source data](https://doi.org/10.5285/3628cb2fdba443588155e15dee8e5352)
@@ -810,6 +813,11 @@ builder includes the manifest in Zenodo's default 50 GB and 100-file limits.
 python scripts/build_zenodo_manifest.py DATASET VARIABLE \
   --from-yaml verified-annual.yaml --split > zenodo-parts.json
 ```
+
+The daily FLUXCOM-X-BASE MidRes archive uses one Concept DOI for gross
+primary productivity, net ecosystem exchange, evapotranspiration and
+canopy transpiration. Its files use the default annual layout and the
+original 0.25° grid. [ICOS source and license](https://doi.org/10.18160/5NZG-JMJE)
 
 When one Zenodo record contains several variables, assign its Concept DOI to
 each matching variable under the dataset's `reference.zenodo` entry. The
