@@ -669,6 +669,7 @@ annual downloads by Concept DOI.
 | GCOS_MidRes | June 1995–December 2023 (daily with gaps) | [24983379](https://doi.org/10.5281/zenodo.24983379) | [1.0.0](https://doi.org/10.5281/zenodo.24983380) |
 | GLDAS-2.2_MidRes (Ground_Heat) | February 2003–June 2025 | [24984285](https://doi.org/10.5281/zenodo.24984285) | [1.0.0](https://doi.org/10.5281/zenodo.24984286) |
 | globsnow_v3_MidRes | January 1979–May 2018 (seasonal daily retrievals) | [24985374](https://doi.org/10.5281/zenodo.24985374) | [1.0.0](https://doi.org/10.5281/zenodo.24985375) |
+| ESACCI-L4_FIRE-BA-MODIS_LowRes (Burned_Area) | 2001–2020 (monthly) | [24987227](https://doi.org/10.5281/zenodo.24987227) | [1.0.0](https://doi.org/10.5281/zenodo.24987228) |
 | GLEAM_v4.2a_LowRes (Evapotranspiration) | 1980–2023 | [24981476](https://doi.org/10.5281/zenodo.24981476) | [1.0.0](https://doi.org/10.5281/zenodo.24981477) |
 | ET_Xu_etal_2025_LowRes | 1950–2024 (monthly) | [24985563](https://doi.org/10.5281/zenodo.24985563) | [1.0.0](https://doi.org/10.5281/zenodo.24985564) |
 | GIMMS_LAI4g_LowRes | 1982–2020 | [24827138](https://doi.org/10.5281/zenodo.24827138) | [1.0.1](https://doi.org/10.5281/zenodo.24977217) |
@@ -679,6 +680,10 @@ annual downloads by Concept DOI.
 | SMAP_L4_Soil_LowRes | 2016–2024 | [24826659](https://doi.org/10.5281/zenodo.24826659) | [1.0.1](https://doi.org/10.5281/zenodo.24977215) |
 | SMAP_L4_Soil_MidRes | 2016–2024 (daily) | [24984879](https://doi.org/10.5281/zenodo.24984879) | [1.0.0](https://doi.org/10.5281/zenodo.24984880) |
 | FLUXCOM-X-BASE_LowRes | 2001–2020 | [24826712](https://doi.org/10.5281/zenodo.24826712) | [1.0.1](https://doi.org/10.5281/zenodo.24977216) |
+
+The FireCCI v5.1 burned area files include the source provider's corrected
+October–December 2019 fields. Cite the [CEDA source data](https://doi.org/10.5285/3628cb2fdba443588155e15dee8e5352)
+and retain the [ESA Fire CCI terms and acknowledgments](https://artefacts.ceda.ac.uk/licences/specific_licences/esacci_fire_terms_and_conditions.pdf).
 
 Keep the annual layout overrides shown above when selecting SMAPL3 or GPCP.
 Use these overrides when selecting an annual IMERG, SMAP L4 snow-depth or
