@@ -666,6 +666,7 @@ annual downloads by Concept DOI.
 | SMAPL3_LowRes | 2016–2020 | [24788635](https://doi.org/10.5281/zenodo.24788635) | [1.0.1](https://doi.org/10.5281/zenodo.24977212) |
 | GPCPv3.2_LowRes | 1983–2023 | [24824610](https://doi.org/10.5281/zenodo.24824610) | [1.0.1](https://doi.org/10.5281/zenodo.24977213) |
 | GCOS_LowRes | June 1995–December 2023 | [24980592](https://doi.org/10.5281/zenodo.24980592) | [1.0.0](https://doi.org/10.5281/zenodo.24980593) |
+| GLEAM_v4.2a_LowRes (Evapotranspiration) | 1980–2023 | [24981476](https://doi.org/10.5281/zenodo.24981476) | [1.0.0](https://doi.org/10.5281/zenodo.24981477) |
 | GIMMS_LAI4g_LowRes | 1982–2020 | [24827138](https://doi.org/10.5281/zenodo.24827138) | [1.0.1](https://doi.org/10.5281/zenodo.24977217) |
 | SMAP_L4_Soil_LowRes | 2016–2024 | [24826659](https://doi.org/10.5281/zenodo.24826659) | [1.0.1](https://doi.org/10.5281/zenodo.24977215) |
 | FLUXCOM-X-BASE_LowRes | 2001–2020 | [24826712](https://doi.org/10.5281/zenodo.24826712) | [1.0.1](https://doi.org/10.5281/zenodo.24977216) |
