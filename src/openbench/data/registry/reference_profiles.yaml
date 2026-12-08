@@ -1424,10 +1424,11 @@ ETMonitor:
       varname: LE
       varunit: W m-2
 FLUXCOM:
-  description: FLUXCOM reference dataset (LowRes)
+  description: FLUXCOM v1 GSWP3v1 monthly latent heat flux (0.5 degrees, 1980–2014)
   category: Energy
   tim_res: Month
   data_groupby: Single
+  years: [1980, 2014]
   variables:
     Latent_Heat:
       varname: le
