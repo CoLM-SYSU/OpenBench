@@ -87,7 +87,7 @@ def test_era5land_daily_minimum_accepts_native_t2m_without_dropping_mn2t(tmp_pat
         ("LGS_Reco_MidRes", [1985, 2015]),
         ("GIEMS_v2_LowRes", [1992, 2015]),
         ("FLUXCOM-X-BASE_LowRes", [2001, 2020]),
-        ("FLUXCOM-X-BASE_MidRes", [2001, 2020]),
+        ("FLUXCOM-X-BASE_MidRes", [2001, 2021]),
     ],
 )
 def test_reference_period_corrections_survive_fresh_scanning(name, years, tmp_path, monkeypatch):
@@ -102,14 +102,14 @@ def test_reference_period_corrections_survive_fresh_scanning(name, years, tmp_pa
     assert ref.years == years
     monkeypatch.setattr(scanner, "_REFERENCE_PROFILES", None)
     family, resolution = name.rsplit("_", 1)
-    assert scanner.get_reference_profile(family)["years"] == years
+    assert scanner.get_reference_profile(name)["years"] == years
     root = tmp_path / "Reference"
     resolution_root = root / "Grid" / resolution
     sample_years = [years[0], years[1]]
     if family == "LGS_Reco":
         sample_years.insert(0, 1982)
     elif family == "FLUXCOM-X-BASE":
-        sample_years.append(2021)
+        sample_years.append(years[1] + 1)
     grid = ref.grid_res
     for logical, mapping in ref.variables.items():
         directory = resolution_root / mapping.sub_dir
@@ -232,17 +232,34 @@ def test_gcos_midres_binds_the_netcdf_field_name(tmp_path):
     "name,grid",
     [
         ("CERES_EBAF_Ed4.2_LowRes", 1.0),
+        ("CLARA_3_LowRes", 0.25),
+        ("ET_Xu_etal_2025_LowRes", 0.25),
         ("GCOS_LowRes", 0.25),
         ("GIMMS_LAI4g_LowRes", 0.25),
         ("GLDAS-2.2_LowRes", 0.25),
         ("GLEAM_v4.2a_LowRes", 0.25),
         ("GRFR_LowRes", 0.25),
+        ("IMERG_v7_LowRes", 0.25),
+        ("Transpiration_Li_etal2024_LowRes", 0.25),
         ("globsnow_v3_LowRes", 0.25),
     ],
 )
 def test_lowres_references_use_their_measured_grid(name, grid, tmp_path):
     reference = registry_manager.RegistryManager(user_dir=tmp_path).get_reference(name)
     assert reference.grid_res == grid
+
+
+def test_imerg_reference_finds_all_monthly_files(tmp_path):
+    from openbench.data.file_lookup import year_file_paths
+
+    registry = registry_manager.RegistryManager(user_dir=tmp_path)
+    ref = registry.get_reference("IMERG_v7_LowRes")
+    mapping = ref.variables["Precipitation"]
+    paths = [tmp_path / f"IMERG_daily_2000_{month:02d}.nc" for month in range(1, 13)]
+    for path in paths:
+        path.touch()
+    assert ref.data_groupby == "Month"
+    assert year_file_paths(str(tmp_path), mapping.prefix, 2000, mapping.suffix or "") == [str(path) for path in paths]
 
 
 def test_cru_precipitation_uses_processed_daily_rate(tmp_path):

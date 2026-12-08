@@ -1177,7 +1177,7 @@ CLARA_3:
       varname: SUS
       varunit: W m-2
 
-FLUXCOM-X-BASE:
+FLUXCOM-X-BASE: &fluxcom_x_base
   description: FLUXCOM-X machine learning flux estimates
   years: [2001, 2020]
   variables:
@@ -1193,6 +1193,9 @@ FLUXCOM-X-BASE:
     Canopy_Transpiration:
       varname: ET_T
       varunit: mm hr-1
+FLUXCOM-X-BASE_MidRes:
+  <<: *fluxcom_x_base
+  years: [2001, 2021]
 
 FLUXCOM_RS_METEO_Ensemble_LowRes:
   dataset_name: FLUXCOM_RS_METEO_Ensemble

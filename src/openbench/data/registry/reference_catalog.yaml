@@ -234,7 +234,7 @@ CLARA_3_LowRes:
   years:
   - 1979
   - 2024
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Net_Radiation:
       varname: Rn
@@ -920,7 +920,7 @@ ET_Xu_etal_2025_LowRes:
   years:
   - 1950
   - 2024
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Evapotranspiration:
       varname: ET
@@ -1012,7 +1012,7 @@ FLUXCOM-X-BASE_MidRes:
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/MidRes
   years:
   - 2001
-  - 2020
+  - 2021
   grid_res: 0.25
   variables:
     Gross_Primary_Productivity:
@@ -2437,14 +2437,14 @@ IMERG_v7_LowRes:
   years:
   - 1998
   - 2025
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Precipitation:
       varname: precipitation
       varunit: mm day-1
       sub_dir: Water/Precipitation/IMERG_v7
       prefix: IMERG_daily_
-      suffix: _01
+      suffix: ''
   _provenance:
     data_groupby: scan
     tim_res: scan
@@ -3367,7 +3367,7 @@ Transpiration_Li_etal2024_LowRes:
   years:
   - 2000
   - 2020
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Canopy_Transpiration:
       varname: Ec
