@@ -110,6 +110,7 @@ def _write_run_manifest(
     tasks: list[dict[str, Any]],
 ) -> Path:
     """Persist the resolved configuration and the exact evidence behind task hashes."""
+    from openbench.config.zenodo import zenodo_run_metadata
     from openbench.util.netcdf import write_file_atomic
 
     path = output_dir / "run_manifest.json"
@@ -124,10 +125,16 @@ def _write_run_manifest(
             "reference": getattr(bindings, "ref_nml", {}),
             "simulation": getattr(bindings, "sim_nml", {}),
         }
+    canonical_config = _manifest_data(cfg)
+    if isinstance(canonical_config, dict):
+        reference = canonical_config.get("reference", {})
+        reference.pop("_zenodo_versions", None)
+    versions = zenodo_run_metadata(cfg)
     manifest = {
         "schema_version": 1,
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "canonical_config": _manifest_data(cfg),
+        "canonical_config": canonical_config,
+        **({"zenodo_references": versions} if versions else {}),
         "resolved_runtime": {
             "runner_config": _manifest_data(bindings.runner_cfg),
             "namelists": _manifest_data(namelists),
@@ -278,8 +285,11 @@ def run_evaluation_impl(
     if resume and not comparison_only and not only_drawing:
         _mark_resumable_preprocessing(output_dir, tasks, _station_preprocessed_inputs_ready)
     try:
-        _write_run_manifest(cfg, bindings, output_dir, tasks)
+        if not comparison_only or not (output_dir / "run_manifest.json").exists():
+            _write_run_manifest(cfg, bindings, output_dir, tasks)
     except Exception as exc:
+        if getattr(cfg.reference, "_zenodo_versions", None) and not comparison_only and not only_drawing:
+            raise
         logger.warning(
             "Run manifest unavailable at %s: %s; continuing without an audit manifest.",
             output_dir / "run_manifest.json",

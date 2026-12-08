@@ -27,6 +27,63 @@ reference:
     ERA5LAND_LowRes: !include era5-land-lowres-surface-net-sw-radiation.yaml
 ```
 
+## Follow new versions through a Concept DOI
+
+For annual records that include `openbench-manifest.json`, configure the stable
+Zenodo Concept DOI under the matching dataset and variable. Check, dry-run, and
+evaluation resolve the latest public version. Evaluation uses the selected
+version for the full run. It downloads only missing annual files for the
+requested project years and verifies the size and SHA-256 of both downloaded
+and pre-existing inputs. If a new release changes a local file, use a separate
+reference directory to keep both copies. Explicit reference year overrides
+continue to apply.
+
+The example uses the Concept DOI for ERA5-Land LowRes surface net shortwave
+radiation. Use this configuration once a new Zenodo version includes the
+manifest. The published record 24829173 and the other records in the table
+currently use the pinned YAML files linked below.
+
+```yaml
+project:
+  years: [2026, 2026]
+reference:
+  data_root: /path/to/Reference/Grid/LowRes
+  Surface_Net_SW_Radiation: ERA5LAND_LowRes
+  overrides:
+    ERA5LAND_LowRes:
+      grid_res: 0.25
+  zenodo:
+    ERA5LAND_LowRes:
+      variables:
+        Surface_Net_SW_Radiation:
+          concept_doi: https://doi.org/10.5281/zenodo.24829172
+```
+
+Run `openbench check openbench.yaml` to see the selected DOI and planned
+downloads. Keep the evaluation's `run_manifest.json` for reproducibility.
+Its `zenodo_references` section records the exact version DOI and its annual
+file checksums. `openbench run --resume` uses the saved version for the same
+project and selected bindings.
+
+### Publish an annual update
+
+1. Create a new version of the existing Zenodo record. Keep the existing files
+   that still belong in the new release and upload the new annual NetCDF.
+2. Generate `openbench-manifest.json` for the complete new version. Reuse
+   checksums for unchanged files and pass one `--year` option for each new or
+   replaced file. Omit `--from-yaml` and pass every year for a first release.
+
+   ```sh
+   python scripts/build_zenodo_manifest.py ERA5LAND_LowRes Surface_Net_SW_Radiation \
+     --from-yaml docs/manual/zenodo/era5-land-lowres-surface-net-sw-radiation.yaml \
+     --year 2026=/data/ERA5LAND_2026_daymean_surface_net_solar_radiation_1D_0p25.nc \
+     > openbench-manifest.json
+   ```
+
+3. Upload the JSON file alongside the NetCDF files and publish the version
+   with open access. The Concept DOI stays the same. Projects using it see the
+   new version on their next fresh run.
+
 | Dataset ID | Evaluation variable | Years | Cadence and grid | Zenodo DOI | Annual manifest |
 | --- | --- | --- | --- | --- | --- |
 | ERA5LAND_LowRes | Diurnal_Max_Temperature | 1950–2022 | Monthly · 0.25° | [24837633](https://doi.org/10.5281/zenodo.24837633) | [YAML](era5-land-lowres-diurnal-max-temperature.yaml) |

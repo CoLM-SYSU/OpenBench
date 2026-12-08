@@ -822,12 +822,26 @@ def reference_data_dir(
     return data_root, ref_dir
 
 
-def effective_reference_layout(cfg: OpenBenchConfig, resolved_ref):
-    """Apply source overrides before locating a resolved reference's inputs."""
-    override = _source_override(cfg, resolved_ref.source_name) or _source_override(cfg, resolved_ref.resolved_name)
+def _effective_reference_metadata(cfg, resolved_ref, override):
     ref_ds, var_map = _apply_reference_override(
         resolved_ref.ref_ds, resolved_ref.var_map, resolved_ref.var_name, override
     )
+    from openbench.config.zenodo import zenodo_version
+
+    version = zenodo_version(cfg, resolved_ref.resolved_name, resolved_ref.var_name)
+    if version is not None and var_map is not None and "years" not in override:
+        var_overrides = override.get("variables") or {}
+        variable_key = get_mapping_key_case_insensitive(var_overrides, resolved_ref.var_name)
+        if "years" not in var_overrides.get(variable_key, {}):
+            # Published coverage can extend the catalog's default reference window.
+            var_map = replace(var_map, years=[min(version.years), max(version.years)])
+    return ref_ds, var_map
+
+
+def effective_reference_layout(cfg: OpenBenchConfig, resolved_ref):
+    """Apply source overrides before locating a resolved reference's inputs."""
+    override = _source_override(cfg, resolved_ref.source_name) or _source_override(cfg, resolved_ref.resolved_name)
+    ref_ds, var_map = _effective_reference_metadata(cfg, resolved_ref, override)
     root, directory = reference_data_dir(cfg, ref_ds, var_map, override)
     return ref_ds, var_map, root, directory
 
@@ -1188,6 +1202,7 @@ def build_legacy_namelists(cfg: OpenBenchConfig) -> tuple[dict, dict, dict]:
     Returns:
         (main_nl, ref_nml, sim_nml) tuple of legacy-format dicts.
     """
+    from openbench.config.zenodo import zenodo_version
     from openbench.data.registry.manager import get_registry
 
     registry = get_registry()
@@ -1240,7 +1255,7 @@ def build_legacy_namelists(cfg: OpenBenchConfig) -> tuple[dict, dict, dict]:
         var_map = r.var_map
         source_override = _source_override(cfg, r.source_name) or _source_override(cfg, resolved_name)
         if r.status == "ok":
-            ref_ds, var_map = _apply_reference_override(ref_ds, var_map, var_name, source_override)
+            ref_ds, var_map = _effective_reference_metadata(cfg, r, source_override)
 
         if r.status == "ok":
             data_root, ref_dir = reference_data_dir(cfg, ref_ds, var_map, source_override)
@@ -1285,6 +1300,9 @@ def build_legacy_namelists(cfg: OpenBenchConfig) -> tuple[dict, dict, dict]:
             ref_years = reference_years(ref_ds, var_map) or []
             section[f"{prefix}_syear"] = ref_years[0] if ref_years else cfg.project.years[0]
             section[f"{prefix}_eyear"] = ref_years[1] if len(ref_years) > 1 else cfg.project.years[1]
+            version = zenodo_version(cfg, resolved_name, var_name)
+            if version is not None:
+                section[f"{prefix}_zenodo_doi"] = version.doi
             section[f"{prefix}_dir"] = ref_dir
             section[f"{prefix}_prefix"] = var_map.prefix
             section[f"{prefix}_suffix"] = var_map.suffix

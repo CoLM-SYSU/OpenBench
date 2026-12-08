@@ -657,6 +657,9 @@ Keep any other variables from the same dataset available locally.
 
 Find the dataset IDs, variables, year ranges and annual YAML files for the public
 ERA5-Land records in the [ERA5-Land Zenodo catalog](docs/manual/zenodo/era5-land.md).
+For annual releases that ship an OpenBench manifest, configure a
+[stable Concept DOI](docs/manual/zenodo/era5-land.md#follow-new-versions-through-a-concept-doi)
+to use new published versions automatically.
 
 For the other annual datasets, choose the manifest for the evaluation variable
 and include it under the corresponding dataset key. Set `grid_res: 0.25` in the

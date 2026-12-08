@@ -37,6 +37,24 @@ def _local_file_exists(destination: Path) -> bool:
     return False
 
 
+def verify_local_file(source: ZenodoFile, path: Path) -> None:
+    """Confirm a pre-existing annual input belongs to the selected release."""
+    try:
+        digest = hashlib.sha256()
+        with path.open("rb") as stream:
+            if os.fstat(stream.fileno()).st_size == source.size:
+                while chunk := stream.read(_CHUNK_SIZE):
+                    digest.update(chunk)
+                if digest.hexdigest() == source.sha256:
+                    return
+    except OSError as exc:
+        raise DataProcessingError(f"Cannot verify local Zenodo input {path}", original_error=exc) from exc
+    raise DataProcessingError(
+        f"Local input {path} differs from Zenodo record {source.record_id}; "
+        "use a separate reference directory for the new version"
+    )
+
+
 def download_missing_file(source: ZenodoFile, destination: Path) -> bool:
     """Install a verified file and return whether this call created it."""
     try:

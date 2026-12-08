@@ -106,6 +106,15 @@ def run(config, dry_run, cores, variables, remote, dump_config, comparison_only,
     resolved = _resolve_references_for_run(cfg)
     _run_model_preflight(cfg)
 
+    if dry_run or dump_config:
+        from openbench.config.zenodo import prepare_zenodo
+        from openbench.util.exceptions import DataProcessingError
+
+        try:
+            cfg = prepare_zenodo(cfg, resolved=resolved, resume=resume, output_only=output_only)
+        except DataProcessingError as exc:
+            raise click.ClickException(str(exc)) from exc
+
     if dry_run and comparison_only:
         _validate_comparison_only_dry_run(cfg)
     elif dry_run and cfg.project.only_drawing:

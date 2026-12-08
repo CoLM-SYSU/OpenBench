@@ -1075,18 +1075,20 @@ def data_file_errors(cfg, resolved, registry, *, reference_info: list[str] | Non
 
 
 def _reference_input_findings(cfg, resolved_ref, registry):
-    from openbench.config.zenodo import reference_download_plan
+    from openbench.config.zenodo import configured_zenodo_files, reference_download_plan, zenodo_version
 
-    manifest = (getattr(cfg.reference, "zenodo", None) or {}).get(getattr(resolved_ref, "resolved_name", None))
+    manifest = configured_zenodo_files(cfg, resolved_ref)
+    version = zenodo_version(cfg, resolved_ref.resolved_name, resolved_ref.var_name)
+    info = [f"Zenodo version {version.doi}"] if version is not None else []
     if manifest is not None:
         layout = _effective_reference(cfg, resolved_ref)
         annual = isinstance(manifest, dict)
         targets, errors = reference_download_plan(
             cfg, resolved_ref, layout, registry, inventory=_file_inventory(layout[3]) if annual else None
         )
-        info = [
+        info.extend(
             f"Zenodo record {source.record_id} will supply {path} ({source.size} bytes)" for source, path in targets
-        ]
+        )
         if errors:
             return errors, [], info
         if targets:
@@ -1095,12 +1097,12 @@ def _reference_input_findings(cfg, resolved_ref, registry):
             planned_files = tuple(str(path) for _, path in targets)
             errors, warnings = _reference_file_findings(cfg, resolved_ref, registry, planned_files=planned_files)
             return errors, warnings, info
-    errors, warnings, info = _reference_data_findings(cfg, resolved_ref)
+    errors, warnings, local_info = _reference_data_findings(cfg, resolved_ref)
     if not errors:
         file_errors, file_warnings = _reference_file_findings(cfg, resolved_ref, registry)
         errors.extend(file_errors)
         warnings.extend(file_warnings)
-    return errors, warnings, info
+    return errors, warnings, info + local_info
 
 
 def _format_optional_list(value: Any) -> str:
@@ -1176,6 +1178,7 @@ def check(config, comparison_only=False, strict_reference=False, variables=()):
         derive_target_resolution_context,
         resolve_all_references,
     )
+    from openbench.config.zenodo import prepare_zenodo
     from openbench.data.registry.manager import get_registry
 
     mgr = get_registry()
@@ -1183,6 +1186,7 @@ def check(config, comparison_only=False, strict_reference=False, variables=()):
 
     try:
         resolved = resolve_all_references(cfg, mgr, strict=strict)
+        cfg = prepare_zenodo(cfg, resolved=resolved, output_only=comparison_only or cfg.project.only_drawing)
     except Exception as e:
         # Report resolver guidance without Click adding a second error message.
         emit_reference_resolution_error(str(e), prefix="  ✗ ")

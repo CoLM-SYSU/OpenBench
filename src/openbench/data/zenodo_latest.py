@@ -1,0 +1,132 @@
+"""Read OpenBench's file manifest from the current public Zenodo version."""
+
+from __future__ import annotations
+
+import json
+import re
+from http.client import HTTPException
+from urllib.error import URLError
+from urllib.parse import urlsplit
+from urllib.request import HTTPRedirectHandler, OpenerDirector, Request, build_opener
+
+from openbench.data.zenodo import _USER_AGENT
+from openbench.util.exceptions import DataProcessingError
+
+_DOI_ORIGINS = {"doi.org", "doi.org:443"}
+_ZENODO_ORIGINS = {"zenodo.org", "zenodo.org:443"}
+_DOI_PATTERN = re.compile(r"10\.5281/zenodo\.([1-9][0-9]{0,18})")
+_RECORD_PATH = re.compile(r"/records?/([1-9][0-9]{0,18})/?")
+_MANIFEST_FILENAME = "openbench-manifest.json"
+_MAX_METADATA_BYTES = 2 * 1024 * 1024
+_MAX_MANIFEST_BYTES = 1024 * 1024
+_TIMEOUT = 15
+
+
+class _ZenodoVersionRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        source = urlsplit(req.full_url)
+        target = urlsplit(newurl)
+        allowed = _ZENODO_ORIGINS
+        if source.netloc.lower() in _DOI_ORIGINS:
+            allowed = _ZENODO_ORIGINS | _DOI_ORIGINS
+        if target.scheme != "https" or target.netloc.lower() not in allowed:
+            raise URLError("Zenodo version lookup redirected outside trusted HTTPS origins")
+        if source.path.startswith("/api/"):
+            raise URLError("The pinned Zenodo API request was redirected")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def _resolve_record_id(opener: OpenerDirector, concept_doi: str) -> int:
+    request = Request(f"https://doi.org/{concept_doi}", headers={"User-Agent": _USER_AGENT})
+    try:
+        with opener.open(request, timeout=_TIMEOUT) as response:
+            destination = urlsplit(response.geturl())
+    except (OSError, HTTPException, ValueError) as exc:
+        raise DataProcessingError(f"Could not resolve Zenodo Concept DOI {concept_doi}", original_error=exc) from exc
+
+    match = _RECORD_PATH.fullmatch(destination.path)
+    if destination.scheme != "https" or destination.netloc.lower() not in _ZENODO_ORIGINS or match is None:
+        raise DataProcessingError(f"Zenodo Concept DOI {concept_doi} did not resolve to a Zenodo version record")
+    return int(match[1])
+
+
+def _read_json(opener: OpenerDirector, url: str, limit: int, label: str, *, expected_size: int | None = None) -> dict:
+    request = Request(url, headers={"User-Agent": _USER_AGENT, "Accept": "application/json"})
+    try:
+        with opener.open(request, timeout=_TIMEOUT) as response:
+            content = response.read(limit + 1)
+        if len(content) > limit:
+            raise DataProcessingError(f"{label} exceeds the limit of {limit} bytes")
+        if expected_size is not None and len(content) != expected_size:
+            raise DataProcessingError(f"{label} size mismatch: expected {expected_size} bytes, received {len(content)}")
+        result = json.loads(content)
+    except (OSError, HTTPException, ValueError, RecursionError) as exc:
+        raise DataProcessingError(f"Could not read {label}", original_error=exc) from exc
+    if not isinstance(result, dict):
+        raise DataProcessingError(f"{label} must be a JSON object")
+    return result
+
+
+def _public_file_sizes(record: dict, record_id: int, concept_doi: str) -> dict[str, int]:
+    if (
+        type(record.get("id")) is not int
+        or record["id"] != record_id
+        or record.get("doi") != f"10.5281/zenodo.{record_id}"
+    ):
+        raise DataProcessingError(f"Zenodo metadata did not identify version record {record_id}")
+    if record.get("conceptdoi") != concept_doi or record["doi"] == concept_doi:
+        raise DataProcessingError(f"Zenodo record {record_id} does not belong to Concept DOI {concept_doi}")
+    metadata = record.get("metadata")
+    if not isinstance(metadata, dict) or metadata.get("access_right") != "open":
+        raise DataProcessingError(f"Zenodo record {record_id} must have open access")
+
+    files = record.get("files")
+    if not isinstance(files, list):
+        raise DataProcessingError(f"Zenodo record {record_id} has no public file list")
+    sizes: dict[str, int] = {}
+    for entry in files:
+        if not isinstance(entry, dict):
+            raise DataProcessingError(f"Zenodo record {record_id} has invalid file metadata")
+        filename = entry.get("key")
+        size = entry.get("size")
+        if not isinstance(filename, str) or not filename or filename in sizes or type(size) is not int or size < 0:
+            raise DataProcessingError(f"Zenodo record {record_id} has invalid file metadata")
+        sizes[filename] = size
+    return sizes
+
+
+def resolve_zenodo_manifest(concept_doi: str) -> tuple[int, dict]:
+    """Return the latest version's ID and manifest after checking its public file list."""
+    if not isinstance(concept_doi, str) or _DOI_PATTERN.fullmatch(concept_doi) is None:
+        raise DataProcessingError("Expected a canonical Zenodo Concept DOI such as 10.5281/zenodo.123456")
+
+    opener = build_opener(_ZenodoVersionRedirect())
+    record_id = _resolve_record_id(opener, concept_doi)
+    record_url = f"https://zenodo.org/api/records/{record_id}"
+    record = _read_json(opener, record_url, _MAX_METADATA_BYTES, f"metadata for Zenodo record {record_id}")
+    sizes = _public_file_sizes(record, record_id, concept_doi)
+    manifest_size = sizes.get(_MANIFEST_FILENAME)
+    if manifest_size is None:
+        raise DataProcessingError(f"Zenodo record {record_id} does not contain {_MANIFEST_FILENAME}")
+    label = f"{_MANIFEST_FILENAME} in Zenodo record {record_id}"
+    if manifest_size == 0 or manifest_size > _MAX_MANIFEST_BYTES:
+        raise DataProcessingError(f"{label} must be between 1 and {_MAX_MANIFEST_BYTES} bytes")
+    manifest_url = f"{record_url}/files/{_MANIFEST_FILENAME}/content"
+    manifest = _read_json(opener, manifest_url, manifest_size, label, expected_size=manifest_size)
+
+    years = manifest.get("years")
+    if not isinstance(years, dict):
+        raise DataProcessingError(f"{label} must contain a years object")
+    for year, entry in years.items():
+        if not isinstance(entry, dict):
+            raise DataProcessingError(f"{label} has an invalid file entry for {year!r}")
+        filename = entry.get("filename")
+        size = entry.get("size")
+        if (
+            not isinstance(filename, str)
+            or filename == _MANIFEST_FILENAME
+            or type(size) is not int
+            or sizes.get(filename) != size
+        ):
+            raise DataProcessingError(f"{label} references a missing file or mismatched file size for {year!r}")
+    return record_id, manifest

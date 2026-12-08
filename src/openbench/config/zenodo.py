@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import os
+from dataclasses import replace
 from pathlib import Path
 
 from openbench.config.adapter import UNRESOLVED_ENV_RE, effective_reference_layout
 from openbench.config.reference_coverage import required_reference_years
-from openbench.config.schema import OpenBenchConfig, ZenodoFile
+from openbench.config.schema import OpenBenchConfig, ZenodoConcepts, ZenodoFile, ZenodoVersion, is_simple_project_name
 from openbench.data.coordinates import NC_SUFFIXES
 from openbench.data.file_lookup import prefix_candidates, single_file_paths, year_file_paths, year_matches
 from openbench.util.exceptions import DataProcessingError
@@ -16,12 +18,122 @@ from openbench.util.exceptions import DataProcessingError
 logger = logging.getLogger(__name__)
 
 
+def zenodo_version(cfg: OpenBenchConfig, dataset: str, variable: str) -> ZenodoVersion | None:
+    versions = getattr(cfg.reference, "_zenodo_versions", None) or {}
+    return versions.get(dataset, {}).get(variable)
+
+
+def configured_zenodo_files(cfg: OpenBenchConfig, resolved_ref) -> ZenodoFile | dict[int, ZenodoFile] | None:
+    version = zenodo_version(cfg, resolved_ref.resolved_name, resolved_ref.var_name)
+    if version is not None:
+        return version.years
+    configured = (getattr(cfg.reference, "zenodo", None) or {}).get(resolved_ref.resolved_name)
+    return None if isinstance(configured, ZenodoConcepts) else configured
+
+
+def prepare_zenodo(cfg: OpenBenchConfig, *, resolved=None, resume=False, output_only=False) -> OpenBenchConfig:
+    """Resolve selected Concept DOIs once and keep the caller's configuration reusable."""
+    reference = getattr(cfg, "reference", None)
+    entries = getattr(reference, "zenodo", None) or {}
+    if getattr(reference, "_zenodo_versions", None) is not None or not any(
+        isinstance(entry, ZenodoConcepts) for entry in entries.values()
+    ):
+        return cfg
+
+    from openbench.config.loader import ConfigError, _validate_zenodo_years
+    from openbench.config.resolver import resolve_all_references
+    from openbench.data.registry.manager import get_registry
+    from openbench.data.zenodo_latest import resolve_zenodo_manifest
+
+    saved = {}
+    if resume or output_only:
+        if not is_simple_project_name(cfg.project.name):
+            raise DataProcessingError("Project name must be a simple directory name")
+        manifest_path = Path(cfg.project.output_dir) / cfg.project.name / "run_manifest.json"
+        try:
+            saved = json.loads(manifest_path.read_text(encoding="utf-8")).get("zenodo_references", {})
+        except FileNotFoundError:
+            pass
+        except (OSError, ValueError, AttributeError) as exc:
+            raise DataProcessingError(f"Cannot restore Zenodo versions from {manifest_path}: {exc}") from exc
+        if not isinstance(saved, dict) or any(not isinstance(group, dict) for group in saved.values()):
+            raise DataProcessingError(f"Invalid Zenodo versions in {manifest_path}")
+
+    if resolved is None:
+        resolved = resolve_all_references(cfg, get_registry(), strict=cfg.project.strict_reference)
+    versions = {}
+    fetched = {}
+    for ref in resolved:
+        entry = entries.get(ref.resolved_name)
+        if ref.status != "ok" or not isinstance(entry, ZenodoConcepts):
+            continue
+        options = entry.variables.get(ref.var_name)
+        if options is None:
+            continue
+        concept_doi = options["concept_doi"]
+        dataset, variable = ref.resolved_name, ref.var_name
+        previous = saved.get(dataset, {}).get(variable)
+
+        if previous is not None:
+            if not isinstance(previous, dict) or previous.get("concept_doi") != concept_doi:
+                raise DataProcessingError(f"Saved Zenodo Concept DOI differs for {dataset}/{variable}")
+            record_id = previous.get("record_id")
+            if type(record_id) is not int or record_id <= 0:
+                raise DataProcessingError(f"Invalid saved Zenodo record ID for {dataset}/{variable}")
+            raw_years = previous.get("years")
+        elif output_only:
+            continue
+        else:
+            if concept_doi not in fetched:
+                fetched[concept_doi] = resolve_zenodo_manifest(concept_doi)
+            record_id, manifest = fetched[concept_doi]
+            if (manifest.get("dataset"), manifest.get("variable")) != (dataset, variable):
+                raise DataProcessingError(
+                    f"Zenodo record {record_id} has the wrong dataset or variable for {dataset}/{variable}"
+                )
+            raw_years = manifest.get("years")
+
+        try:
+            years = _validate_zenodo_years(raw_years, record_id, f"Zenodo record {record_id}")
+        except ConfigError as exc:
+            raise DataProcessingError(str(exc)) from exc
+        version = ZenodoVersion(concept_doi, record_id, f"10.5281/zenodo.{record_id}", years)
+        versions.setdefault(dataset, {})[variable] = version
+    return replace(cfg, reference=replace(cfg.reference, _zenodo_versions=versions))
+
+
+def zenodo_run_metadata(cfg: OpenBenchConfig) -> dict:
+    """Serialize the selected published versions and their annual checksums."""
+    return {
+        dataset: {
+            variable: {
+                "concept_doi": version.concept_doi,
+                "record_id": version.record_id,
+                "doi": version.doi,
+                "years": {
+                    year: {"filename": file.filename, "size": file.size, "sha256": file.sha256}
+                    for year, file in sorted(version.years.items())
+                },
+            }
+            for variable, version in variables.items()
+        }
+        for dataset, variables in (getattr(cfg.reference, "_zenodo_versions", None) or {}).items()
+    }
+
+
 def reference_download_plan(
-    cfg: OpenBenchConfig, resolved_ref, layout, registry, *, inventory: list[str] | None = None
+    cfg: OpenBenchConfig,
+    resolved_ref,
+    layout,
+    registry,
+    *,
+    inventory: list[str] | None = None,
+    verify_existing: bool = False,
 ) -> tuple[list[tuple[ZenodoFile, Path]], list[str]]:
     """Plan missing inputs using the same binding, coverage and names as preprocessing."""
     name = resolved_ref.resolved_name
-    manifest = cfg.reference.zenodo.get(name)
+    manifest = configured_zenodo_files(cfg, resolved_ref)
+    online = zenodo_version(cfg, name, resolved_ref.var_name) is not None
     if manifest is None or resolved_ref.status != "ok":
         return [], []
 
@@ -66,11 +178,12 @@ def reference_download_plan(
     local = year_matches(directory, prefix, suffix, years, var_map.prefix_fallback, inventory=inventory)
     targets, errors = [], []
     for year, files in local.items():
-        if files:
+        if files and not online:
             continue
         source = manifest.get(year)
         if source is None:
-            errors.append(f"Zenodo manifest for {name} has no file for missing year {year}")
+            description = f"year {year}" if online else f"missing year {year}"
+            errors.append(f"Zenodo manifest for {name} has no file for {description}")
             continue
         destination = Path(directory) / source.filename
         if not any(
@@ -79,6 +192,15 @@ def reference_download_plan(
             errors.append(
                 f"Zenodo filename {source.filename!r} for {name} does not match year {year}'s reference layout"
             )
+            continue
+        if files:
+            if len(files) > 1:
+                errors.append(f"Zenodo record {source.record_id} requires one annual file for {name}/{year}")
+                continue
+            if verify_existing:
+                from openbench.data.zenodo import verify_local_file
+
+                verify_local_file(source, Path(files[0]))
             continue
         if os.path.lexists(destination):
             errors.append(f"Zenodo download destination is not available: {destination}")
@@ -91,20 +213,30 @@ def download_configured_references(cfg: OpenBenchConfig) -> None:
     """Fetch missing configured references before starting preprocessing."""
     from openbench.config.resolver import resolve_all_references
     from openbench.data.registry.manager import get_registry
-    from openbench.data.zenodo import download_missing_file
+    from openbench.data.zenodo import download_missing_file, verify_local_file
 
     registry = get_registry()
     resolved = resolve_all_references(cfg, registry, strict=cfg.project.strict_reference)
     downloads = {}
+    online_destinations = set()
     for ref in resolved:
-        if ref.status != "ok" or ref.resolved_name not in cfg.reference.zenodo:
+        if ref.status != "ok" or configured_zenodo_files(cfg, ref) is None:
             continue
-        targets, errors = reference_download_plan(cfg, ref, effective_reference_layout(cfg, ref), registry)
+        version = zenodo_version(cfg, ref.resolved_name, ref.var_name)
+        if version is not None:
+            logger.info("Using Zenodo %s for %s/%s", version.doi, ref.resolved_name, ref.var_name)
+        targets, errors = reference_download_plan(
+            cfg, ref, effective_reference_layout(cfg, ref), registry, verify_existing=version is not None
+        )
         if errors:
             raise DataProcessingError("\n".join(errors))
         for source, destination in targets:
+            if version is not None:
+                online_destinations.add(destination)
             if downloads.setdefault(destination, source) != source:
                 raise DataProcessingError(f"Conflicting Zenodo files configured for {destination}")
     for destination, source in downloads.items():
         logger.info("Downloading %s from Zenodo record %s to %s", source.filename, source.record_id, destination)
-        download_missing_file(source, destination)
+        created = download_missing_file(source, destination)
+        if not created and destination in online_destinations:
+            verify_local_file(source, destination)

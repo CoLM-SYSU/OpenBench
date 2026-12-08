@@ -371,14 +371,13 @@ def run_evaluation(
 ) -> dict[str, Any]:
     """Run evaluation with optional runner-level dask.distributed scheduling."""
     project = getattr(cfg, "project", None)
-    if (
-        getattr(getattr(cfg, "reference", None), "zenodo", None)
-        and not comparison_only
-        and not getattr(project, "only_drawing", False)
-    ):
-        from openbench.config.zenodo import download_configured_references
+    if getattr(getattr(cfg, "reference", None), "zenodo", None):
+        from openbench.config.zenodo import download_configured_references, prepare_zenodo
 
-        download_configured_references(cfg)
+        output_only = comparison_only or bool(getattr(project, "only_drawing", False))
+        cfg = prepare_zenodo(cfg, resume=resume, output_only=output_only)
+        if not output_only:
+            download_configured_references(cfg)
     io_env_defaults = _local_attr("_io_env_defaults")(_local_attr("_project_io_config")(cfg))
     dask_config = _local_attr("_project_dask_config")(cfg)
     station_heavy = _local_attr("_config_uses_station_data")(cfg)

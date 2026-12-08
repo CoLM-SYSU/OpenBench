@@ -1,9 +1,13 @@
 """CLI integration tests — verify commands work end-to-end."""
 
+import json
 import os
 import subprocess
 import sys
+from hashlib import sha256
+from io import BytesIO
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import yaml
@@ -363,6 +367,141 @@ def test_zenodo_annual_reports_missing_manifest_year(annual_smap_config, monkeyp
         assert any("zenodo" in line.lower() and "2019" in line for line in result.output.splitlines()), result.output
     assert called == []
     assert {path.name for path in ref_dir.iterdir()} == {"SMAPL3_05deg_monthly_2017.nc"}
+
+
+@pytest.fixture
+def online_smap_config(annual_smap_config, monkeypatch, tmp_path):
+    from openbench.data import zenodo_latest
+
+    config, ref_dir = annual_smap_config
+    dataset, variable = "SMAPL3_LowRes", "Surface_Soil_Moisture"
+    data = yaml.safe_load(config.read_text(encoding="utf-8"))
+    data["project"]["years"] = [2025, 2026]
+    data["reference"]["zenodo"][dataset] = {"variables": {variable: {"concept_doi": "10.5281/zenodo.1234"}}}
+    config.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+
+    published, annual_files = {}, {}
+    for year in range(2024, 2028):
+        if 2025 <= year <= 2026:
+            (tmp_path / "sim" / "CoLM2024" / f"{year}.nc").touch()
+        source = tmp_path / "published" / f"SMAPL3_05deg_monthly_{year}.nc"
+        _write_smap_year(source, year)
+        contents = source.read_bytes()
+        published[source.name] = contents
+        annual_files[year] = {"filename": source.name, "size": len(contents), "sha256": sha256(contents).hexdigest()}
+
+    lookups = []
+
+    def resolve(concept_doi):
+        lookups.append(concept_doi)
+        return 1235, {"dataset": dataset, "variable": variable, "years": annual_files}
+
+    monkeypatch.setattr(zenodo_latest, "resolve_zenodo_manifest", resolve)
+    return config, ref_dir, published, lookups
+
+
+def test_zenodo_concept_preflight_download_provenance_and_resume(online_smap_config, monkeypatch, tmp_path):
+    from openbench.config.adapter import build_runner_bindings
+    from openbench.data import zenodo, zenodo_latest
+    from openbench.runner import local
+    from openbench.runner.orchestration import _write_run_manifest
+
+    config, ref_dir, published, lookups = online_smap_config
+    first = ref_dir / "SMAPL3_05deg_monthly_2025.nc"
+    second = ref_dir / "SMAPL3_05deg_monthly_2026.nc"
+    first.parent.mkdir(parents=True)
+    first.write_bytes(published[first.name])
+    existing_mtime = first.stat().st_mtime_ns
+    downloaded, evaluations = [], []
+    output = tmp_path / "output" / "test-minimal"
+
+    def fetch(request, *, timeout):
+        downloaded.append(request.full_url)
+        return BytesIO(published[second.name])
+
+    def evaluate(cfg, *, resume, **_kwargs):
+        assert first.read_bytes() == published[first.name]
+        assert second.read_bytes() == published[second.name]
+        bindings = build_runner_bindings(cfg)
+        reference = bindings.namelists.reference["Surface_Soil_Moisture"]
+        assert reference["SMAPL3_LowRes_syear"] == 2024
+        assert reference["SMAPL3_LowRes_eyear"] == 2027
+        _write_run_manifest(cfg, bindings, output, [])
+        evaluations.append((resume, reference["SMAPL3_LowRes_zenodo_doi"]))
+        return {"status": "success", "output_dir": str(output)}
+
+    monkeypatch.setattr(zenodo, "build_opener", lambda *_: SimpleNamespace(open=fetch))
+    monkeypatch.setattr(local, "_run_evaluation_impl", evaluate)
+
+    for count, args in enumerate((["check", str(config)], ["run", str(config), "--dry-run"]), 1):
+        result = runner.invoke(cli, args)
+        assert result.exit_code == 0, result.output
+        assert "Zenodo version 10.5281/zenodo.1235" in result.output
+        assert second.name in result.output and first.name not in result.output
+        assert all(f"SMAPL3_05deg_monthly_{year}.nc" not in result.output for year in (2024, 2027))
+        assert lookups == ["10.5281/zenodo.1234"] * count
+        assert not downloaded and not second.exists() and not output.exists()
+
+    result = runner.invoke(cli, ["run", str(config), "--dump-config"])
+    assert result.exit_code == 0, result.output
+    assert lookups == ["10.5281/zenodo.1234"] * 3
+    assert downloaded == [f"https://zenodo.org/api/records/1235/files/{second.name}/content"]
+    assert evaluations == [(False, "10.5281/zenodo.1235")]
+    assert first.stat().st_mtime_ns == existing_mtime
+    assert set(ref_dir.iterdir()) == {first, second}
+
+    manifest_path = output / "run_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    provenance = manifest["zenodo_references"]["SMAPL3_LowRes"]["Surface_Soil_Moisture"]
+    assert provenance["concept_doi"] == "10.5281/zenodo.1234"
+    assert provenance["doi"] == "10.5281/zenodo.1235"
+    assert provenance["record_id"] == 1235
+    assert provenance["years"]["2026"]["sha256"] == sha256(published[second.name]).hexdigest()
+
+    resolve = zenodo_latest.resolve_zenodo_manifest
+
+    def resolve_new_release(concept_doi):
+        _, annual_manifest = resolve(concept_doi)
+        return 1236, annual_manifest
+
+    monkeypatch.setattr(zenodo_latest, "resolve_zenodo_manifest", resolve_new_release)
+    lookups.clear()
+    downloaded.clear()
+    result = runner.invoke(cli, ["run", str(config), "--resume"])
+    assert result.exit_code == 0, result.output
+    assert not lookups and not downloaded
+    assert evaluations[-1] == (True, "10.5281/zenodo.1235")
+    assert json.loads(manifest_path.read_text(encoding="utf-8"))["zenodo_references"] == manifest["zenodo_references"]
+
+    result = runner.invoke(cli, ["run", str(config)])
+    assert result.exit_code == 0, result.output
+    assert lookups == ["10.5281/zenodo.1234"] and not downloaded
+    assert evaluations[-1] == (False, "10.5281/zenodo.1236")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    provenance = manifest["zenodo_references"]["SMAPL3_LowRes"]["Surface_Soil_Moisture"]
+    assert provenance["record_id"] == 1236 and provenance["doi"] == "10.5281/zenodo.1236"
+
+
+def test_zenodo_concept_refuses_changed_local_file_before_downloading(online_smap_config, monkeypatch):
+    from openbench.data import zenodo
+    from openbench.runner import local
+
+    config, ref_dir, published, lookups = online_smap_config
+    local_file = ref_dir / "SMAPL3_05deg_monthly_2026.nc"
+    local_file.parent.mkdir(parents=True)
+    original = published[local_file.name]
+    changed = bytes([original[0] ^ 1]) + original[1:]
+    local_file.write_bytes(changed)
+    monkeypatch.setattr(zenodo, "download_missing_file", lambda *_: pytest.fail("Unexpected download"))
+    monkeypatch.setattr(local, "_run_evaluation_impl", lambda *_args, **_kwargs: pytest.fail("Unexpected evaluation"))
+
+    result = runner.invoke(cli, ["run", str(config)])
+
+    assert result.exit_code == 1, result.output
+    assert "differs from Zenodo record 1235" in result.output
+    assert local_file.read_bytes() == changed
+    assert set(ref_dir.iterdir()) == {local_file}
+    assert lookups == ["10.5281/zenodo.1234"]
 
 
 @pytest.mark.parametrize("partial_stations", [False, True])

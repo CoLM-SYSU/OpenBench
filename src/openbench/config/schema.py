@@ -143,6 +143,23 @@ class ZenodoFile:
     sha256: str
 
 
+@dataclass(frozen=True)
+class ZenodoConcepts:
+    """Stable Zenodo DOI per logical variable for a resolved dataset."""
+
+    variables: dict[str, dict[str, str]]
+
+
+@dataclass(frozen=True)
+class ZenodoVersion:
+    """The published record and annual manifest selected for one invocation."""
+
+    concept_doi: str
+    record_id: int
+    doi: str
+    years: dict[int, ZenodoFile]
+
+
 @dataclass
 class ReferenceConfig:
     """Reference data configuration.
@@ -158,7 +175,8 @@ class ReferenceConfig:
     sources: dict[str, "str | list[str]"] = field(default_factory=dict)
     # Optional per-source overrides, keyed by source name.
     overrides: dict[str, dict[str, Any]] = field(default_factory=dict)
-    zenodo: dict[str, ZenodoFile | dict[int, ZenodoFile]] = field(default_factory=dict)
+    zenodo: dict[str, ZenodoFile | dict[int, ZenodoFile] | ZenodoConcepts] = field(default_factory=dict)
+    _zenodo_versions: dict[str, dict[str, ZenodoVersion]] | None = field(default=None, repr=False)
 
 
 @dataclass

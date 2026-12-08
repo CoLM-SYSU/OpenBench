@@ -6,7 +6,7 @@ import pytest
 import yaml
 
 from openbench.config.loader import ConfigError, load_config
-from openbench.config.schema import ZenodoFile
+from openbench.config.schema import ZenodoConcepts, ZenodoFile
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -706,6 +706,28 @@ def test_zenodo_manifest_loads_single_and_annual_files(tmp_path):
             2020: ZenodoFile(34, "runoff_2020.nc", 123, "a" * 64),
         },
     }
+
+
+def test_zenodo_concept_doi_config_normalizes_variable_and_url(tmp_path):
+    assert _load_zenodo(
+        tmp_path,
+        {"Annual": {"variables": {"RUNOFF": {"concept_doi": "https://doi.org/10.5281/zenodo.42"}}}},
+    ) == {"Annual": ZenodoConcepts({"Total_Runoff": {"concept_doi": "10.5281/zenodo.42"}})}
+
+
+@pytest.mark.parametrize(
+    "concept_doi",
+    [42, "https://zenodo.org/records/42", "https://doi.org/10.5281/zenodo.42?x=1", "10.5281/zenodo.0"],
+)
+def test_zenodo_concept_doi_config_rejects_other_addresses(tmp_path, concept_doi):
+    with pytest.raises(ConfigError, match="must be a Zenodo Concept DOI or DOI URL"):
+        _load_zenodo(tmp_path, {"Annual": {"variables": {"Runoff": {"concept_doi": concept_doi}}}})
+
+
+def test_zenodo_concept_doi_config_rejects_duplicate_variable_keys(tmp_path):
+    variables = {"Runoff": {"concept_doi": "10.5281/zenodo.42"}, "RUNOFF": {"concept_doi": "10.5281/zenodo.43"}}
+    with pytest.raises(ConfigError, match="duplicate variable keys"):
+        _load_zenodo(tmp_path, {"Annual": {"variables": variables}})
 
 
 @pytest.mark.parametrize(

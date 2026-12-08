@@ -1,0 +1,157 @@
+import io
+import json
+from unittest.mock import Mock
+from urllib.error import URLError
+from urllib.request import Request
+
+import pytest
+
+from openbench.data import zenodo_latest
+from openbench.util.exceptions import DataProcessingError
+
+CONCEPT_DOI = "10.5281/zenodo.24829172"
+RECORD_ID = 24829173
+DOI_URL = f"https://doi.org/{CONCEPT_DOI}"
+RECORD_URL = f"https://zenodo.org/api/records/{RECORD_ID}"
+MANIFEST_URL = f"{RECORD_URL}/files/openbench-manifest.json/content"
+
+
+class Response(io.BytesIO):
+    def __init__(self, content, url):
+        super().__init__(content)
+        self.url = url
+
+    def geturl(self):
+        return self.url
+
+
+@pytest.fixture
+def zenodo_service(monkeypatch):
+    manifest = {
+        "dataset": "ERA5LAND",
+        "variable": "Net_SW_Radiation",
+        "years": {"2026": {"filename": "ssr_2026.nc", "size": 1234, "sha256": "a" * 64}},
+    }
+    record = {
+        "id": RECORD_ID,
+        "doi": f"10.5281/zenodo.{RECORD_ID}",
+        "conceptdoi": CONCEPT_DOI,
+        "metadata": {"access_right": "open"},
+        "files": [
+            {"key": "openbench-manifest.json", "size": len(json.dumps(manifest).encode())},
+            {"key": "ssr_2026.nc", "size": 1234},
+        ],
+    }
+
+    def open_url(request, *, timeout):
+        if request.full_url == DOI_URL:
+            return Response(b"", f"https://zenodo.org/records/{RECORD_ID}")
+        contents = {RECORD_URL: record, MANIFEST_URL: manifest}
+        return Response(json.dumps(contents[request.full_url]).encode(), request.full_url)
+
+    opener = Mock()
+    opener.open.side_effect = open_url
+    monkeypatch.setattr(zenodo_latest, "build_opener", lambda _: opener)
+    return record, manifest, opener
+
+
+def test_resolves_public_concept_to_pinned_file_manifest(zenodo_service):
+    _, manifest, opener = zenodo_service
+
+    assert zenodo_latest.resolve_zenodo_manifest(CONCEPT_DOI) == (RECORD_ID, manifest)
+
+    requests = [call.args[0] for call in opener.open.call_args_list]
+    assert [request.full_url for request in requests] == [DOI_URL, RECORD_URL, MANIFEST_URL]
+    assert all(not request.has_header("Authorization") for request in requests)
+
+
+def test_allows_the_official_doi_redirect_chain():
+    redirect = zenodo_latest._ZenodoVersionRedirect()
+    zenodo_doi = f"https://zenodo.org/doi/{CONCEPT_DOI}"
+    record_url = f"https://zenodo.org/records/{RECORD_ID}"
+
+    first = redirect.redirect_request(Request(DOI_URL), None, 302, "Found", {}, zenodo_doi)
+    final = redirect.redirect_request(first, None, 302, "Found", {}, record_url)
+
+    assert final.full_url == record_url
+
+
+@pytest.mark.parametrize(
+    ("source", "destination"),
+    [
+        (DOI_URL, "http://zenodo.org/records/1"),
+        (DOI_URL, "https://zenodo.org.example/records/1"),
+        (DOI_URL, "https://user@zenodo.org/records/1"),
+        (DOI_URL, "https://zenodo.org:8443/records/1"),
+        ("https://zenodo.org/doi/example", DOI_URL),
+        (RECORD_URL, "https://zenodo.org/api/records/999"),
+    ],
+)
+def test_rejects_redirects_outside_the_allowed_request_flow(source, destination):
+    redirect = zenodo_latest._ZenodoVersionRedirect()
+
+    with pytest.raises(URLError, match="redirect"):
+        redirect.redirect_request(Request(source), None, 302, "Found", {}, destination)
+
+
+@pytest.mark.parametrize(
+    ("changes", "message"),
+    [
+        ({"id": 1}, "did not identify version record"),
+        ({"conceptdoi": "10.5281/zenodo.1"}, "does not belong to Concept DOI"),
+        ({"metadata": {"access_right": "restricted"}}, "must have open access"),
+        ({"files": []}, "does not contain openbench-manifest.json"),
+    ],
+)
+def test_rejects_invalid_public_record(zenodo_service, changes, message):
+    record, _, opener = zenodo_service
+    record.update(changes)
+
+    with pytest.raises(DataProcessingError, match=message):
+        zenodo_latest.resolve_zenodo_manifest(CONCEPT_DOI)
+    assert opener.open.call_count == 2
+
+
+@pytest.mark.parametrize(("field", "value"), [("filename", "absent.nc"), ("size", 4321), ("size", True)])
+def test_requires_year_entries_to_match_the_public_files(zenodo_service, field, value):
+    record, manifest, _ = zenodo_service
+    manifest["years"]["2026"][field] = value
+    record["files"][0]["size"] = len(json.dumps(manifest).encode())
+
+    with pytest.raises(DataProcessingError, match="missing file or mismatched file size for '2026'"):
+        zenodo_latest.resolve_zenodo_manifest(CONCEPT_DOI)
+
+
+def test_caps_public_metadata_response(zenodo_service, monkeypatch):
+    _, _, opener = zenodo_service
+    monkeypatch.setattr(zenodo_latest, "_MAX_METADATA_BYTES", 32)
+
+    with pytest.raises(DataProcessingError, match="metadata.*exceeds the limit of 32 bytes"):
+        zenodo_latest.resolve_zenodo_manifest(CONCEPT_DOI)
+    assert opener.open.call_count == 2
+
+
+def test_rejects_oversize_manifest_before_fetching_it(zenodo_service, monkeypatch):
+    _, _, opener = zenodo_service
+    monkeypatch.setattr(zenodo_latest, "_MAX_MANIFEST_BYTES", 32)
+
+    with pytest.raises(DataProcessingError, match="openbench-manifest.json.*between 1 and 32 bytes"):
+        zenodo_latest.resolve_zenodo_manifest(CONCEPT_DOI)
+    assert opener.open.call_count == 2
+
+
+@pytest.mark.parametrize(("delta", "message"), [(-1, "exceeds the limit"), (1, "size mismatch")])
+def test_requires_manifest_response_size_to_match_record(zenodo_service, delta, message):
+    record, _, _ = zenodo_service
+    record["files"][0]["size"] += delta
+
+    with pytest.raises(DataProcessingError, match=message):
+        zenodo_latest.resolve_zenodo_manifest(CONCEPT_DOI)
+
+
+def test_wraps_network_errors_with_doi_context(zenodo_service):
+    _, _, opener = zenodo_service
+    opener.open.side_effect = URLError("network unavailable")
+
+    with pytest.raises(DataProcessingError, match="Could not resolve Zenodo Concept DOI .*24829172"):
+        zenodo_latest.resolve_zenodo_manifest(CONCEPT_DOI)

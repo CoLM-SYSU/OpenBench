@@ -27,6 +27,7 @@ from openbench.config.schema import (
     ReferenceConfig,
     SimulationEntry,
     StatisticsConfig,
+    ZenodoConcepts,
     ZenodoFile,
     is_simple_project_name,
 )
@@ -1076,47 +1077,81 @@ def _validate_zenodo_file(entry: dict[str, Any], record_id: int, path: str) -> Z
     return ZenodoFile(record_id, filename, size, sha256.lower())
 
 
-def _validate_zenodo_files(raw: Any) -> dict[str, ZenodoFile | dict[int, ZenodoFile]]:
+_ZENODO_FILE_FIELDS = {"filename", "size", "sha256"}
+
+
+def _validate_zenodo_years(years: Any, record_id: int, path: str) -> dict[int, ZenodoFile]:
+    if not isinstance(years, dict) or not years:
+        raise ConfigError(f"{path}.years must be a non-empty mapping")
+    annual_files: dict[int, ZenodoFile] = {}
+    filenames: set[str] = set()
+    for year, file_entry in years.items():
+        if isinstance(year, str) and re.fullmatch(r"[0-9]{4}", year):
+            year = int(year)
+        if type(year) is not int or not 1000 <= year <= 9999:
+            raise ConfigError(f"{path}.years keys must be four-digit years")
+        if year in annual_files:
+            raise ConfigError(f"{path}.years contains duplicate year {year}")
+        file_path = f"{path}.years.{year}"
+        if not isinstance(file_entry, dict) or set(file_entry) != _ZENODO_FILE_FIELDS:
+            raise ConfigError(f"{file_path} requires filename, size and sha256")
+        file = _validate_zenodo_file(file_entry, record_id, file_path)
+        filename_key = file.filename.casefold()
+        if filename_key in filenames:
+            raise ConfigError(f"{file_path} has duplicate filename {file.filename}")
+        filenames.add(filename_key)
+        annual_files[year] = file
+    return annual_files
+
+
+def _validate_zenodo_concepts(entry, evaluation_lookup: dict[str, str], path: str) -> ZenodoConcepts:
+    variables = entry["variables"]
+    if not isinstance(variables, dict) or not variables:
+        raise ConfigError(f"{path}.variables must be a non-empty mapping")
+    normalized = {}
+    for variable, value in variables.items():
+        if not isinstance(variable, str) or not variable.strip():
+            raise ConfigError(f"{path}.variables keys must be variable names")
+        if not isinstance(value, dict) or set(value) != {"concept_doi"}:
+            raise ConfigError(f"{path}.variables.{variable} requires concept_doi")
+        doi = value["concept_doi"]
+        if isinstance(doi, str):
+            doi = doi.strip().removeprefix("https://doi.org/")
+        if not isinstance(doi, str) or not re.fullmatch(r"10\.5281/zenodo\.[1-9][0-9]{0,18}", doi):
+            raise ConfigError(f"{path}.variables.{variable}.concept_doi must be a Zenodo Concept DOI or DOI URL")
+        normalized[variable] = {"concept_doi": doi}
+    canonical = _canonicalize_variable_mapping_keys(normalized, evaluation_lookup, path=f"{path}.variables")
+    return ZenodoConcepts(canonical or {})
+
+
+def _validate_zenodo_files(
+    raw: Any, evaluation_lookup: dict[str, str]
+) -> dict[str, ZenodoFile | dict[int, ZenodoFile] | ZenodoConcepts]:
     if not isinstance(raw, dict):
         raise ConfigError("reference.zenodo must map resolved dataset names to Zenodo files")
-    result: dict[str, ZenodoFile | dict[int, ZenodoFile]] = {}
-    file_fields = {"filename", "size", "sha256"}
+    result: dict[str, ZenodoFile | dict[int, ZenodoFile] | ZenodoConcepts] = {}
     for name, entry in raw.items():
         if not isinstance(name, str):
             raise ConfigError("reference.zenodo keys must be resolved dataset names")
         path = f"reference.zenodo.{name}"
         _validate_path_safe_source_name(name, path)
-        if not isinstance(entry, dict) or set(entry) not in (file_fields | {"record_id"}, {"record_id", "years"}):
-            raise ConfigError(f"{path} requires record_id with either filename, size and sha256 or a years mapping")
+        if isinstance(entry, dict) and set(entry) == {"variables"}:
+            result[name] = _validate_zenodo_concepts(entry, evaluation_lookup, path)
+            continue
+        if not isinstance(entry, dict) or set(entry) not in (
+            _ZENODO_FILE_FIELDS | {"record_id"}, {"record_id", "years"}
+        ):
+            raise ConfigError(
+                f"{path} requires record_id with either filename, size and sha256 or a years mapping, "
+                "or variables with concept_doi"
+            )
         record_id = entry["record_id"]
         if type(record_id) is not int or record_id <= 0:
             raise ConfigError(f"{path}.record_id must be a positive integer")
-        if "years" not in entry:
+        if "years" in entry:
+            result[name] = _validate_zenodo_years(entry["years"], record_id, path)
+        else:
             result[name] = _validate_zenodo_file(entry, record_id, path)
-            continue
-
-        years = entry["years"]
-        if not isinstance(years, dict) or not years:
-            raise ConfigError(f"{path}.years must be a non-empty mapping")
-        annual_files: dict[int, ZenodoFile] = {}
-        filenames: set[str] = set()
-        for year, file_entry in years.items():
-            if isinstance(year, str) and re.fullmatch(r"[0-9]{4}", year):
-                year = int(year)
-            if type(year) is not int or not 1000 <= year <= 9999:
-                raise ConfigError(f"{path}.years keys must be four-digit years")
-            if year in annual_files:
-                raise ConfigError(f"{path}.years contains duplicate year {year}")
-            file_path = f"{path}.years.{year}"
-            if not isinstance(file_entry, dict) or set(file_entry) != file_fields:
-                raise ConfigError(f"{file_path} requires filename, size and sha256")
-            file = _validate_zenodo_file(file_entry, record_id, file_path)
-            filename_key = file.filename.casefold()
-            if filename_key in filenames:
-                raise ConfigError(f"{file_path} has duplicate filename {file.filename}")
-            filenames.add(filename_key)
-            annual_files[year] = file
-        result[name] = annual_files
     return result
 
 
@@ -1133,7 +1168,7 @@ def _build_reference(raw: Any, evaluation_lookup: dict[str, str]) -> ReferenceCo
     raw_copy = dict(raw)
     data_root = raw_copy.pop("data_root", None)
     overrides = _validate_reference_overrides(raw_copy.pop("overrides", None))
-    zenodo = _validate_zenodo_files(raw_copy.pop("zenodo", {}))
+    zenodo = _validate_zenodo_files(raw_copy.pop("zenodo", {}), evaluation_lookup)
     if data_root is not None:
         if not isinstance(data_root, str):
             raise ConfigError(f"reference.data_root must be a string, got {type(data_root).__name__}")
