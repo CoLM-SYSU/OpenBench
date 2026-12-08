@@ -350,7 +350,7 @@ CRU4.02_LowRes:
     grid_res: scan
 CRU_TS_4.08_LowRes:
   name: CRU_TS_4.08_LowRes
-  description: CRU_TS_4.08 reference dataset (LowRes)
+  description: CRU TS v4.08 monthly land climate (0.5 degrees, January 1901 to December 2023)
   category: Meteorology
   data_type: grid
   tim_res: Month
@@ -358,6 +358,7 @@ CRU_TS_4.08_LowRes:
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/LowRes
   grid_res: 0.5
+  years: [1901, 2023]
   variables:
     Cloud_Cover:
       varname: cld

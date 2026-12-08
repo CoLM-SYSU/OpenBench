@@ -39,7 +39,7 @@ def test_bundled_semantic_boundaries(tmp_path):
     cru = registry.get_reference("CRU_TS_4.08_LowRes")
     frost = cru.variables["Ground_Frost_Frequency"]
     assert (frost.varname, frost.varunit, frost.prefix) == ("frs", "days", "frs")
-    assert reference_years(cru, frost) == [1901, 2023]
+    assert all(reference_years(cru, mapping) == [1901, 2023] for mapping in cru.variables.values())
     assert (cru.tim_res, cru.data_groupby) == ("Month", "Single")
     homts = registry.get_reference("HOMTS_MidRes")
     assert set(homts.variables) == POINTS | {"Surface_Soil_Temperature"}

@@ -1380,10 +1380,11 @@ CRU4.02:
       varname: rhums
       varunit: percent
 CRU_TS_4.08:
-  description: CRU_TS_4.08 reference dataset (LowRes)
+  description: CRU TS v4.08 monthly land climate (0.5 degrees, January 1901 to December 2023)
   category: Meteorology
   tim_res: Month
   data_groupby: Single
+  years: [1901, 2023]
   variables:
     Surface_Air_Temperature:
       varname: tmp
