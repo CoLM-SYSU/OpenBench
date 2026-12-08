@@ -1920,7 +1920,7 @@ GPCPv3.2_LowRes:
     grid_res: scan
 GRADES_LowRes:
   name: GRADES_LowRes
-  description: GRADES reference dataset (LowRes)
+  description: GRADES VIC monthly mean gridded runoff (0.25°, 1979–2013, includes unfiltered model extremes)
   category: Water
   data_type: grid
   tim_res: Month
@@ -1943,7 +1943,7 @@ GRADES_LowRes:
     grid_res: scan
 GRADES_MidRes:
   name: GRADES_MidRes
-  description: GRADES reference dataset (MidRes)
+  description: GRADES VIC daily gridded runoff (native 0.25°, 1979–2013, includes unfiltered model extremes)
   category: Water
   data_type: grid
   tim_res: Day
