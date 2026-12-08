@@ -552,6 +552,11 @@ reference:
       sha256: "f9631de568b4c4846a0997dbce913da608cf54a9821d538fabd39f78d74ec134"
 ```
 
+To follow the same combined SMAPL3 archive as new versions are published, use
+its [Concept DOI](https://doi.org/10.5281/zenodo.24787488) for
+`reference.zenodo.SMAPL3_LowRes.variables.Surface_Soil_Moisture.concept_doi`.
+The default single-file layout matches this record.
+
 OpenBench reuses existing local files. An evaluation fetches a missing file
 before preprocessing and verifies it before installation. Check and dry-run
 remain read-only. The reference directory must be writable and on a filesystem
@@ -666,6 +671,7 @@ annual downloads by Concept DOI.
 | SMAPL3_LowRes | 2016–2020 | [24788635](https://doi.org/10.5281/zenodo.24788635) | [1.0.1](https://doi.org/10.5281/zenodo.24977212) |
 | GPCPv3.2_LowRes | 1983–2023 | [24824610](https://doi.org/10.5281/zenodo.24824610) | [1.0.1](https://doi.org/10.5281/zenodo.24977213) |
 | MSWX_0p25_LowRes (Surface_Downward_LW_Radiation) | 1979–2020 (monthly) | [24987524](https://doi.org/10.5281/zenodo.24987524) | [1.0.0](https://doi.org/10.5281/zenodo.24987525) |
+| MSWX_0p25_LowRes (Surface_Downward_SW_Radiation) | 1979–2020 (monthly) | [24987754](https://doi.org/10.5281/zenodo.24987754) | [1.0.0](https://doi.org/10.5281/zenodo.24987755) |
 | MSWEP_V280_LowRes (Precipitation) | 1979–2020 (monthly) | [24987270](https://doi.org/10.5281/zenodo.24987270) | [1.0.0](https://doi.org/10.5281/zenodo.24987271) |
 | GCOS_LowRes | June 1995–December 2023 | [24980592](https://doi.org/10.5281/zenodo.24980592) | [1.0.0](https://doi.org/10.5281/zenodo.24980593) |
 | GCOS_MidRes | June 1995–December 2023 (daily with gaps) | [24983379](https://doi.org/10.5281/zenodo.24983379) | [1.0.0](https://doi.org/10.5281/zenodo.24983380) |
@@ -691,10 +697,11 @@ MSWEP v2.8 stores monthly mean daily precipitation rates. January 1979
 covers January 2–31. The source [CC BY-NC 4.0 licence](https://creativecommons.org/licenses/by-nc/4.0/)
 applies to the published files.
 
-MSWX monthly downward longwave radiation includes the partial day on
-January 31, 1979, with source observations through 12:00 UTC. Use
-`manifest_dataset: MSWX_0p25_LowRes` with the same Concept DOI if the project
-selects the `MSWX_LowRes` alias for this variable.
+The MSWX monthly downward longwave and shortwave radiation records both
+include the partial day on January 31, 1979, with source observations through
+12:00 UTC. When selecting the `MSWX_LowRes` alias, use
+`manifest_dataset: MSWX_0p25_LowRes` with the Concept DOI for the selected
+radiation variable.
 
 Keep the annual layout overrides shown above when selecting SMAPL3 or GPCP.
 Use these overrides when selecting an annual IMERG, SMAP L4 snow-depth or
@@ -859,7 +866,7 @@ uses the same Concept DOI for 21 model and forcing combinations.
 | GRAiCE_LowRes | 1985–2021 | [24806842](https://doi.org/10.5281/zenodo.24806842) | [1.0.1](https://doi.org/10.5281/zenodo.24987774) |
 | GRUN_ENSEMBLE_LowRes | July 1901–December 2019 | [24807434](https://doi.org/10.5281/zenodo.24807434) | [1.0.1](https://doi.org/10.5281/zenodo.24987685) |
 | Johnson_etal_2022_LowRes | 2003–2015 monthly climatology | [24827304](https://doi.org/10.5281/zenodo.24827304) | [1.0.1](https://doi.org/10.5281/zenodo.24987815) |
- [24825247](https://doi.org/10.5281/zenodo.24825247) | [1.0.1](https://doi.org/10.5281/zenodo.24987687) |
+| MODIS_LST_LowRes | 2003–2020 | [24825247](https://doi.org/10.5281/zenodo.24825247) | [1.0.1](https://doi.org/10.5281/zenodo.24987687) |
 | WAD2M_v2.0_LowRes | 2000–2020 | [24805471](https://doi.org/10.5281/zenodo.24805471) | [1.0.1](https://doi.org/10.5281/zenodo.24987689) |
 | globsnow_v3_LowRes | February–May, 1979–2018 | [24827040](https://doi.org/10.5281/zenodo.24827040) | [1.0.1](https://doi.org/10.5281/zenodo.24987690) |
 | MIRCA2000_v1.1_LowRes | 1998–2002 monthly baseline | [24792861](https://doi.org/10.5281/zenodo.24792861) | [1.0.1](https://doi.org/10.5281/zenodo.24987693) |
@@ -872,6 +879,7 @@ uses the same Concept DOI for 21 model and forcing combinations.
 | GLDAS-2.2_LowRes (Ground_Heat) | February 2003–June 2025 | [24829585](https://doi.org/10.5281/zenodo.24829585) | [1.0.1](https://doi.org/10.5281/zenodo.24987471) |
 | HSWUD_v8_MidRes | 1965–2022 | [24826754](https://doi.org/10.5281/zenodo.24826754) | [1.0.1](https://doi.org/10.5281/zenodo.24978847) |
 | GRPI_v1.0_LowRes | 2022 | [24787801](https://doi.org/10.5281/zenodo.24787801) | [1.0.1](https://doi.org/10.5281/zenodo.24978848) |
+| SMAPL3_LowRes | 2016–2020 | [24787488](https://doi.org/10.5281/zenodo.24787488) | [1.0.1](https://doi.org/10.5281/zenodo.24987957) |
 | TEMP_Zhang_etal_2022_LowRes | 2003–2020 | [24980526](https://doi.org/10.5281/zenodo.24980526) | [1.0.0](https://doi.org/10.5281/zenodo.24980527) |
 | UpCH4_v0.4_WAD2M_LowRes | 2001–2018 | [24827298](https://doi.org/10.5281/zenodo.24827298) | [1.0.1](https://doi.org/10.5281/zenodo.24978849) |
 
