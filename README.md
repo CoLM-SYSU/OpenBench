@@ -670,7 +670,6 @@ annual downloads by Concept DOI.
 | FLUXCOM-X-BASE_LowRes | 2001–2020 | [24826712](https://doi.org/10.5281/zenodo.24826712) | [1.0.1](https://doi.org/10.5281/zenodo.24977216) |
 
 Keep the annual layout overrides shown above when selecting SMAPL3 or GPCP.
-Use `grid_res: 0.25` for GIMMS LAI4g.
 
 When one Zenodo record contains several variables, assign its Concept DOI to
 each matching variable under the dataset's `reference.zenodo` entry. The
@@ -687,8 +686,7 @@ python scripts/build_zenodo_manifest.py SMAP_L4_Soil_LowRes \
 ```
 
 For the other annual datasets, choose the manifest for the evaluation variable
-and include it under the corresponding dataset key. Set `grid_res: 0.25` in the
-reference override for GIMMS LAI4g.
+and include it under the corresponding dataset key.
 
 | Dataset | Evaluation variable | Annual manifest |
 | --- | --- | --- |
@@ -738,9 +736,8 @@ filename, size in bytes, and SHA-256 into the single-file configuration above.
 | globsnow_v3_LowRes | Snow_Water_Equivalent | [24827041](https://doi.org/10.5281/zenodo.24827041) | `globsnow_v3_swe_monthly_lonlat_0.25deg.nc` | 18609112 | `8e8467af4495bd91ec932a27d3b19ecf88b717939a151b4fcc321fa12da6904d` |
 
 CERES EBAF Edition 4.2 uses a 1.0° grid and its monthly files cover March
-2000 through May 2024. Set `grid_res: 0.25` for GLDAS-2.2 ground heat
-and GlobSnow. GlobSnow covers February through
-May of each year from 1979 to 2018.
+2000 through May 2024. Monthly GlobSnow covers February through May of each
+year from 1979 to 2018.
 
 The fixed-record configuration above selects one file per dataset. A published
 record with an OpenBench manifest can also supply several whole-period NetCDF
@@ -748,10 +745,18 @@ files under one Concept DOI. Assign that DOI to each evaluation variable you
 want to download. OpenBench fetches one file per missing variable and checks it
 against the selected version before evaluation.
 
+| Dataset | Whole-period coverage | Concept DOI | First version with a manifest |
+| --- | --- | --- | --- |
+| CERES_EBAF_Ed4.2_LowRes | March 2000–May 2024 | [24829496](https://doi.org/10.5281/zenodo.24829496) | [1.0.1](https://doi.org/10.5281/zenodo.24978846) |
+| HSWUD_v8_MidRes | 1965–2022 | [24826754](https://doi.org/10.5281/zenodo.24826754) | [1.0.1](https://doi.org/10.5281/zenodo.24978847) |
+| GRPI_v1.0_LowRes | 2022 | [24787801](https://doi.org/10.5281/zenodo.24787801) | [1.0.1](https://doi.org/10.5281/zenodo.24978848) |
+| UpCH4_v0.4_WAD2M_LowRes | 2001–2018 | [24827298](https://doi.org/10.5281/zenodo.24827298) | [1.0.1](https://doi.org/10.5281/zenodo.24978849) |
+
 For this layout, `openbench-manifest.json` maps canonical evaluation variables
 under `files`. Each entry provides `filename`, `size`, `sha256`, and `coverage`
 as a pair of inclusive years. A run keeps the exact resolved version and its
 checksums for resume.
+
 The [GCP model file list](docs/manual/gcp-models-zenodo.md) includes the
 download metadata for 21 additional model and forcing combinations.
 
