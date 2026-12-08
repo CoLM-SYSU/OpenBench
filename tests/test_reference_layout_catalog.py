@@ -196,6 +196,55 @@ def test_retired_globsnow_backup_is_not_advertised(tmp_path):
     assert registry.get_reference("globsnow_v3_LowRes") is not None
 
 
+@pytest.mark.parametrize("resolution,grouping", [("LowRes", "Single"), ("MidRes", "Year")])
+def test_globsnow_scan_keeps_resolution_specific_file_grouping(tmp_path, resolution, grouping):
+    from openbench.data.registry import scanner
+
+    reference = registry_manager.RegistryManager(user_dir=tmp_path / "user").get_reference(f"globsnow_v3_{resolution}")
+    var = "Snow_Water_Equivalent"
+    scanned = scanner.ScannedDataset(
+        name="globsnow_v3",
+        resolution=resolution,
+        category="Water",
+        data_type="grid",
+        root_dir=str(tmp_path),
+        variables={var: reference.variables[var].sub_dir},
+        detected_data_groupby=grouping,
+    )
+    catalog = {}
+    scanner._register_to_dict(scanned, catalog)
+    assert catalog[reference.name]["data_groupby"] == reference.data_groupby == grouping
+    assert catalog[reference.name]["tim_res"] == reference.tim_res
+
+
+def test_gcos_midres_binds_the_netcdf_field_name(tmp_path):
+    from openbench.data.registry import scanner
+
+    reference = registry_manager.RegistryManager(user_dir=tmp_path).get_reference("GCOS_MidRes")
+    mapping = reference.variables["Lake_Surface_Water_Temperature"]
+    profile = scanner.get_reference_profile(reference.name)
+    assert mapping.varname == profile["variables"]["Lake_Surface_Water_Temperature"]["varname"]
+    assert mapping.varname == "lake_surface_water_temperature"
+    assert profile["tim_res"] == reference.tim_res == "Day"
+
+
+@pytest.mark.parametrize(
+    "name,grid",
+    [
+        ("CERES_EBAF_Ed4.2_LowRes", 1.0),
+        ("GCOS_LowRes", 0.25),
+        ("GIMMS_LAI4g_LowRes", 0.25),
+        ("GLDAS-2.2_LowRes", 0.25),
+        ("GLEAM_v4.2a_LowRes", 0.25),
+        ("GRFR_LowRes", 0.25),
+        ("globsnow_v3_LowRes", 0.25),
+    ],
+)
+def test_lowres_references_use_their_measured_grid(name, grid, tmp_path):
+    reference = registry_manager.RegistryManager(user_dir=tmp_path).get_reference(name)
+    assert reference.grid_res == grid
+
+
 def test_cru_precipitation_uses_processed_daily_rate(tmp_path):
     registry = registry_manager.RegistryManager(user_dir=tmp_path / "user")
     ref = registry.get_reference("CRU_TS_4.08_LowRes")
