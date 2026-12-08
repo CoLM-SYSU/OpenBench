@@ -47,6 +47,8 @@ def assert_description(description):
         "0.3859",
         "0.3201",
         "2016-06-13",
+        "Both moisture fields and the root-zone temperature estimate are globally missing",
+        "First-layer temperature retains that day",
         "date retained",
     ):
         assert text in description

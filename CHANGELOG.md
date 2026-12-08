@@ -64,7 +64,8 @@
 - Register SMAP L4 soil products for 2016–2024: 0.25° daily MidRes and 0.5°
   monthly LowRes surface/root-zone moisture and temperature. Root-zone
   temperature is explicitly a nominal-layer 0–1 m estimate, not a native
-  NASA field. Root-zone moisture on 2016-06-13 remains missing for the entire day.
+  NASA field. Both moisture fields and the root-zone temperature estimate are
+  missing on 2016-06-13. First-layer soil temperature retains that day.
 - CoLM2024 root-zone soil temperature uses the native `f_t_soisno` 15-position
   snow/soil profile to calculate a 0–1 m thickness-weighted mean, including
   the partial eighth soil layer. Nonstandard profile lengths fail closed.

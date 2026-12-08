@@ -3159,13 +3159,14 @@ SMAP_L4_MidRes:
 SMAP_L4_Soil_LowRes:
   name: SMAP_L4_Soil_LowRes
   description: >-
-    SMAP L4 soil products processed from provided 0.1-degree daily fields.
+    SMAP L4 SPL4SMGP v7 soil products derived from 0.1-degree daily intermediates.
     Root-zone temperature is a user-approved nominal 0–1 m derived estimate,
     with p=0 and layerwise-uniform temperatures, weighted 0.0988, 0.1952,
     0.3859, 0.3201 from soil_temp_layer1 through soil_temp_layer4;
-    it is not a native NASA field. Root-zone moisture only on 2016-06-13
-    is globally missing due to source corruption (date retained, no interpolation);
-    the monthly mean uses remaining valid days. Temperature is unaffected.
+    it is not a native NASA field. Both moisture fields and the root-zone
+    temperature estimate are globally missing on 2016-06-13 due to corruption
+    in the intermediate data (date retained, no interpolation). First-layer
+    temperature retains that day. Monthly means use the available daily values.
   category: Water
   data_type: grid
   tim_res: Month
@@ -3202,13 +3203,14 @@ SMAP_L4_Soil_LowRes:
 SMAP_L4_Soil_MidRes:
   name: SMAP_L4_Soil_MidRes
   description: >-
-    SMAP L4 soil products processed from provided 0.1-degree daily fields.
+    SMAP L4 SPL4SMGP v7 soil products derived from 0.1-degree daily intermediates.
     Root-zone temperature is a user-approved nominal 0–1 m derived estimate,
     with p=0 and layerwise-uniform temperatures, weighted 0.0988, 0.1952,
     0.3859, 0.3201 from soil_temp_layer1 through soil_temp_layer4;
-    it is not a native NASA field. Root-zone moisture only on 2016-06-13
-    is globally missing due to source corruption (date retained, no interpolation);
-    the monthly mean uses remaining valid days. Temperature is unaffected.
+    it is not a native NASA field. Both moisture fields and the root-zone
+    temperature estimate are globally missing on 2016-06-13 due to corruption
+    in the intermediate data (date retained, no interpolation). First-layer
+    temperature retains that day. Monthly means use the available daily values.
   category: Water
   data_type: grid
   tim_res: Day
