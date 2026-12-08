@@ -675,6 +675,7 @@ annual downloads by Concept DOI.
 | MSWX_0p25_LowRes (Diurnal_Max_Temperature) | 1979–2020 (monthly) | [24988194](https://doi.org/10.5281/zenodo.24988194) | [1.0.0](https://doi.org/10.5281/zenodo.24988195) |
 | MSWX_0p25_LowRes (Diurnal_Min_Temperature) | 1979–2020 (monthly) | [24988420](https://doi.org/10.5281/zenodo.24988420) | [1.0.0](https://doi.org/10.5281/zenodo.24988421) |
 | MSWX_0p25_LowRes (Surface_Air_Temperature) | 1979–2020 (monthly) | [24988648](https://doi.org/10.5281/zenodo.24988648) | [1.0.0](https://doi.org/10.5281/zenodo.24988649) |
+| MSWX_0p25_LowRes (Surface_Specific_Humidity) | 1979–2020 (monthly) | [24988786](https://doi.org/10.5281/zenodo.24988786) | [1.0.0](https://doi.org/10.5281/zenodo.24988787) |
 | MSWEP_V280_LowRes (Precipitation) | 1979–2020 (monthly) | [24987270](https://doi.org/10.5281/zenodo.24987270) | [1.0.0](https://doi.org/10.5281/zenodo.24987271) |
 | GCOS_LowRes | June 1995–December 2023 | [24980592](https://doi.org/10.5281/zenodo.24980592) | [1.0.0](https://doi.org/10.5281/zenodo.24980593) |
 | GCOS_MidRes | June 1995–December 2023 (daily with gaps) | [24983379](https://doi.org/10.5281/zenodo.24983379) | [1.0.0](https://doi.org/10.5281/zenodo.24983380) |
