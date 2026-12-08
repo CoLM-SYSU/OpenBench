@@ -88,6 +88,8 @@ def test_resolution_selection_and_legacy_snow(tmp_path):
         snow = registry.get_reference(f"SMAP_L4_{resolution}")
         assert snow.data_groupby == ("Month" if resolution == "MidRes" else "Single")
         assert snow.tim_res == frequency
+        assert snow.years == [2016, 2024]
+        assert snow.grid_res == 0.25
         assert set(snow.variables) == {"Snow_Depth"}
         var = snow.variables["Snow_Depth"]
         assert (var.varname, var.varunit, var.sub_dir) == ("snow_depth", "m", "Water/Snow_Depth/SMAP_L4")

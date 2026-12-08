@@ -3117,13 +3117,14 @@ SMAPL3_LowRes:
     grid_res: scan
 SMAP_L4_LowRes:
   name: SMAP_L4_LowRes
-  description: SMAP_L4 reference dataset (LowRes)
+  description: SMAP L4 SPL4SMGP v7 monthly snow depth on the 0.25° reference grid (2016–2024)
   category: Water
   data_type: grid
   tim_res: Month
   data_groupby: Single
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/LowRes
+  years: [2016, 2024]
   grid_res: 0.25
   variables:
     Snow_Depth:
@@ -3137,7 +3138,7 @@ SMAP_L4_LowRes:
     grid_res: scan
 SMAP_L4_MidRes:
   name: SMAP_L4_MidRes
-  description: SMAP_L4 reference dataset (MidRes)
+  description: SMAP L4 SPL4SMGP v7 daily snow depth on the 0.25° reference grid (2016–2024)
   category: Water
   data_type: grid
   tim_res: Day

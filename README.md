@@ -685,6 +685,7 @@ annual downloads by Concept DOI.
 | GDHY2019ver_LowRes (Crop_Yield_Rice) | 1981–2016 | [24986324](https://doi.org/10.5281/zenodo.24986324) | [1.0.0](https://doi.org/10.5281/zenodo.24986325) |
 | GDHY2019ver_LowRes (Crop_Yield_Soybean) | 1981–2016 | [24986355](https://doi.org/10.5281/zenodo.24986355) | [1.0.0](https://doi.org/10.5281/zenodo.24986356) |
 | GDHY2019ver_LowRes (Crop_Yield_Wheat) | 1981–2016 | [24986381](https://doi.org/10.5281/zenodo.24986381) | [1.0.0](https://doi.org/10.5281/zenodo.24986382) |
+| SMAP_L4_MidRes (Snow_Depth) | 2016–2024 (daily) | [24987978](https://doi.org/10.5281/zenodo.24987978) | [1.0.0](https://doi.org/10.5281/zenodo.24987979) |
 | SMAP_L4_Soil_LowRes | 2016–2024 | [24826659](https://doi.org/10.5281/zenodo.24826659) | [1.0.1](https://doi.org/10.5281/zenodo.24977215) |
 | SMAP_L4_Soil_MidRes | 2016–2024 (daily) | [24984879](https://doi.org/10.5281/zenodo.24984879) | [1.0.0](https://doi.org/10.5281/zenodo.24984880) |
 | FLUXCOM-X-BASE_LowRes | 2001–2020 | [24826712](https://doi.org/10.5281/zenodo.24826712) | [1.0.1](https://doi.org/10.5281/zenodo.24977216) |
@@ -739,6 +740,11 @@ reference:
         Net_Radiation:
           sub_dir: Heat/Net_Radiation/Rn-Xu2022/zenodo-annual-0p05
 ```
+
+The monthly SMAP snow-depth archive uses the default single-file layout of
+`SMAP_L4_LowRes` on a 0.25° grid. It uses Gregorian dates on the 15th of
+each month from January 2016 through December 2024. Cite the original
+[SMAP L4 SPL4SMGP v7 data](https://doi.org/10.5067/EVKPQZ4AFC4D).
 
 When using annual SMAP baseflow and annual snow depth together, select
 `SMAP_L4_0p25_MidRes` for baseflow and `SMAP_L4_MidRes` for snow depth.
@@ -879,6 +885,7 @@ uses the same Concept DOI for 21 model and forcing combinations.
 | GLDAS-2.2_LowRes (Ground_Heat) | February 2003–June 2025 | [24829585](https://doi.org/10.5281/zenodo.24829585) | [1.0.1](https://doi.org/10.5281/zenodo.24987471) |
 | HSWUD_v8_MidRes | 1965–2022 | [24826754](https://doi.org/10.5281/zenodo.24826754) | [1.0.1](https://doi.org/10.5281/zenodo.24978847) |
 | GRPI_v1.0_LowRes | 2022 | [24787801](https://doi.org/10.5281/zenodo.24787801) | [1.0.1](https://doi.org/10.5281/zenodo.24978848) |
+| SMAP_L4_LowRes (Snow_Depth) | 2016–2024 (monthly) | [24987966](https://doi.org/10.5281/zenodo.24987966) | [1.0.0](https://doi.org/10.5281/zenodo.24987967) |
 | SMAPL3_LowRes | 2016–2020 | [24787488](https://doi.org/10.5281/zenodo.24787488) | [1.0.1](https://doi.org/10.5281/zenodo.24987957) |
 | TEMP_Zhang_etal_2022_LowRes | 2003–2020 | [24980526](https://doi.org/10.5281/zenodo.24980526) | [1.0.0](https://doi.org/10.5281/zenodo.24980527) |
 | UpCH4_v0.4_WAD2M_LowRes | 2001–2018 | [24827298](https://doi.org/10.5281/zenodo.24827298) | [1.0.1](https://doi.org/10.5281/zenodo.24978849) |
