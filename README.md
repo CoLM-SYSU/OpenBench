@@ -676,6 +676,8 @@ annual downloads by Concept DOI.
 | MSWX_0p25_LowRes (Diurnal_Min_Temperature) | 1979–2020 (monthly) | [24988420](https://doi.org/10.5281/zenodo.24988420) | [1.0.0](https://doi.org/10.5281/zenodo.24988421) |
 | MSWX_0p25_LowRes (Surface_Air_Temperature) | 1979–2020 (monthly) | [24988648](https://doi.org/10.5281/zenodo.24988648) | [1.0.0](https://doi.org/10.5281/zenodo.24988649) |
 | MSWX_0p25_LowRes (Surface_Specific_Humidity) | 1979–2020 (monthly) | [24988786](https://doi.org/10.5281/zenodo.24988786) | [1.0.0](https://doi.org/10.5281/zenodo.24988787) |
+| MSWX_0p25_LowRes (Surface_Wind_Speed) | 1979–2020 (monthly) | [24988838](https://doi.org/10.5281/zenodo.24988838) | [1.0.0](https://doi.org/10.5281/zenodo.24988839) |
+| MSWX_LowRes (Precipitation) | 1979–2020 (monthly) | [24988942](https://doi.org/10.5281/zenodo.24988942) | [1.0.0](https://doi.org/10.5281/zenodo.24988943) |
 | MSWEP_V280_LowRes (Precipitation) | 1979–2020 (monthly) | [24987270](https://doi.org/10.5281/zenodo.24987270) | [1.0.0](https://doi.org/10.5281/zenodo.24987271) |
 | GCOS_LowRes | June 1995–December 2023 | [24980592](https://doi.org/10.5281/zenodo.24980592) | [1.0.0](https://doi.org/10.5281/zenodo.24980593) |
 | GCOS_MidRes | June 1995–December 2023 (daily with gaps) | [24983379](https://doi.org/10.5281/zenodo.24983379) | [1.0.0](https://doi.org/10.5281/zenodo.24983380) |
@@ -711,6 +713,12 @@ respective daily extrema within each month. Their NetCDF files retain the
 For these MSWX releases, set
 `manifest_dataset: MSWX_0p25_LowRes` alongside the selected variable's Concept
 DOI when using the `MSWX_LowRes` alias.
+
+Select `MSWX_LowRes` directly for monthly precipitation. The archive retains
+the filenames `Precipitatation_YYYY.nc` and the mean precipitation rate in
+`mm 3h-1`. It uses conservative remapping before monthly averaging. The
+separately processed 0.25° daily grid uses nearest-neighbour remapping.
+[MSWX source and license](https://www.gloh2o.org/mswx/)
 
 The daily Xu AutoML archive uses `ET_Xu_etal_2025_0p25_MidRes`. For the
 `ET_Xu_etal_2025_MidRes` alias, set
