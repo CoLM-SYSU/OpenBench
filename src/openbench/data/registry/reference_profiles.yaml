@@ -1747,7 +1747,7 @@ globsnow_v3:
       varname: swe
       varunit: mm
 globsnow_v3_MidRes:
-  description: GlobSnow v3 snow water equivalent in daily fields stored by year
+  description: GlobSnow v3.0 daily snow water equivalent (0.25°, January 1979 to May 2018, with seasonal gaps and early alternate-day sampling)
   category: Water
   tim_res: Day
   data_groupby: Year
