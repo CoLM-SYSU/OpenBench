@@ -3066,8 +3066,8 @@ OpenBench_ResOpsUS_Outflow_Daily:
 Rn-Xu2022_MidRes:
   _provenance:
     data_groupby: scan
-    grid_res: default
-    tim_res: default
+    grid_res: nc
+    tim_res: nc
   category: Energy
   data_groupby: Month
   data_type: grid
@@ -3942,16 +3942,19 @@ Rn-Xu2022_0p25_MidRes:
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/MidRes
   grid_res: 0.25
+  years:
+  - 1982
+  - 2019
   variables:
     Net_Radiation:
       sub_dir: Heat/Net_Radiation/Rn-Xu2022
       varname: Rn
-      varunit: w m-2
+      varunit: W m-2
       prefix: AVHRR_Rn_
   _provenance:
     data_groupby: profile
     tim_res: profile
-    grid_res: default
+    grid_res: nc
 Rn-Xu2022_HigRes:
   name: Rn-Xu2022_HigRes
   description: Rn-Xu2022 reference dataset (HigRes)
@@ -3973,7 +3976,7 @@ Rn-Xu2022_HigRes:
       prefix: AVHRR_Rn_
   _provenance:
     data_groupby: scan
-    tim_res: default
+    tim_res: nc
     grid_res: nc
 GRFR_HigRes:
   name: GRFR_HigRes
