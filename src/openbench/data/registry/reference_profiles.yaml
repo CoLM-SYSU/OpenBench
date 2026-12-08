@@ -1561,7 +1561,7 @@ LGS_Reco:
       varname: Reco
       varunit: gC m-2 day-1
 Linetal2023:
-  description: Linetal2023 reference dataset (LowRes)
+  description: Yuan, Dai and Li (2020) reprocessed MODIS LAI V6 (8-day, 0.25°)
   category: Carbon
   tim_res: 8Day
   data_groupby: Year

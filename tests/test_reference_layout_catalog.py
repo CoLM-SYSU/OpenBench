@@ -250,6 +250,7 @@ def test_gcos_midres_binds_the_netcdf_field_name(tmp_path):
         ("GRFR_LowRes", 0.25),
         ("HOMTS_LowRes", 0.25),
         ("IMERG_v7_LowRes", 0.25),
+        ("Linetal2023_LowRes", 0.25),
         ("MSWEP_V280_LowRes", 0.25),
         ("MSWX_LowRes", 0.25),
         ("SMAP_L4_LowRes", 0.25),
