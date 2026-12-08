@@ -281,6 +281,14 @@ def test_mod10cm_catalog_converts_snow_cover_percentage_to_fraction(tmp_path):
     assert UnitProcessing.convert_unit(25.0, unit) == (0.25, "unitless")
 
 
+def test_swamps_advertises_daily_coverage_only_for_daily_records(tmp_path):
+    registry = registry_manager.RegistryManager(user_dir=tmp_path)
+    monthly = registry.get_reference("SWAMPS_v3.2_LowRes")
+    daily = registry.get_reference("SWAMPS_v3.2_MidRes")
+    assert (monthly.tim_res, monthly.years) == ("Month", [1992, 2020])
+    assert (daily.tim_res, daily.years) == ("Day", [2000, 2020])
+
+
 def test_imerg_reference_finds_all_monthly_files(tmp_path):
     from openbench.data.file_lookup import year_file_paths
 

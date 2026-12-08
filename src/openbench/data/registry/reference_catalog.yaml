@@ -3241,13 +3241,16 @@ SMAP_L4_Soil_MidRes:
       suffix: ''
 SWAMPS_v3.2_LowRes:
   name: SWAMPS_v3.2_LowRes
-  description: SWAMPS_v3.2 reference dataset (LowRes)
+  description: SWAMPS v3.2 monthly inundation fraction (1992–2020)
   category: Water
   data_type: grid
   tim_res: Month
   data_groupby: Single
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/LowRes/Water/Inundation_Fraction/SWAMPS_v3.2
+  years:
+  - 1992
+  - 2020
   grid_res: 0.25
   variables:
     Inundation_Fraction:
@@ -3260,7 +3263,7 @@ SWAMPS_v3.2_LowRes:
     grid_res: scan
 SWAMPS_v3.2_MidRes:
   name: SWAMPS_v3.2_MidRes
-  description: SWAMPS_v3.2 reference dataset (MidRes)
+  description: SWAMPS v3.2 daily inundation fraction (2000–2020)
   category: Water
   data_type: grid
   tim_res: Day
@@ -3268,7 +3271,7 @@ SWAMPS_v3.2_MidRes:
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/MidRes/Water/Inundation_Fraction/SWAMPS_v3.2
   years:
-  - 1992
+  - 2000
   - 2020
   grid_res: 0.25
   variables:
