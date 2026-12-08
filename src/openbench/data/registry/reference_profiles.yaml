@@ -1320,7 +1320,7 @@ GRUN_ENSEMBLE:
       varunit: mm day-1
 
 GLDAS-2.2:
-  description: GLDAS-2.2 land surface reanalysis
+  description: GLDAS-2.2 CLSM GRACE-DA1 downward soil heat flux
   variables:
     Ground_Heat:
       varname: Qg_tavg

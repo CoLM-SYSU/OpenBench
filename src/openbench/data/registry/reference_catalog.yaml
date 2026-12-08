@@ -1451,13 +1451,16 @@ GLASS_LowRes:
     grid_res: nc
 GLDAS-2.2_LowRes:
   name: GLDAS-2.2_LowRes
-  description: GLDAS-2.2 reference dataset (LowRes)
+  description: GLDAS-2.2 CLSM monthly mean downward soil heat flux (0.25°, February 2003 through June 2025)
   category: Energy
   data_type: grid
   tim_res: Month
   data_groupby: Single
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/LowRes
+  years:
+  - 2003
+  - 2025
   grid_res: 0.25
   variables:
     Ground_Heat:
@@ -1471,7 +1474,7 @@ GLDAS-2.2_LowRes:
     grid_res: scan
 GLDAS-2.2_MidRes:
   name: GLDAS-2.2_MidRes
-  description: GLDAS-2.2 reference dataset (MidRes)
+  description: GLDAS-2.2 CLSM daily mean downward soil heat flux (0.25°, February 2003 through June 2025)
   category: Energy
   data_type: grid
   tim_res: Day
