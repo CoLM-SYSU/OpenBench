@@ -200,7 +200,9 @@ def test_era5land_variable_periods_preserve_actual_coverage(resolution, variable
 def test_retired_globsnow_backup_is_not_advertised(tmp_path):
     registry = registry_manager.RegistryManager(user_dir=tmp_path / "user")
     assert registry.get_reference("globsnow_v3-bk_MidRes") is None
-    assert registry.get_reference("globsnow_v3_MidRes") is not None
+    daily = registry.get_reference("globsnow_v3_MidRes")
+    assert (daily.tim_res, daily.data_groupby, daily.years) == ("Day", "Year", [1979, 2018])
+    assert "seasonal gaps and early alternate-day sampling" in daily.description
     assert registry.get_reference("globsnow_v3_LowRes") is not None
 
 

@@ -3488,7 +3488,7 @@ globsnow_v3_LowRes:
     grid_res: scan
 globsnow_v3_MidRes:
   name: globsnow_v3_MidRes
-  description: globsnow_v3 reference dataset (MidRes)
+  description: GlobSnow v3.0 daily snow water equivalent (0.25°, January 1979 to May 2018, with seasonal gaps and early alternate-day sampling)
   category: Water
   data_type: grid
   tim_res: Day
