@@ -2517,7 +2517,7 @@ Linetal2023_LowRes:
     grid_res: nc
 MCD43A3_LowRes:
   name: MCD43A3_LowRes
-  description: MCD43A3 reference dataset (LowRes)
+  description: MODIS MCD43A3 V6.1 urban albedo climatology (2001–2020, monthly labels in 2010)
   category: Urban
   data_type: grid
   tim_res: Month
@@ -2537,8 +2537,8 @@ MCD43A3_LowRes:
       suffix: ''
   _provenance:
     data_groupby: profile
-    tim_res: profile
-    grid_res: scan
+    tim_res: nc
+    grid_res: nc
 MODIS_LST_LowRes:
   name: MODIS_LST_LowRes
   description: MODIS_LST reference dataset (LowRes)

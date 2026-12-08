@@ -264,6 +264,15 @@ def test_lowres_references_use_their_measured_grid(name, grid, tmp_path):
     assert reference.grid_res == grid
 
 
+def test_mcd43a3_uses_representative_year_for_monthly_climatology(tmp_path):
+    reference = registry_manager.RegistryManager(user_dir=tmp_path).get_reference("MCD43A3_LowRes")
+    assert "2001–2020" in reference.description
+    assert reference.years == [2010, 2010]
+    assert reference.tim_res == "Month"
+    assert reference.grid_res == 0.5
+    assert reference.variables["Urban_Albedo"].prefix == "Urban_MCD43A3_2010_settime"
+
+
 def test_imerg_reference_finds_all_monthly_files(tmp_path):
     from openbench.data.file_lookup import year_file_paths
 
