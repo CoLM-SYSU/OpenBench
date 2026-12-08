@@ -681,9 +681,9 @@ annual downloads by Concept DOI.
 | FLUXCOM-X-BASE_LowRes | 2001–2020 | [24826712](https://doi.org/10.5281/zenodo.24826712) | [1.0.1](https://doi.org/10.5281/zenodo.24977216) |
 
 Keep the annual layout overrides shown above when selecting SMAPL3 or GPCP.
-For annual IMERG or SMAP L4 daily snow-depth archives, use the following
-overrides along with the corresponding Zenodo record. The annual subfolders
-allow the monthly source files and the annual archive to coexist.
+Use these overrides when selecting an annual IMERG, SMAP L4 snow-depth or
+baseflow, or Rn-Xu archive from Zenodo. Each annual archive uses a separate
+subfolder so the original source files can coexist.
 
 ```yaml
 reference:
@@ -700,7 +700,27 @@ reference:
         Snow_Depth:
           sub_dir: Water/Snow_Depth/SMAP_L4/annual
           prefix: SMAP_L4_snow_depth_
+    SMAP_L4_0p25_MidRes:
+      data_groupby: Year
+      variables:
+        Baseflow:
+          sub_dir: zenodo-baseflow-annual
+    Rn-Xu2022_0p25_MidRes:
+      data_groupby: Year
+      variables:
+        Net_Radiation:
+          sub_dir: Heat/Net_Radiation/Rn-Xu2022/zenodo-annual
+    Rn-Xu2022_HigRes:
+      data_groupby: Year
+      variables:
+        Net_Radiation:
+          sub_dir: Heat/Net_Radiation/Rn-Xu2022/zenodo-annual-0p05
 ```
+
+When using annual SMAP baseflow and annual snow depth together, select
+`SMAP_L4_0p25_MidRes` for baseflow and `SMAP_L4_MidRes` for snow depth.
+For the alternate `Rn-Xu2022_MidRes` name, use the same 0.25° override under
+that name and set `manifest_dataset: Rn-Xu2022_0p25_MidRes` for Net_Radiation.
 
 Two registered names can share one release when they use the same reference
 files. If your project uses the alternate name, add `manifest_dataset` next
