@@ -104,6 +104,53 @@ def test_verifies_whole_period_manifest_files(zenodo_service, invalid):
         assert zenodo_latest.resolve_zenodo_manifest(CONCEPT_DOI) == (RECORD_ID, manifest)
 
 
+@pytest.mark.parametrize(
+    ("invalid", "message"),
+    [
+        (None, None),
+        ("mixed", "cannot combine datasets"),
+        ("empty", "datasets must be a non-empty mapping"),
+        ("bad-dataset", "must be a path-safe source name"),
+        ("annual", "must contain a files mapping"),
+        ("wrong-size", "Model_B.*mismatched file size"),
+        ("wrong-digest", "Model_B.*sha256"),
+        ("wrong-coverage", "Model_B.*four-digit years"),
+    ],
+)
+def test_validates_every_dataset_in_a_whole_period_manifest(zenodo_service, invalid, message):
+    record, manifest, opener = zenodo_service
+    entry = {**manifest["years"]["2026"], "coverage": [2000, 2026]}
+    datasets = {
+        "Model_A": {"files": {"Net_SW_Radiation": entry}},
+        "Model_B": {"files": {"Net_SW_Radiation": {**entry, "filename": "model_b.nc"}}},
+    }
+    manifest.clear()
+    manifest["datasets"] = datasets
+    record["files"].append({"key": "model_b.nc", "size": entry["size"]})
+    if invalid == "mixed":
+        manifest["dataset"] = "Model_A"
+    elif invalid == "empty":
+        datasets.clear()
+    elif invalid == "bad-dataset":
+        datasets["../Model_B"] = datasets.pop("Model_B")
+    elif invalid == "annual":
+        datasets["Model_B"] = {"variable": "Net_SW_Radiation", "years": {"2026": entry}}
+    elif invalid == "wrong-size":
+        datasets["Model_B"]["files"]["Net_SW_Radiation"]["size"] += 1
+    elif invalid == "wrong-digest":
+        datasets["Model_B"]["files"]["Net_SW_Radiation"]["sha256"] = "wrong"
+    elif invalid == "wrong-coverage":
+        datasets["Model_B"]["files"]["Net_SW_Radiation"]["coverage"] = [200, 2026]
+    record["files"][0]["size"] = len(json.dumps(manifest).encode())
+
+    if message:
+        with pytest.raises(DataProcessingError, match=message):
+            zenodo_latest.resolve_zenodo_manifest(CONCEPT_DOI)
+    else:
+        assert zenodo_latest.resolve_zenodo_manifest(CONCEPT_DOI) == (RECORD_ID, manifest)
+    assert [call.args[0].full_url for call in opener.open.call_args_list] == [DOI_URL, RECORD_URL, MANIFEST_URL]
+
+
 def test_allows_the_official_doi_redirect_chain():
     redirect = zenodo_latest._ZenodoVersionRedirect()
     zenodo_doi = f"https://zenodo.org/doi/{CONCEPT_DOI}"

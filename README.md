@@ -665,6 +665,7 @@ annual downloads by Concept DOI.
 | --- | --- | --- | --- |
 | SMAPL3_LowRes | 2016–2020 | [24788635](https://doi.org/10.5281/zenodo.24788635) | [1.0.1](https://doi.org/10.5281/zenodo.24977212) |
 | GPCPv3.2_LowRes | 1983–2023 | [24824610](https://doi.org/10.5281/zenodo.24824610) | [1.0.1](https://doi.org/10.5281/zenodo.24977213) |
+| MSWX_0p25_LowRes (Surface_Downward_LW_Radiation) | 1979–2020 (monthly) | [24987524](https://doi.org/10.5281/zenodo.24987524) | [1.0.0](https://doi.org/10.5281/zenodo.24987525) |
 | MSWEP_V280_LowRes (Precipitation) | 1979–2020 (monthly) | [24987270](https://doi.org/10.5281/zenodo.24987270) | [1.0.0](https://doi.org/10.5281/zenodo.24987271) |
 | GCOS_LowRes | June 1995–December 2023 | [24980592](https://doi.org/10.5281/zenodo.24980592) | [1.0.0](https://doi.org/10.5281/zenodo.24980593) |
 | GCOS_MidRes | June 1995–December 2023 (daily with gaps) | [24983379](https://doi.org/10.5281/zenodo.24983379) | [1.0.0](https://doi.org/10.5281/zenodo.24983380) |
@@ -689,6 +690,11 @@ and retain the [ESA Fire CCI terms and acknowledgments](https://artefacts.ceda.a
 MSWEP v2.8 stores monthly mean daily precipitation rates. January 1979
 covers January 2–31. The source [CC BY-NC 4.0 licence](https://creativecommons.org/licenses/by-nc/4.0/)
 applies to the published files.
+
+MSWX monthly downward longwave radiation includes the partial day on
+January 31, 1979, with source observations through 12:00 UTC. Use
+`manifest_dataset: MSWX_0p25_LowRes` with the same Concept DOI if the project
+selects the `MSWX_LowRes` alias for this variable.
 
 Keep the annual layout overrides shown above when selecting SMAPL3 or GPCP.
 Use these overrides when selecting an annual IMERG, SMAP L4 snow-depth or
@@ -837,13 +843,26 @@ The fixed-record configuration above selects one file per dataset. A published
 record with an OpenBench manifest can also supply several whole-period NetCDF
 files under one Concept DOI. Assign that DOI to each evaluation variable you
 want to download. OpenBench fetches one file per missing variable and checks it
-against the selected version before evaluation.
+against the selected version before evaluation. A record can also provide
+distinct registered datasets. For example, the [individual GCP model collection](docs/manual/gcp-models-zenodo.md)
+uses the same Concept DOI for 21 model and forcing combinations.
 
 | Dataset | Whole-period coverage | Concept DOI | First version with a manifest |
 | --- | --- | --- | --- |
 | AH4GUC_LowRes | 2010 monthly climatology | [24805700](https://doi.org/10.5281/zenodo.24805700) | [1.0.1](https://doi.org/10.5281/zenodo.24987470) |
 | CERES_EBAF_Ed4.2_LowRes | March 2000–May 2024 | [24829496](https://doi.org/10.5281/zenodo.24829496) | [1.0.1](https://doi.org/10.5281/zenodo.24978846) |
 | CLASS_LowRes | 2003–2009 | [24985347](https://doi.org/10.5281/zenodo.24985347) | [1.0.0](https://doi.org/10.5281/zenodo.24985348) |
+| GCP-Ensemble_LowRes | 2000–2020 | [24817453](https://doi.org/10.5281/zenodo.24817453) | [1.0.1](https://doi.org/10.5281/zenodo.24987658) |
+| GLWD_v2.0_LowRes (Rice_Area_Fraction) | 2000–2020 static baseline | [24806465](https://doi.org/10.5281/zenodo.24806465) | [1.0.1](https://doi.org/10.5281/zenodo.24987661) |
+| GLWD_v2.0_LowRes (Lake_Fraction and Wetland_Fraction) | 2000–2020 static baseline | [24807337](https://doi.org/10.5281/zenodo.24807337) | [1.0.1](https://doi.org/10.5281/zenodo.24987662) |
+| GPCC_LowRes | 1891–2020 | [24827099](https://doi.org/10.5281/zenodo.24827099) | [1.0.1](https://doi.org/10.5281/zenodo.24987664) |
+| GRAiCE_LowRes | 1985–2021 | [24806842](https://doi.org/10.5281/zenodo.24806842) | [1.0.1](https://doi.org/10.5281/zenodo.24987774) |
+| GRUN_ENSEMBLE_LowRes | July 1901–December 2019 | [24807434](https://doi.org/10.5281/zenodo.24807434) | [1.0.1](https://doi.org/10.5281/zenodo.24987685) |
+| Johnson_etal_2022_LowRes | 2003–2015 monthly climatology | [24827304](https://doi.org/10.5281/zenodo.24827304) | [1.0.1](https://doi.org/10.5281/zenodo.24987815) |
+ [24825247](https://doi.org/10.5281/zenodo.24825247) | [1.0.1](https://doi.org/10.5281/zenodo.24987687) |
+| WAD2M_v2.0_LowRes | 2000–2020 | [24805471](https://doi.org/10.5281/zenodo.24805471) | [1.0.1](https://doi.org/10.5281/zenodo.24987689) |
+| globsnow_v3_LowRes | February–May, 1979–2018 | [24827040](https://doi.org/10.5281/zenodo.24827040) | [1.0.1](https://doi.org/10.5281/zenodo.24987690) |
+| MIRCA2000_v1.1_LowRes | 1998–2002 monthly baseline | [24792861](https://doi.org/10.5281/zenodo.24792861) | [1.0.1](https://doi.org/10.5281/zenodo.24987693) |
 | CRU4.02_LowRes | 1980–2017 | [24979798](https://doi.org/10.5281/zenodo.24979798) | [1.0.0](https://doi.org/10.5281/zenodo.24979799) |
 | CRU_TS_4.08_LowRes | 1901–2023 | [24979804](https://doi.org/10.5281/zenodo.24979804) | [1.0.0](https://doi.org/10.5281/zenodo.24979805) |
 | ESACCI-BIOMASS-L4_LowRes | 10 epochs during 2007–2022 | [24980141](https://doi.org/10.5281/zenodo.24980141) | [1.0.0](https://doi.org/10.5281/zenodo.24980142) |

@@ -110,8 +110,12 @@ def prepare_zenodo(cfg: OpenBenchConfig, *, resolved=None, resume=False, output_
 
 
 def _select_zenodo_record(dataset, variable, manifest_dataset, concept_doi, previous, fetched) -> ZenodoVersion:
-    from openbench.config.loader import ConfigError, _validate_years, _validate_zenodo_file, _validate_zenodo_years
-    from openbench.data.zenodo_latest import _manifest_variable_entries, resolve_zenodo_manifest
+    from openbench.config.loader import ConfigError, _validate_zenodo_years
+    from openbench.data.zenodo_latest import (
+        _manifest_dataset_entries,
+        _validate_whole_period_entry,
+        resolve_zenodo_manifest,
+    )
 
     if previous is not None:
         if previous.get("concept_doi") != concept_doi:
@@ -125,10 +129,11 @@ def _select_zenodo_record(dataset, variable, manifest_dataset, concept_doi, prev
         raw_entries = previous.get("file" if whole_file else "years")
     else:
         if concept_doi not in fetched:
-            fetched[concept_doi] = resolve_zenodo_manifest(concept_doi)
-        record_id, manifest = fetched[concept_doi]
-        whole_file, groups = _manifest_variable_entries(manifest, f"Zenodo record {record_id}")
-        if manifest.get("dataset") != manifest_dataset or variable not in groups:
+            record_id, manifest = resolve_zenodo_manifest(concept_doi)
+            fetched[concept_doi] = (record_id, _manifest_dataset_entries(manifest, f"Zenodo record {record_id}"))
+        record_id, datasets = fetched[concept_doi]
+        whole_file, groups = datasets.get(manifest_dataset, (False, {}))
+        if variable not in groups:
             raise DataProcessingError(
                 f"Zenodo record {record_id} has the wrong dataset or variable for {dataset}/{variable}"
             )
@@ -136,17 +141,10 @@ def _select_zenodo_record(dataset, variable, manifest_dataset, concept_doi, prev
 
     doi = f"10.5281/zenodo.{record_id}"
     label = f"Zenodo record {record_id} for {dataset}/{variable}"
+    if whole_file:
+        file, coverage = _validate_whole_period_entry(raw_entries, record_id, label)
+        return ZenodoVersion(concept_doi, record_id, doi, file=file, coverage=coverage)
     try:
-        if whole_file:
-            if not isinstance(raw_entries, dict) or set(raw_entries) != {"filename", "size", "sha256", "coverage"}:
-                raise ConfigError(f"{label} requires filename, size, sha256 and coverage")
-            file = _validate_zenodo_file(raw_entries, record_id, label)
-            coverage = raw_entries["coverage"]
-            _validate_years(coverage, f"{label}.coverage")
-            start, end = coverage
-            if not 1000 <= start <= end <= 9999:
-                raise ConfigError(f"{label}.coverage must use four-digit years")
-            return ZenodoVersion(concept_doi, record_id, doi, file=file, coverage=(start, end))
         years = _validate_zenodo_years(raw_entries, record_id, label)
         return ZenodoVersion(concept_doi, record_id, doi, years)
     except ConfigError as exc:

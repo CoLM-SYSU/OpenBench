@@ -546,6 +546,105 @@ def test_zenodo_whole_period_files_use_one_doi_and_keep_resume_version(tmp_path,
     assert len(downloaded) == 2
 
 
+def test_zenodo_shared_record_selects_the_same_variable_from_distinct_datasets(tmp_path, monkeypatch):
+    from openbench.config.adapter import build_runner_bindings
+    from openbench.data import zenodo, zenodo_latest
+    from openbench.runner import local
+    from openbench.runner.orchestration import _write_run_manifest
+
+    config = _fixture_with_existing_sim_roots(tmp_path, "minimal.yaml")
+    doi = "10.5281/zenodo.1234"
+    variable = "Wetland_Methane_Emission"
+    root = tmp_path / "ref"
+    output = tmp_path / "output" / "test-minimal"
+    models = ["GCP-ELM-CRU", "GCP-ELM-GSWP3"]
+    sources = [f"{model}_LowRes" for model in models]
+    alias = "GCP-ELM-GSWP3_Archive"
+    destinations = {root / "Bio" / variable / model / f"{model}_FCH4.nc": model.encode() for model in models}
+    files = {
+        path.name: {
+            "filename": path.name,
+            "size": len(contents),
+            "sha256": sha256(contents).hexdigest(),
+            "coverage": [2000, 2019],
+        }
+        for path, contents in destinations.items()
+    }
+    manifest = {
+        "datasets": {
+            archive: {"files": {variable: entry}}
+            for archive, entry in zip([sources[0], alias], files.values(), strict=True)
+        }
+    }
+    data = yaml.safe_load(config.read_text(encoding="utf-8"))
+    data["project"].update(years=[2005, 2005], tim_res="Month", output_dir=str(output.parent))
+    data["simulation"]["CoLM2024"]["variables"] = {
+        variable: {"varname": "FCH4", "varunit": "mg CH4 m-2 d-1"},
+    }
+    data["evaluation"]["variables"] = [variable]
+    data["reference"] = {
+        "data_root": str(root),
+        variable: sources,
+        "zenodo": {source: {"variables": {variable: {"concept_doi": doi}}} for source in sources},
+    }
+    config.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    (tmp_path / "sim" / "CoLM2024" / "2005.nc").touch()
+
+    lookups, downloads, evaluations = [], [], []
+    record_id = 1235
+
+    def resolve(concept):
+        lookups.append(concept)
+        return record_id, manifest
+
+    def fetch(request, *, timeout):
+        downloads.append(request.full_url)
+        filename = request.full_url.split("/")[-2]
+        return BytesIO(next(contents for path, contents in destinations.items() if path.name == filename))
+
+    def evaluate(cfg, *, resume, **_kwargs):
+        assert {path: path.read_bytes() for path in destinations} == destinations
+        _write_run_manifest(cfg, build_runner_bindings(cfg), output, [])
+        evaluations.append(resume)
+        return {"status": "success", "output_dir": str(output)}
+
+    monkeypatch.setattr(zenodo_latest, "resolve_zenodo_manifest", resolve)
+    monkeypatch.setattr(zenodo, "build_opener", lambda *_: SimpleNamespace(open=fetch))
+    monkeypatch.setattr(local, "_run_evaluation_impl", evaluate)
+
+    missing_dataset = runner.invoke(cli, ["run", str(config)])
+    assert missing_dataset.exit_code == 1, missing_dataset.output
+    assert f"wrong dataset or variable for {sources[1]}/{variable}" in missing_dataset.output
+    assert not downloads and not root.exists()
+
+    data["reference"]["zenodo"][sources[1]]["variables"][variable]["manifest_dataset"] = alias
+    config.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    lookups.clear()
+    planned = runner.invoke(cli, ["check", str(config)])
+    assert planned.exit_code == 0, planned.output
+    assert all(name in planned.output for name in files)
+    assert lookups == [doi] and not downloads
+
+    result = runner.invoke(cli, ["run", str(config)])
+    assert result.exit_code == 0, result.output
+    assert lookups == [doi, doi]
+    assert sorted(downloads) == sorted(
+        f"https://zenodo.org/api/records/1235/files/{filename}/content" for filename in files
+    )
+    provenance = json.loads((output / "run_manifest.json").read_text(encoding="utf-8"))["zenodo_references"]
+    for source, entry in zip(sources, files.values(), strict=True):
+        assert provenance[source][variable]["file"] == entry
+        assert provenance[source][variable]["record_id"] == 1235
+    assert provenance[sources[1]][variable]["manifest_dataset"] == alias
+
+    record_id = 1236
+    resumed = runner.invoke(cli, ["run", str(config), "--resume"])
+    assert resumed.exit_code == 0, resumed.output
+    assert lookups == [doi, doi] and len(downloads) == 2
+    assert evaluations == [False, True]
+    assert json.loads((output / "run_manifest.json").read_text(encoding="utf-8"))["zenodo_references"] == provenance
+
+
 @pytest.fixture
 def online_smap_config(annual_smap_config, monkeypatch, tmp_path):
     from openbench.data import zenodo_latest

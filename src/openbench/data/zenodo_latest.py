@@ -5,12 +5,16 @@ from __future__ import annotations
 import json
 import re
 from http.client import HTTPException
+from typing import TYPE_CHECKING
 from urllib.error import URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, OpenerDirector, Request, build_opener
 
 from openbench.data.zenodo import _USER_AGENT
 from openbench.util.exceptions import DataProcessingError
+
+if TYPE_CHECKING:
+    from openbench.config.schema import ZenodoFile
 
 _DOI_ORIGINS = {"doi.org", "doi.org:443"}
 _ZENODO_ORIGINS = {"zenodo.org", "zenodo.org:443"}
@@ -118,6 +122,51 @@ def _manifest_variable_entries(manifest: dict, label: str) -> tuple[bool, dict[s
     return whole_files, groups
 
 
+def _manifest_dataset_entries(manifest: dict, label: str) -> dict[str | None, tuple[bool, dict[str, dict]]]:
+    if "datasets" not in manifest:
+        dataset = manifest.get("dataset")
+        return {dataset if isinstance(dataset, str) else None: _manifest_variable_entries(manifest, label)}
+
+    from openbench.config.loader import ConfigError, _validate_path_safe_source_name
+
+    if set(manifest) != {"datasets"}:
+        raise DataProcessingError(f"{label} cannot combine datasets with another manifest layout")
+    datasets = manifest["datasets"]
+    if not isinstance(datasets, dict) or not datasets:
+        raise DataProcessingError(f"{label}.datasets must be a non-empty mapping")
+
+    result = {}
+    for dataset, group in datasets.items():
+        if not isinstance(dataset, str):
+            raise DataProcessingError(f"{label}.datasets keys must be dataset names")
+        try:
+            _validate_path_safe_source_name(dataset, f"{label}.datasets key")
+        except ConfigError as exc:
+            raise DataProcessingError(str(exc)) from exc
+        dataset_label = f"{label}.datasets.{dataset}"
+        if not isinstance(group, dict) or set(group) != {"files"}:
+            raise DataProcessingError(f"{dataset_label} must contain a files mapping")
+        result[dataset] = _manifest_variable_entries(group, dataset_label)
+    return result
+
+
+def _validate_whole_period_entry(entry, record_id: int, label: str) -> tuple[ZenodoFile, tuple[int, int]]:
+    from openbench.config.loader import ConfigError, _validate_years, _validate_zenodo_file
+
+    try:
+        if not isinstance(entry, dict) or set(entry) != {"filename", "size", "sha256", "coverage"}:
+            raise ConfigError(f"{label} requires filename, size, sha256 and coverage")
+        file = _validate_zenodo_file(entry, record_id, label)
+        coverage = entry["coverage"]
+        _validate_years(coverage, f"{label}.coverage")
+        start, end = coverage
+        if not 1000 <= start <= end <= 9999:
+            raise ConfigError(f"{label}.coverage must use four-digit years")
+    except ConfigError as exc:
+        raise DataProcessingError(str(exc)) from exc
+    return file, (start, end)
+
+
 def resolve_zenodo_manifest(concept_doi: str) -> tuple[int, dict]:
     """Return the latest version's ID and manifest after checking its public file list."""
     if not isinstance(concept_doi, str) or _DOI_PATTERN.fullmatch(concept_doi) is None:
@@ -137,21 +186,27 @@ def resolve_zenodo_manifest(concept_doi: str) -> tuple[int, dict]:
     manifest_url = f"{record_url}/files/{_MANIFEST_FILENAME}/content"
     manifest = _read_json(opener, manifest_url, manifest_size, label, expected_size=manifest_size)
 
-    whole_files, groups = _manifest_variable_entries(manifest, label)
-    for variable, group in groups.items():
-        entries = (
-            {variable: group} if whole_files else {f"{year!r} ({variable})": entry for year, entry in group.items()}
-        )
-        for name, entry in entries.items():
-            if not isinstance(entry, dict):
-                raise DataProcessingError(f"{label} has an invalid file entry for {name}")
-            filename = entry.get("filename")
-            size = entry.get("size")
-            if (
-                not isinstance(filename, str)
-                or filename == _MANIFEST_FILENAME
-                or type(size) is not int
-                or sizes.get(filename) != size
-            ):
-                raise DataProcessingError(f"{label} references a missing file or mismatched file size for {name}")
+    multi_dataset = "datasets" in manifest
+    for dataset, (whole_files, groups) in _manifest_dataset_entries(manifest, label).items():
+        dataset_label = f"{label}.datasets.{dataset}" if multi_dataset else label
+        for variable, group in groups.items():
+            entries = (
+                {variable: group} if whole_files else {f"{year!r} ({variable})": entry for year, entry in group.items()}
+            )
+            for name, entry in entries.items():
+                if not isinstance(entry, dict):
+                    raise DataProcessingError(f"{dataset_label} has an invalid file entry for {name}")
+                filename = entry.get("filename")
+                size = entry.get("size")
+                if (
+                    not isinstance(filename, str)
+                    or filename == _MANIFEST_FILENAME
+                    or type(size) is not int
+                    or sizes.get(filename) != size
+                ):
+                    raise DataProcessingError(
+                        f"{dataset_label} references a missing file or mismatched file size for {name}"
+                    )
+                if multi_dataset:
+                    _validate_whole_period_entry(entry, record_id, f"{dataset_label}.files.{name}")
     return record_id, manifest

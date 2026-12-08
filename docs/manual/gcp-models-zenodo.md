@@ -1,10 +1,29 @@
 # GCP individual model files on Zenodo
 
 These monthly 0.5° OpenBench grids derive from the [GCP wetland methane synthesis v2](https://doi.org/10.5281/zenodo.17427197).
-The [OpenBench record](https://doi.org/10.5281/zenodo.24824773) includes 21 model and forcing combinations. CRU files cover 2000–2020 and GSWP3 files cover 2000–2019.
+The collection includes 21 model and forcing combinations. CRU files cover 2000–2020 and GSWP3 files cover 2000–2019. [Concept DOI](https://doi.org/10.5281/zenodo.24824771) · [Version 1.0.1](https://doi.org/10.5281/zenodo.24987695)
 
-Use record ID 24824773 and the filename, byte count, and SHA-256 for one file in the [single-file configuration example](../../README.md#download-missing-references-from-zenodo).
-Use the evaluation variable in the second column to select the reference. The three combinations with methane emission only have one entry each.
+Set the same Concept DOI for each selected dataset and evaluation variable.
+OpenBench looks up each combination by its registered name and pins the
+selected version for resume.
+
+```yaml
+reference:
+  Wetland_Methane_Emission: [GCP-CLASSIC-CRU_LowRes, GCP-JSBACH-CRU_LowRes]
+  zenodo:
+    GCP-CLASSIC-CRU_LowRes:
+      variables:
+        Wetland_Methane_Emission:
+          concept_doi: https://doi.org/10.5281/zenodo.24824771
+    GCP-JSBACH-CRU_LowRes:
+      variables:
+        Wetland_Methane_Emission:
+          concept_doi: https://doi.org/10.5281/zenodo.24824771
+```
+
+To pin the original version, use record ID 24824773 and the filename, byte count
+and SHA-256 for one file in the [single-file configuration example](../../README.md#download-missing-references-from-zenodo).
+The three combinations with methane emission only have one entry each.
 
 | Dataset | Evaluation variable | Filename | Size (bytes) | SHA-256 |
 | --- | --- | --- | ---: | --- |
