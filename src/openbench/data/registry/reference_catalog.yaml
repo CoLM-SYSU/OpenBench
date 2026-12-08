@@ -280,7 +280,7 @@ CLARA_3_LowRes:
     grid_res: scan
 CLASS_LowRes:
   name: CLASS_LowRes
-  description: CLASS reference dataset (LowRes)
+  description: CLASS v1.1 monthly downward soil heat flux (0.5 degrees, 2003–2009)
   category: Energy
   data_type: grid
   tim_res: Month
@@ -288,6 +288,7 @@ CLASS_LowRes:
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/LowRes
   grid_res: 0.5
+  years: [2003, 2009]
   variables:
     Ground_Heat:
       varname: hfdsl
@@ -1352,7 +1353,9 @@ GIEMS_MC_LowRes:
     grid_res: scan
 GIEMS_v2_LowRes:
   name: GIEMS_v2_LowRes
-  description: GIEMS_v2 reference dataset (LowRes)
+  description: >-
+    GIEMS-2 monthly total surface-water area and fraction on a 0.25-degree grid
+    (1992–2015). Zero is encoded as missing in the legacy files.
   category: Water
   data_type: grid
   tim_res: Month
@@ -1362,17 +1365,17 @@ GIEMS_v2_LowRes:
   years:
   - 1992
   - 2015
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Inundation_Area:
       varname: fldare
-      varunit: ''
+      varunit: km2
       sub_dir: Water/Inundation_Area/GIEMS_v2
       prefix: GIEMS_v2_2020_fldare_15min_
       suffix: ''
     Inundation_Fraction:
       varname: fldfrc
-      varunit: ''
+      varunit: fraction
       sub_dir: Water/Inundation_Fraction/GIEMS_v2
       prefix: GIEMS_v2_2020_fldfrc_15min_
       suffix: ''

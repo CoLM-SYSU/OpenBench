@@ -1362,10 +1362,11 @@ CERES_EBAF_Ed4.2:
       varname: sfc_lw_down_all_mon
       varunit: W m-2
 CLASS:
-  description: CLASS reference dataset (LowRes)
+  description: CLASS v1.1 monthly downward soil heat flux (0.5 degrees, 2003–2009)
   category: Energy
   tim_res: Month
   data_groupby: Single
+  years: [2003, 2009]
   variables:
     Ground_Heat:
       varname: hfdsl
@@ -1461,7 +1462,17 @@ GGMSEUD:
       varname: withd_irr
       varunit: mm month-1
 GIEMS_v2:
+  description: >-
+    GIEMS-2 monthly total surface-water area and fraction on a 0.25-degree grid
+    (1992–2015). Zero is encoded as missing in the legacy files.
   years: [1992, 2015]
+  variables:
+    Inundation_Area:
+      varname: fldare
+      varunit: km2
+    Inundation_Fraction:
+      varname: fldfrc
+      varunit: fraction
 GIEMS_MC:
   description: Legacy sum of GIEMS-MC wetlands, permanent water and rice paddies (can exceed 100%; diagnostic only)
   category: Water

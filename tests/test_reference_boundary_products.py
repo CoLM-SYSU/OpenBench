@@ -41,6 +41,12 @@ def test_bundled_semantic_boundaries(tmp_path):
     assert (frost.varname, frost.varunit, frost.prefix) == ("frs", "days", "frs")
     assert all(reference_years(cru, mapping) == [1901, 2023] for mapping in cru.variables.values())
     assert (cru.tim_res, cru.data_groupby) == ("Month", "Single")
+    class_ref = registry.get_reference("CLASS_LowRes")
+    assert reference_years(class_ref, class_ref.variables["Ground_Heat"]) == [2003, 2009]
+    giems = registry.get_reference("GIEMS_v2_LowRes")
+    assert giems.grid_res == 0.25
+    assert giems.variables["Inundation_Area"].varunit == "km2"
+    assert giems.variables["Inundation_Fraction"].varunit == "fraction"
     fluxcom = registry.get_reference("FLUXCOM_LowRes")
     assert reference_years(fluxcom, fluxcom.variables["Latent_Heat"]) == [1980, 2014]
     homts = registry.get_reference("HOMTS_MidRes")
