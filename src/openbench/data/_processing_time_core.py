@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
+from openbench.data.time_utils import CDO_ABSOLUTE_DAY_UNITS, decode_nonstandard_time
 from openbench.util.groupby import without_flox
 
 
@@ -235,6 +236,10 @@ class TimeCoreMixin:
             if tim_res_lower == "climatology-month":
                 raise ValueError("Monthly climatology requires a time coordinate with 12 monthly values")
             raise ValueError("Non-climatology data must include a 'time' coordinate; refusing to broadcast static data")
+
+        time = ds["time"]
+        if time.attrs.get("units") == CDO_ABSOLUTE_DAY_UNITS:
+            ds = decode_nonstandard_time(ds)
 
         if not hasattr(ds["time"], "dt"):
             try:
