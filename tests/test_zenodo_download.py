@@ -52,6 +52,65 @@ def test_download_validates_and_reuses_local_file(tmp_path, monkeypatch):
     assert timeout > 0
 
 
+def _range_response(body, status, content_range=None):
+    response = io.BytesIO(body)
+    response.status = status
+    response.headers = {"Content-Range": content_range}
+    return response
+
+
+def test_large_download_retries_a_truncated_range(tmp_path, monkeypatch):
+    monkeypatch.setattr(zenodo, "_RANGE_THRESHOLD", 4)
+    monkeypatch.setattr(zenodo, "_RANGE_SIZE", 4)
+    monkeypatch.setattr(zenodo, "_RANGE_WORKERS", 2)
+    attempts = []
+
+    def open_range(request, *, timeout):
+        assert request.full_url == "https://zenodo.org/api/records/12345/files/reference.nc/content"
+        first, last = map(int, request.get_header("Range").removeprefix("bytes=").split("-"))
+        attempts.append((first, last))
+        body = _PAYLOAD[first : last + 1]
+        if first == 4 and attempts.count((first, last)) == 1:
+            body = body[:-1]
+        return _range_response(body, 206, f"bytes {first}-{last}/{len(_PAYLOAD)}")
+
+    opener = _stub_zenodo(monkeypatch)
+    monkeypatch.setattr(opener, "open", open_range)
+    destination = tmp_path / "data" / _SOURCE.filename
+
+    assert zenodo.download_missing_file(_SOURCE, destination)
+    assert destination.read_bytes() == _PAYLOAD
+    assert sorted(attempts) == [(0, 3), (4, 7), (7, 7), (8, 11), (12, 13)]
+    assert list(destination.parent.iterdir()) == [destination]
+
+
+@pytest.mark.parametrize("mode", ["wrong_range", "range_ignored"])
+def test_large_download_handles_unexpected_range_responses(tmp_path, monkeypatch, mode):
+    monkeypatch.setattr(zenodo, "_RANGE_THRESHOLD", 4)
+    requests = []
+
+    def open_response(request, *, timeout):
+        header = request.get_header("Range")
+        requests.append(header)
+        if mode == "wrong_range":
+            return _range_response(_PAYLOAD, 206, f"bytes 1-13/{len(_PAYLOAD)}")
+        return _range_response(_PAYLOAD, 200)
+
+    opener = _stub_zenodo(monkeypatch)
+    monkeypatch.setattr(opener, "open", open_response)
+    destination = tmp_path / "data" / _SOURCE.filename
+
+    if mode == "wrong_range":
+        with pytest.raises(DataProcessingError, match="unexpected byte range"):
+            zenodo.download_missing_file(_SOURCE, destination)
+        assert not list(destination.parent.iterdir())
+        assert requests == ["bytes=0-13"]
+    else:
+        assert zenodo.download_missing_file(_SOURCE, destination)
+        assert destination.read_bytes() == _PAYLOAD
+        assert requests == ["bytes=0-13", None]
+
+
 @pytest.mark.parametrize(
     ("payload", "message"),
     [
