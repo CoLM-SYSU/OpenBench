@@ -1179,7 +1179,7 @@ FLUXNET_PLUMBER2:
   fulllist: ${OPENBENCH_REF_ROOT}/Station/Composite/FLUXNET_PLUMBER2/list/FLUXNET_PLUMBER2.csv
 GCOS_LowRes:
   name: GCOS_LowRes
-  description: GCOS reference dataset (LowRes)
+  description: GCOS monthly lake surface skin temperature (0.25 degrees, June 1995 to December 2023, Jan-Jun 1996 missing)
   category: Meteorology
   data_type: grid
   tim_res: Month
@@ -1203,7 +1203,7 @@ GCOS_LowRes:
     grid_res: scan
 GCOS_MidRes:
   name: GCOS_MidRes
-  description: GCOS reference dataset (MidRes)
+  description: GCOS daily lake surface skin temperature (0.25 degrees, June 1995 to December 2023, with gaps)
   category: Meteorology
   data_type: grid
   tim_res: Day

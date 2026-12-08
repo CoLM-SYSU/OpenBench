@@ -1432,7 +1432,7 @@ FLUXCOM:
       varname: le
       varunit: W m-2
 GCOS:
-  description: GCOS reference dataset (LowRes)
+  description: GCOS monthly lake surface skin temperature (0.25 degrees, June 1995 to December 2023, Jan-Jun 1996 missing)
   category: Meteorology
   tim_res: Month
   data_groupby: Year
@@ -1441,7 +1441,7 @@ GCOS:
       varname: lake_surface_water_temperature
       varunit: K
 GCOS_MidRes:
-  description: GCOS daily lake surface water temperature (MidRes)
+  description: GCOS daily lake surface skin temperature (0.25 degrees, June 1995 to December 2023, with gaps)
   category: Meteorology
   tim_res: Day
   data_groupby: Year
