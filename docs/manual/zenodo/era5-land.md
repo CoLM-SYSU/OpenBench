@@ -40,15 +40,26 @@ continue to apply.
 
 These ERA5-Land LowRes series support Concept DOI lookup.
 
-| Evaluation variable | Concept DOI | First version with a manifest |
-| --- | --- | --- |
-| Precipitation | [24840956](https://doi.org/10.5281/zenodo.24840956) | [1.0.1](https://doi.org/10.5281/zenodo.24972792) |
-| Surface_Air_Temperature | [24837286](https://doi.org/10.5281/zenodo.24837286) | [1.0.1](https://doi.org/10.5281/zenodo.24973453) |
-| Surface_Downward_LW_Radiation | [24839038](https://doi.org/10.5281/zenodo.24839038) | [1.0.1](https://doi.org/10.5281/zenodo.24973292) |
-| Surface_Downward_SW_Radiation | [24837035](https://doi.org/10.5281/zenodo.24837035) | [1.0.1](https://doi.org/10.5281/zenodo.24973293) |
-| Surface_Net_SW_Radiation | [24829172](https://doi.org/10.5281/zenodo.24829172) | [1.0.1](https://doi.org/10.5281/zenodo.24966291) |
-| Surface_Pressure | [24838442](https://doi.org/10.5281/zenodo.24838442) | [1.0.1](https://doi.org/10.5281/zenodo.24973454) |
-| Surface_Specific_Humidity | [24830457](https://doi.org/10.5281/zenodo.24830457) | [1.0.1](https://doi.org/10.5281/zenodo.24973455) |
+| Evaluation variable | Grid | Concept DOI | First version with a manifest |
+| --- | --- | --- | --- |
+| Diurnal_Max_Temperature | 0.25° | [24837632](https://doi.org/10.5281/zenodo.24837632) | [1.0.1](https://doi.org/10.5281/zenodo.24973819) |
+| Diurnal_Min_Temperature | 0.25° | [24837674](https://doi.org/10.5281/zenodo.24837674) | [1.0.1](https://doi.org/10.5281/zenodo.24973818) |
+| Latent_Heat | 0.25° | [24829213](https://doi.org/10.5281/zenodo.24829213) | [1.0.1](https://doi.org/10.5281/zenodo.24973820) |
+| Precipitation | 0.25° | [24840956](https://doi.org/10.5281/zenodo.24840956) | [1.0.1](https://doi.org/10.5281/zenodo.24972792) |
+| Sensible_Heat | 0.25° | [24836539](https://doi.org/10.5281/zenodo.24836539) | [1.0.1](https://doi.org/10.5281/zenodo.24973821) |
+| Surface_Air_Temperature | 0.25° | [24837286](https://doi.org/10.5281/zenodo.24837286) | [1.0.1](https://doi.org/10.5281/zenodo.24973453) |
+| Surface_Albedo | 0.25° | [24828832](https://doi.org/10.5281/zenodo.24828832) | [1.0.1](https://doi.org/10.5281/zenodo.24973824) |
+| Surface_Downward_LW_Radiation | 0.25° | [24839038](https://doi.org/10.5281/zenodo.24839038) | [1.0.1](https://doi.org/10.5281/zenodo.24973292) |
+| Surface_Downward_SW_Radiation | 0.25° | [24837035](https://doi.org/10.5281/zenodo.24837035) | [1.0.1](https://doi.org/10.5281/zenodo.24973293) |
+| Surface_Net_LW_Radiation | 0.25° | [24835383](https://doi.org/10.5281/zenodo.24835383) | [1.0.1](https://doi.org/10.5281/zenodo.24973825) |
+| Surface_Net_SW_Radiation | 0.25° | [24829172](https://doi.org/10.5281/zenodo.24829172) | [1.0.1](https://doi.org/10.5281/zenodo.24966291) |
+| Surface_Pressure | 0.25° | [24838442](https://doi.org/10.5281/zenodo.24838442) | [1.0.1](https://doi.org/10.5281/zenodo.24973454) |
+| Surface_Soil_Moisture | 0.25° | [24840829](https://doi.org/10.5281/zenodo.24840829) | [1.0.1](https://doi.org/10.5281/zenodo.24973826) |
+| Surface_Specific_Humidity | 0.25° | [24830457](https://doi.org/10.5281/zenodo.24830457) | [1.0.1](https://doi.org/10.5281/zenodo.24973455) |
+| Surface_Wind_Speed | 0.5° | [24826723](https://doi.org/10.5281/zenodo.24826723) | [1.0.1](https://doi.org/10.5281/zenodo.24973827) |
+| Surface_Wind_Speed_U10 | 0.25° | [24840977](https://doi.org/10.5281/zenodo.24840977) | [1.0.1](https://doi.org/10.5281/zenodo.24973833) |
+| Surface_Wind_Speed_V10 | 0.25° | [24841558](https://doi.org/10.5281/zenodo.24841558) | [1.0.1](https://doi.org/10.5281/zenodo.24973832) |
+| Total_Runoff | 0.25° | [24831432](https://doi.org/10.5281/zenodo.24831432) | [1.0.1](https://doi.org/10.5281/zenodo.24973834) |
 
 This example requests 2020 for precipitation and surface net shortwave radiation.
 
