@@ -1038,7 +1038,8 @@ def _auto_resolve_variant(
             spatial_diff = 999.0
 
         time_excess = max(0, ref_rank - sim_rank) if sim_rank >= 0 else 0
-        return (spatial_diff, time_excess)
+        # CARE uses the same spacing for both grids. Keep its native grid on a tie.
+        return (spatial_diff, time_excess, normalize_name(ref.name) != "care_midres")
 
     candidates.sort(key=_score)
 

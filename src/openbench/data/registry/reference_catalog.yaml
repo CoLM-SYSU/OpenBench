@@ -107,7 +107,7 @@ CAMELSH_Hourly:
   - 2024
 CARE_LowRes:
   name: CARE_LowRes
-  description: CARE reference dataset (LowRes)
+  description: CARE hourly downward longwave radiation (0.25°, cell-centered latitude)
   category: Energy
   data_type: grid
   tim_res: Hour
@@ -117,21 +117,20 @@ CARE_LowRes:
   years:
   - 2000
   - 2020
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Surface_Downward_LW_Radiation:
       varname: LWDR
       varunit: W m**-2
       sub_dir: Heat/Surface_Downward_LW_Radiation/CARE
       prefix: CARE_LWDR_
-      suffix: '01'
   _provenance:
     data_groupby: scan
     tim_res: nc
-    grid_res: scan
+    grid_res: nc
 CARE_MidRes:
   name: CARE_MidRes
-  description: CARE reference dataset (MidRes)
+  description: CARE hourly downward longwave radiation (0.25°, latitude including both poles)
   category: Energy
   data_type: grid
   tim_res: Hour
@@ -148,11 +147,10 @@ CARE_MidRes:
       varunit: W m**-2
       sub_dir: Heat/Surface_Downward_LW_Radiation/CARE
       prefix: CARE_LWDR_
-      suffix: '01'
   _provenance:
     data_groupby: scan
     tim_res: nc
-    grid_res: scan
+    grid_res: nc
 CERES_EBAF_Ed4.2_LowRes:
   name: CERES_EBAF_Ed4.2_LowRes
   description: CERES_EBAF_Ed4.2 reference dataset (LowRes)
@@ -162,7 +160,7 @@ CERES_EBAF_Ed4.2_LowRes:
   data_groupby: Single
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/LowRes
-  grid_res: 0.5
+  grid_res: 1.0
   variables:
     Net_Radiation:
       varname: sfc_net_tot_all_mon
@@ -234,7 +232,7 @@ CLARA_3_LowRes:
   years:
   - 1979
   - 2024
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Net_Radiation:
       varname: Rn
@@ -282,7 +280,7 @@ CLARA_3_LowRes:
     grid_res: scan
 CLASS_LowRes:
   name: CLASS_LowRes
-  description: CLASS reference dataset (LowRes)
+  description: CLASS v1.1 monthly downward soil heat flux (0.5 degrees, 2003–2009)
   category: Energy
   data_type: grid
   tim_res: Month
@@ -290,6 +288,7 @@ CLASS_LowRes:
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/LowRes
   grid_res: 0.5
+  years: [2003, 2009]
   variables:
     Ground_Heat:
       varname: hfdsl
@@ -352,7 +351,7 @@ CRU4.02_LowRes:
     grid_res: scan
 CRU_TS_4.08_LowRes:
   name: CRU_TS_4.08_LowRes
-  description: CRU_TS_4.08 reference dataset (LowRes)
+  description: CRU TS v4.08 monthly land climate (0.5 degrees, January 1901 to December 2023)
   category: Meteorology
   data_type: grid
   tim_res: Month
@@ -360,6 +359,7 @@ CRU_TS_4.08_LowRes:
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/LowRes
   grid_res: 0.5
+  years: [1901, 2023]
   variables:
     Cloud_Cover:
       varname: cld
@@ -920,7 +920,7 @@ ET_Xu_etal_2025_LowRes:
   years:
   - 1950
   - 2024
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Evapotranspiration:
       varname: ET
@@ -1012,7 +1012,7 @@ FLUXCOM-X-BASE_MidRes:
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/MidRes
   years:
   - 2001
-  - 2020
+  - 2021
   grid_res: 0.25
   variables:
     Gross_Primary_Productivity:
@@ -1045,7 +1045,7 @@ FLUXCOM-X-BASE_MidRes:
     grid_res: scan
 FLUXCOM_LowRes:
   name: FLUXCOM_LowRes
-  description: FLUXCOM reference dataset (LowRes)
+  description: FLUXCOM v1 GSWP3v1 monthly latent heat flux (0.5 degrees, 1980–2014)
   category: Energy
   data_type: grid
   tim_res: Month
@@ -1053,6 +1053,7 @@ FLUXCOM_LowRes:
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/LowRes
   grid_res: 0.5
+  years: [1980, 2014]
   variables:
     Latent_Heat:
       varname: le
@@ -1181,7 +1182,7 @@ FLUXNET_PLUMBER2:
   fulllist: ${OPENBENCH_REF_ROOT}/Station/Composite/FLUXNET_PLUMBER2/list/FLUXNET_PLUMBER2.csv
 GCOS_LowRes:
   name: GCOS_LowRes
-  description: GCOS reference dataset (LowRes)
+  description: GCOS monthly lake surface skin temperature (0.25 degrees, June 1995 to December 2023, Jan-Jun 1996 missing)
   category: Meteorology
   data_type: grid
   tim_res: Month
@@ -1191,7 +1192,7 @@ GCOS_LowRes:
   years:
   - 1995
   - 2023
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Lake_Surface_Water_Temperature:
       varname: lake_surface_water_temperature
@@ -1205,7 +1206,7 @@ GCOS_LowRes:
     grid_res: scan
 GCOS_MidRes:
   name: GCOS_MidRes
-  description: GCOS reference dataset (MidRes)
+  description: GCOS daily lake surface skin temperature (0.25 degrees, June 1995 to December 2023, with gaps)
   category: Meteorology
   data_type: grid
   tim_res: Day
@@ -1218,7 +1219,7 @@ GCOS_MidRes:
   grid_res: 0.25
   variables:
     Lake_Surface_Water_Temperature:
-      varname: Lake_Surface_Water_Temperature
+      varname: lake_surface_water_temperature
       varunit: K
       sub_dir: Meteo/Lake_Surface_Water_Temperature/GCOS
       prefix: LAKES-L3S-LSWT-
@@ -1267,7 +1268,7 @@ GDHY2019ver_LowRes:
   _provenance:
     data_groupby: profile
     tim_res: profile
-    grid_res: default
+    grid_res: profile
 GEBA:
   name: GEBA
   description: Global Energy Balance Archive station data
@@ -1324,7 +1325,7 @@ GGMSEUD_LowRes:
     grid_res: scan
 GIEMS_MC_LowRes:
   name: GIEMS_MC_LowRes
-  description: GIEMS-MC Global Inundation Extent (LowRes)
+  description: Legacy sum of GIEMS-MC wetlands, permanent water and rice paddies (can exceed 100%; diagnostic only)
   category: Water
   data_type: grid
   tim_res: Month
@@ -1352,7 +1353,9 @@ GIEMS_MC_LowRes:
     grid_res: scan
 GIEMS_v2_LowRes:
   name: GIEMS_v2_LowRes
-  description: GIEMS_v2 reference dataset (LowRes)
+  description: >-
+    GIEMS-2 monthly total surface-water area and fraction on a 0.25-degree grid
+    (1992–2015). Zero is encoded as missing in the legacy files.
   category: Water
   data_type: grid
   tim_res: Month
@@ -1362,17 +1365,17 @@ GIEMS_v2_LowRes:
   years:
   - 1992
   - 2015
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Inundation_Area:
       varname: fldare
-      varunit: ''
+      varunit: km2
       sub_dir: Water/Inundation_Area/GIEMS_v2
       prefix: GIEMS_v2_2020_fldare_15min_
       suffix: ''
     Inundation_Fraction:
       varname: fldfrc
-      varunit: ''
+      varunit: fraction
       sub_dir: Water/Inundation_Fraction/GIEMS_v2
       prefix: GIEMS_v2_2020_fldfrc_15min_
       suffix: ''
@@ -1392,7 +1395,7 @@ GIMMS_LAI4g_LowRes:
   years:
   - 1982
   - 2020
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Leaf_Area_Index:
       varname: LAI
@@ -1429,7 +1432,7 @@ GIWUED_LowRes:
     grid_res: scan
 GLASS_LowRes:
   name: GLASS_LowRes
-  description: GLASS reference dataset (LowRes)
+  description: GLASS AVHRR V40 monthly net primary productivity (0.25°)
   category: Carbon
   data_type: grid
   tim_res: Month
@@ -1450,17 +1453,20 @@ GLASS_LowRes:
   _provenance:
     data_groupby: profile
     tim_res: nc
-    grid_res: scan
+    grid_res: nc
 GLDAS-2.2_LowRes:
   name: GLDAS-2.2_LowRes
-  description: GLDAS-2.2 reference dataset (LowRes)
+  description: GLDAS-2.2 CLSM monthly mean downward soil heat flux (0.25°, February 2003 through June 2025)
   category: Energy
   data_type: grid
   tim_res: Month
   data_groupby: Single
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/LowRes
-  grid_res: 0.5
+  years:
+  - 2003
+  - 2025
+  grid_res: 0.25
   variables:
     Ground_Heat:
       varname: Qg_tavg
@@ -1473,7 +1479,7 @@ GLDAS-2.2_LowRes:
     grid_res: scan
 GLDAS-2.2_MidRes:
   name: GLDAS-2.2_MidRes
-  description: GLDAS-2.2 reference dataset (MidRes)
+  description: GLDAS-2.2 CLSM daily mean downward soil heat flux (0.25°, February 2003 through June 2025)
   category: Energy
   data_type: grid
   tim_res: Day
@@ -1506,7 +1512,7 @@ GLEAM_v4.2a_LowRes:
   years:
   - 1980
   - 2023
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Bare_Soil_Evaporation:
       varname: Eb
@@ -1919,7 +1925,7 @@ GPCPv3.2_LowRes:
     grid_res: scan
 GRADES_LowRes:
   name: GRADES_LowRes
-  description: GRADES reference dataset (LowRes)
+  description: GRADES VIC monthly mean gridded runoff (0.25°, 1979–2013, includes unfiltered model extremes)
   category: Water
   data_type: grid
   tim_res: Month
@@ -1929,7 +1935,7 @@ GRADES_LowRes:
   years:
   - 1979
   - 2013
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Total_Runoff:
       varname: runoff
@@ -1938,11 +1944,11 @@ GRADES_LowRes:
       prefix: runoff_
   _provenance:
     data_groupby: scan
-    tim_res: default
+    tim_res: profile
     grid_res: scan
 GRADES_MidRes:
   name: GRADES_MidRes
-  description: GRADES reference dataset (MidRes)
+  description: GRADES VIC daily gridded runoff (native 0.25°, 1979–2013, includes unfiltered model extremes)
   category: Water
   data_type: grid
   tim_res: Day
@@ -1961,7 +1967,7 @@ GRADES_MidRes:
       prefix: runoff_
   _provenance:
     data_groupby: scan
-    tim_res: default
+    tim_res: profile
     grid_res: scan
 GRAiCE_LowRes:
   name: GRAiCE_LowRes
@@ -2144,7 +2150,7 @@ GRFR_LowRes:
   years:
   - 1980
   - 2019
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Total_Runoff:
       sub_dir: Water/Total_Runoff/GRFR
@@ -2337,7 +2343,7 @@ HOMTS_LowRes:
   years:
   - 1960
   - 2017
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Surface_Soil_Temperature:
       varname: TS
@@ -2437,14 +2443,14 @@ IMERG_v7_LowRes:
   years:
   - 1998
   - 2025
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Precipitation:
       varname: precipitation
       varunit: mm day-1
       sub_dir: Water/Precipitation/IMERG_v7
       prefix: IMERG_daily_
-      suffix: _01
+      suffix: ''
   _provenance:
     data_groupby: scan
     tim_res: scan
@@ -2470,7 +2476,7 @@ LAI_Yuan2011:
     tim_res: nc
 LGS_Reco_LowRes:
   name: LGS_Reco_LowRes
-  description: LGS_Reco reference dataset (LowRes)
+  description: LGS-Reco daily ecosystem respiration (0.25°, −180–180° longitude)
   category: Carbon
   data_type: grid
   tim_res: Day
@@ -2490,10 +2496,10 @@ LGS_Reco_LowRes:
   _provenance:
     data_groupby: profile
     tim_res: nc
-    grid_res: scan
+    grid_res: nc
 Linetal2023_LowRes:
   name: Linetal2023_LowRes
-  description: Linetal2023 reference dataset (LowRes)
+  description: Yuan, Dai and Li (2020) reprocessed MODIS LAI V6 (8-day, 0.25°)
   category: Carbon
   data_type: grid
   tim_res: 8Day
@@ -2503,7 +2509,7 @@ Linetal2023_LowRes:
   years:
   - 2000
   - 2020
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Leaf_Area_Index:
       varname: lai
@@ -2514,10 +2520,10 @@ Linetal2023_LowRes:
   _provenance:
     data_groupby: profile
     tim_res: nc
-    grid_res: scan
+    grid_res: nc
 MCD43A3_LowRes:
   name: MCD43A3_LowRes
-  description: MCD43A3 reference dataset (LowRes)
+  description: MODIS MCD43A3 V6.1 urban albedo climatology (2001–2020, monthly labels in 2010)
   category: Urban
   data_type: grid
   tim_res: Month
@@ -2537,8 +2543,8 @@ MCD43A3_LowRes:
       suffix: ''
   _provenance:
     data_groupby: profile
-    tim_res: profile
-    grid_res: scan
+    tim_res: nc
+    grid_res: nc
 MODIS_LST_LowRes:
   name: MODIS_LST_LowRes
   description: MODIS_LST reference dataset (LowRes)
@@ -2565,7 +2571,7 @@ MODIS_LST_LowRes:
     grid_res: scan
 MODIS_MOD10CM_LowRes:
   name: MODIS_MOD10CM_LowRes
-  description: MODIS_MOD10CM reference dataset (LowRes)
+  description: MODIS Terra MOD10CM Collection 6.1 monthly snow cover (0.25°)
   category: Water
   data_type: grid
   tim_res: Month
@@ -2576,16 +2582,16 @@ MODIS_MOD10CM_LowRes:
   variables:
     Snow_Cover_Extent:
       varname: Snow_Cover_Monthly_CMG
-      varunit: none
+      varunit: percent
       sub_dir: Water/Snow_Cover_Extent/MODIS_MOD10CM
       prefix: MOD10CM_merged_0p25d
   _provenance:
     data_groupby: profile
     tim_res: nc
-    grid_res: scan
+    grid_res: nc
 MSWEP_0p25_MidRes:
   name: MSWEP_0p25_MidRes
-  description: MSWEP_0p25 reference dataset (MidRes)
+  description: MSWEP v2.8 Past daily precipitation on a 0.25-degree grid (1979-01-02 to 2020-12-31)
   category: Water
   data_type: grid
   tim_res: Day
@@ -2608,7 +2614,7 @@ MSWEP_0p25_MidRes:
     grid_res: nc
 MSWEP_V280_LowRes:
   name: MSWEP_V280_LowRes
-  description: MSWEP_V280 reference dataset (LowRes)
+  description: MSWEP v2.8 Past monthly mean daily precipitation on a 0.25-degree grid (1979-2020, January 1979 uses days 2-31)
   category: Water
   data_type: grid
   tim_res: Month
@@ -2618,7 +2624,7 @@ MSWEP_V280_LowRes:
   years:
   - 1979
   - 2020
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Precipitation:
       varname: precipitation
@@ -2752,7 +2758,7 @@ MSWX_LowRes:
   years:
   - 1979
   - 2020
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Surface_Downward_LW_Radiation:
       varname: downward_longwave_radiation
@@ -3066,8 +3072,8 @@ OpenBench_ResOpsUS_Outflow_Daily:
 Rn-Xu2022_MidRes:
   _provenance:
     data_groupby: scan
-    grid_res: default
-    tim_res: default
+    grid_res: nc
+    tim_res: nc
   category: Energy
   data_groupby: Month
   data_type: grid
@@ -3118,7 +3124,7 @@ SMAP_L4_LowRes:
   data_groupby: Single
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/LowRes
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Snow_Depth:
       varname: snow_depth
@@ -3156,13 +3162,14 @@ SMAP_L4_MidRes:
 SMAP_L4_Soil_LowRes:
   name: SMAP_L4_Soil_LowRes
   description: >-
-    SMAP L4 soil products processed from provided 0.1-degree daily fields.
+    SMAP L4 SPL4SMGP v7 soil products derived from 0.1-degree daily intermediates.
     Root-zone temperature is a user-approved nominal 0–1 m derived estimate,
     with p=0 and layerwise-uniform temperatures, weighted 0.0988, 0.1952,
     0.3859, 0.3201 from soil_temp_layer1 through soil_temp_layer4;
-    it is not a native NASA field. Root-zone moisture only on 2016-06-13
-    is globally missing due to source corruption (date retained, no interpolation);
-    the monthly mean uses remaining valid days. Temperature is unaffected.
+    it is not a native NASA field. Both moisture fields and the root-zone
+    temperature estimate are globally missing on 2016-06-13 due to corruption
+    in the intermediate data (date retained, no interpolation). First-layer
+    temperature retains that day. Monthly means use the available daily values.
   category: Water
   data_type: grid
   tim_res: Month
@@ -3199,13 +3206,14 @@ SMAP_L4_Soil_LowRes:
 SMAP_L4_Soil_MidRes:
   name: SMAP_L4_Soil_MidRes
   description: >-
-    SMAP L4 soil products processed from provided 0.1-degree daily fields.
+    SMAP L4 SPL4SMGP v7 soil products derived from 0.1-degree daily intermediates.
     Root-zone temperature is a user-approved nominal 0–1 m derived estimate,
     with p=0 and layerwise-uniform temperatures, weighted 0.0988, 0.1952,
     0.3859, 0.3201 from soil_temp_layer1 through soil_temp_layer4;
-    it is not a native NASA field. Root-zone moisture only on 2016-06-13
-    is globally missing due to source corruption (date retained, no interpolation);
-    the monthly mean uses remaining valid days. Temperature is unaffected.
+    it is not a native NASA field. Both moisture fields and the root-zone
+    temperature estimate are globally missing on 2016-06-13 due to corruption
+    in the intermediate data (date retained, no interpolation). First-layer
+    temperature retains that day. Monthly means use the available daily values.
   category: Water
   data_type: grid
   tim_res: Day
@@ -3241,14 +3249,17 @@ SMAP_L4_Soil_MidRes:
       suffix: ''
 SWAMPS_v3.2_LowRes:
   name: SWAMPS_v3.2_LowRes
-  description: SWAMPS_v3.2 reference dataset (LowRes)
+  description: SWAMPS v3.2 monthly inundation fraction (1992–2020)
   category: Water
   data_type: grid
   tim_res: Month
   data_groupby: Single
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/LowRes/Water/Inundation_Fraction/SWAMPS_v3.2
-  grid_res: 0.5
+  years:
+  - 1992
+  - 2020
+  grid_res: 0.25
   variables:
     Inundation_Fraction:
       varname: fw
@@ -3260,7 +3271,7 @@ SWAMPS_v3.2_LowRes:
     grid_res: scan
 SWAMPS_v3.2_MidRes:
   name: SWAMPS_v3.2_MidRes
-  description: SWAMPS_v3.2 reference dataset (MidRes)
+  description: SWAMPS v3.2 daily inundation fraction (2000–2020)
   category: Water
   data_type: grid
   tim_res: Day
@@ -3268,7 +3279,7 @@ SWAMPS_v3.2_MidRes:
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/MidRes/Water/Inundation_Fraction/SWAMPS_v3.2
   years:
-  - 1992
+  - 2000
   - 2020
   grid_res: 0.25
   variables:
@@ -3367,7 +3378,7 @@ Transpiration_Li_etal2024_LowRes:
   years:
   - 2000
   - 2020
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Canopy_Transpiration:
       varname: Ec
@@ -3464,7 +3475,7 @@ globsnow_v3_LowRes:
   data_groupby: Single
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/LowRes
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Snow_Water_Equivalent:
       varname: swe
@@ -3477,10 +3488,10 @@ globsnow_v3_LowRes:
     grid_res: scan
 globsnow_v3_MidRes:
   name: globsnow_v3_MidRes
-  description: globsnow_v3 reference dataset (MidRes)
+  description: GlobSnow v3.0 daily snow water equivalent (0.25°, January 1979 to May 2018, with seasonal gaps and early alternate-day sampling)
   category: Water
   data_type: grid
-  tim_res: 2-Day
+  tim_res: Day
   data_groupby: Year
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/MidRes
@@ -3501,7 +3512,7 @@ globsnow_v3_MidRes:
     grid_res: scan
 LGS_Reco_MidRes:
   name: LGS_Reco_MidRes
-  description: LGS_Reco reference dataset (LowRes)
+  description: LGS-Reco daily ecosystem respiration (0.25°, 0–360° longitude)
   category: Carbon
   data_type: grid
   tim_res: Day
@@ -3521,11 +3532,14 @@ LGS_Reco_MidRes:
   grid_res: 0.25
   _provenance:
     data_groupby: profile
-    tim_res: profile
-    grid_res: default
+    tim_res: nc
+    grid_res: nc
 SMAP_L4_0p25_MidRes:
   name: SMAP_L4_0p25_MidRes
-  description: SMAP_L4_0p25 reference dataset (MidRes)
+  description: >-
+    SMAP L4 SPL4SMGP v7 daily 0.25-degree composite (2016–2024).
+    Baseflow and snow depth are globally missing on 2016-06-13 in this composite.
+    The separate SMAP_L4_MidRes snow-depth series includes that day.
   category: Water
   data_type: grid
   tim_res: Day
@@ -3543,7 +3557,7 @@ SMAP_L4_0p25_MidRes:
       prefix: SMAP_L4_SM_gph_
     Snow_Depth:
       varname: snow_depth
-      varunit: ''
+      varunit: m
       prefix: SMAP_L4_SM_gph_
   _provenance:
     data_groupby: scan
@@ -3942,16 +3956,19 @@ Rn-Xu2022_0p25_MidRes:
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/MidRes
   grid_res: 0.25
+  years:
+  - 1982
+  - 2019
   variables:
     Net_Radiation:
       sub_dir: Heat/Net_Radiation/Rn-Xu2022
       varname: Rn
-      varunit: w m-2
+      varunit: W m-2
       prefix: AVHRR_Rn_
   _provenance:
     data_groupby: profile
     tim_res: profile
-    grid_res: default
+    grid_res: nc
 Rn-Xu2022_HigRes:
   name: Rn-Xu2022_HigRes
   description: Rn-Xu2022 reference dataset (HigRes)
@@ -3973,7 +3990,7 @@ Rn-Xu2022_HigRes:
       prefix: AVHRR_Rn_
   _provenance:
     data_groupby: scan
-    tim_res: default
+    tim_res: nc
     grid_res: nc
 GRFR_HigRes:
   name: GRFR_HigRes
@@ -4580,7 +4597,7 @@ GCP-VISIT-GSWP3_LowRes:
       suffix: ''
 GIEMS-MC_v1.1_LowRes:
   name: GIEMS-MC_v1.1_LowRes
-  description: GIEMS-MC_v1.1 wetland fraction (LowRes)
+  description: GIEMS-MC v1.1 inundated and saturated wetlands plus peatlands (0.25-degree monthly)
   category: Water
   data_type: grid
   tim_res: Month

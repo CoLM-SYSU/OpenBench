@@ -59,10 +59,18 @@ def test_mswx_retains_native_fields_when_redundant_folder_suffix_is_removed(reso
 
 
 def test_rn_xu_uses_daily_samples_in_monthly_files_and_flat_scan_layout():
+    from openbench.config.resolver import _strict_provenance_errors
+
     catalog = _catalog()
     for name in ["Rn-Xu2022_MidRes", "Rn-Xu2022_0p25_MidRes"]:
         assert catalog[name]["tim_res"] == "Day"
         assert catalog[name]["data_groupby"] == "Month"
+        assert catalog[name]["years"] == [1982, 2019]
+        assert catalog[name]["grid_res"] == 0.25
+        assert catalog[name]["variables"]["Net_Radiation"]["varunit"] == "W m-2"
+        assert _strict_provenance_errors(name, catalog[name]["_provenance"]) == []
+    high_res = catalog["Rn-Xu2022_HigRes"]
+    assert _strict_provenance_errors(high_res["name"], high_res["_provenance"]) == []
     scan = _catalog("reference_profiles.yaml")["Rn-Xu2022_0p25"]["scan"]
     assert scan["root_sub_dir"] == "Grid/MidRes/Heat/Net_Radiation/Rn-Xu2022"
     assert scan["nc_sub_dir"] == "."
@@ -87,7 +95,7 @@ def test_era5land_daily_minimum_accepts_native_t2m_without_dropping_mn2t(tmp_pat
         ("LGS_Reco_MidRes", [1985, 2015]),
         ("GIEMS_v2_LowRes", [1992, 2015]),
         ("FLUXCOM-X-BASE_LowRes", [2001, 2020]),
-        ("FLUXCOM-X-BASE_MidRes", [2001, 2020]),
+        ("FLUXCOM-X-BASE_MidRes", [2001, 2021]),
     ],
 )
 def test_reference_period_corrections_survive_fresh_scanning(name, years, tmp_path, monkeypatch):
@@ -102,14 +110,14 @@ def test_reference_period_corrections_survive_fresh_scanning(name, years, tmp_pa
     assert ref.years == years
     monkeypatch.setattr(scanner, "_REFERENCE_PROFILES", None)
     family, resolution = name.rsplit("_", 1)
-    assert scanner.get_reference_profile(family)["years"] == years
+    assert scanner.get_reference_profile(name)["years"] == years
     root = tmp_path / "Reference"
     resolution_root = root / "Grid" / resolution
     sample_years = [years[0], years[1]]
     if family == "LGS_Reco":
         sample_years.insert(0, 1982)
     elif family == "FLUXCOM-X-BASE":
-        sample_years.append(2021)
+        sample_years.append(years[1] + 1)
     grid = ref.grid_res
     for logical, mapping in ref.variables.items():
         directory = resolution_root / mapping.sub_dir
@@ -192,8 +200,134 @@ def test_era5land_variable_periods_preserve_actual_coverage(resolution, variable
 def test_retired_globsnow_backup_is_not_advertised(tmp_path):
     registry = registry_manager.RegistryManager(user_dir=tmp_path / "user")
     assert registry.get_reference("globsnow_v3-bk_MidRes") is None
-    assert registry.get_reference("globsnow_v3_MidRes") is not None
+    daily = registry.get_reference("globsnow_v3_MidRes")
+    assert (daily.tim_res, daily.data_groupby, daily.years) == ("Day", "Year", [1979, 2018])
+    assert "seasonal gaps and early alternate-day sampling" in daily.description
     assert registry.get_reference("globsnow_v3_LowRes") is not None
+
+
+@pytest.mark.parametrize("resolution,grouping", [("LowRes", "Single"), ("MidRes", "Year")])
+def test_globsnow_scan_keeps_resolution_specific_file_grouping(tmp_path, resolution, grouping):
+    from openbench.data.registry import scanner
+
+    reference = registry_manager.RegistryManager(user_dir=tmp_path / "user").get_reference(f"globsnow_v3_{resolution}")
+    var = "Snow_Water_Equivalent"
+    scanned = scanner.ScannedDataset(
+        name="globsnow_v3",
+        resolution=resolution,
+        category="Water",
+        data_type="grid",
+        root_dir=str(tmp_path),
+        variables={var: reference.variables[var].sub_dir},
+        detected_data_groupby=grouping,
+    )
+    catalog = {}
+    scanner._register_to_dict(scanned, catalog)
+    assert catalog[reference.name]["data_groupby"] == reference.data_groupby == grouping
+    assert catalog[reference.name]["tim_res"] == reference.tim_res
+
+
+def test_gcos_midres_binds_the_netcdf_field_name(tmp_path):
+    from openbench.data.registry import scanner
+
+    reference = registry_manager.RegistryManager(user_dir=tmp_path).get_reference("GCOS_MidRes")
+    mapping = reference.variables["Lake_Surface_Water_Temperature"]
+    profile = scanner.get_reference_profile(reference.name)
+    assert mapping.varname == profile["variables"]["Lake_Surface_Water_Temperature"]["varname"]
+    assert mapping.varname == "lake_surface_water_temperature"
+    assert profile["tim_res"] == reference.tim_res == "Day"
+
+
+@pytest.mark.parametrize(
+    "name,grid",
+    [
+        ("CERES_EBAF_Ed4.2_LowRes", 1.0),
+        ("CLARA_3_LowRes", 0.25),
+        ("ET_Xu_etal_2025_LowRes", 0.25),
+        ("GCOS_LowRes", 0.25),
+        ("GIMMS_LAI4g_LowRes", 0.25),
+        ("GLASS_LowRes", 0.25),
+        ("GLDAS-2.2_LowRes", 0.25),
+        ("GLEAM_v4.2a_LowRes", 0.25),
+        ("GRADES_LowRes", 0.25),
+        ("GRFR_LowRes", 0.25),
+        ("HOMTS_LowRes", 0.25),
+        ("IMERG_v7_LowRes", 0.25),
+        ("Linetal2023_LowRes", 0.25),
+        ("MSWEP_V280_LowRes", 0.25),
+        ("MSWX_LowRes", 0.25),
+        ("SMAP_L4_LowRes", 0.25),
+        ("SWAMPS_v3.2_LowRes", 0.25),
+        ("Transpiration_Li_etal2024_LowRes", 0.25),
+        ("globsnow_v3_LowRes", 0.25),
+    ],
+)
+def test_lowres_references_use_their_measured_grid(name, grid, tmp_path):
+    reference = registry_manager.RegistryManager(user_dir=tmp_path).get_reference(name)
+    assert reference.grid_res == grid
+
+
+def test_mcd43a3_uses_representative_year_for_monthly_climatology(tmp_path):
+    reference = registry_manager.RegistryManager(user_dir=tmp_path).get_reference("MCD43A3_LowRes")
+    assert "2001–2020" in reference.description
+    assert reference.years == [2010, 2010]
+    assert reference.tim_res == "Month"
+    assert reference.grid_res == 0.5
+    assert reference.variables["Urban_Albedo"].prefix == "Urban_MCD43A3_2010_settime"
+
+
+def test_mod10cm_catalog_converts_snow_cover_percentage_to_fraction(tmp_path):
+    from openbench.data.unit import UnitProcessing
+
+    reference = registry_manager.RegistryManager(user_dir=tmp_path).get_reference("MODIS_MOD10CM_LowRes")
+    unit = reference.variables["Snow_Cover_Extent"].varunit
+    assert UnitProcessing.convert_unit(25.0, unit) == (0.25, "unitless")
+
+
+def test_swamps_advertises_daily_coverage_only_for_daily_records(tmp_path):
+    registry = registry_manager.RegistryManager(user_dir=tmp_path)
+    monthly = registry.get_reference("SWAMPS_v3.2_LowRes")
+    daily = registry.get_reference("SWAMPS_v3.2_MidRes")
+    assert (monthly.tim_res, monthly.years) == ("Month", [1992, 2020])
+    assert (daily.tim_res, daily.years) == ("Day", [2000, 2020])
+
+
+def test_lgs_reco_catalog_distinguishes_the_two_observed_longitude_grids(tmp_path):
+    from openbench.config.resolver import _strict_provenance_errors
+
+    registry = registry_manager.RegistryManager(user_dir=tmp_path)
+    catalog = _catalog()
+    for name, convention in [("LGS_Reco_LowRes", "−180–180°"), ("LGS_Reco_MidRes", "0–360°")]:
+        reference = registry.get_reference(name)
+        assert convention in reference.description
+        assert (reference.grid_res, reference.tim_res) == (0.25, "Day")
+        assert _strict_provenance_errors(name, catalog[name]["_provenance"]) == []
+
+
+@pytest.mark.parametrize("name", ["CARE_LowRes", "CARE_MidRes"])
+def test_care_reference_selects_all_twelve_hourly_month_files(name, tmp_path):
+    from openbench.data.file_lookup import year_file_paths
+
+    reference = registry_manager.RegistryManager(user_dir=tmp_path).get_reference(name)
+    binding = reference.variables["Surface_Downward_LW_Radiation"]
+    for month in range(1, 13):
+        (tmp_path / f"CARE_LWDR_2000{month:02d}.nc").touch()
+    found = year_file_paths(str(tmp_path), binding.prefix, 2000, binding.suffix or "")
+    assert [Path(p).name for p in found] == [f"CARE_LWDR_2000{m:02d}.nc" for m in range(1, 13)]
+    assert (reference.grid_res, reference.tim_res, reference.data_groupby) == (0.25, "Hour", "Month")
+
+
+def test_imerg_reference_finds_all_monthly_files(tmp_path):
+    from openbench.data.file_lookup import year_file_paths
+
+    registry = registry_manager.RegistryManager(user_dir=tmp_path)
+    ref = registry.get_reference("IMERG_v7_LowRes")
+    mapping = ref.variables["Precipitation"]
+    paths = [tmp_path / f"IMERG_daily_2000_{month:02d}.nc" for month in range(1, 13)]
+    for path in paths:
+        path.touch()
+    assert ref.data_groupby == "Month"
+    assert year_file_paths(str(tmp_path), mapping.prefix, 2000, mapping.suffix or "") == [str(path) for path in paths]
 
 
 def test_cru_precipitation_uses_processed_daily_rate(tmp_path):
