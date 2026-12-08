@@ -762,12 +762,20 @@ against the selected version before evaluation.
 | Dataset | Whole-period coverage | Concept DOI | First version with a manifest |
 | --- | --- | --- | --- |
 | CERES_EBAF_Ed4.2_LowRes | March 2000–May 2024 | [24829496](https://doi.org/10.5281/zenodo.24829496) | [1.0.1](https://doi.org/10.5281/zenodo.24978846) |
+| CLASS_LowRes | 2003–2009 | [24985347](https://doi.org/10.5281/zenodo.24985347) | [1.0.0](https://doi.org/10.5281/zenodo.24985348) |
 | CRU4.02_LowRes | 1980–2017 | [24979798](https://doi.org/10.5281/zenodo.24979798) | [1.0.0](https://doi.org/10.5281/zenodo.24979799) |
+| CRU_TS_4.08_LowRes | 1901–2023 | [24979804](https://doi.org/10.5281/zenodo.24979804) | [1.0.0](https://doi.org/10.5281/zenodo.24979805) |
 | ESACCI-BIOMASS-L4_LowRes | 10 epochs during 2007–2022 | [24980141](https://doi.org/10.5281/zenodo.24980141) | [1.0.0](https://doi.org/10.5281/zenodo.24980142) |
 | HSWUD_v8_MidRes | 1965–2022 | [24826754](https://doi.org/10.5281/zenodo.24826754) | [1.0.1](https://doi.org/10.5281/zenodo.24978847) |
 | GRPI_v1.0_LowRes | 2022 | [24787801](https://doi.org/10.5281/zenodo.24787801) | [1.0.1](https://doi.org/10.5281/zenodo.24978848) |
 | TEMP_Zhang_etal_2022_LowRes | 2003–2020 | [24980526](https://doi.org/10.5281/zenodo.24980526) | [1.0.0](https://doi.org/10.5281/zenodo.24980527) |
 | UpCH4_v0.4_WAD2M_LowRes | 2001–2018 | [24827298](https://doi.org/10.5281/zenodo.24827298) | [1.0.1](https://doi.org/10.5281/zenodo.24978849) |
+
+CLASS v1.1 provides monthly downward soil heat flux under the
+[CC BY-NC-SA 4.0 licence](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+The CRU TS v4.08 record provides monthly cloud cover, minimum, mean and maximum
+near-surface temperature, precipitation rate, and ground frost days under the
+[Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 
 For this layout, `openbench-manifest.json` maps canonical evaluation variables
 under `files`. Each entry provides `filename`, `size`, `sha256`, and `coverage`
