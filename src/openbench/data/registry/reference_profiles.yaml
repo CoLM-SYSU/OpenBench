@@ -1437,6 +1437,15 @@ GCOS:
     Lake_Surface_Water_Temperature:
       varname: lake_surface_water_temperature
       varunit: K
+GCOS_MidRes:
+  description: GCOS daily lake surface water temperature (MidRes)
+  category: Meteorology
+  tim_res: Day
+  data_groupby: Year
+  variables:
+    Lake_Surface_Water_Temperature:
+      varname: lake_surface_water_temperature
+      varunit: K
 GGMSEUD:
   description: GGMSEUD reference dataset (LowRes)
   category: Urban
@@ -1715,6 +1724,15 @@ globsnow_v3:
   category: Water
   tim_res: Month
   data_groupby: Single
+  variables:
+    Snow_Water_Equivalent:
+      varname: swe
+      varunit: mm
+globsnow_v3_MidRes:
+  description: GlobSnow v3 snow water equivalent in daily fields stored by year
+  category: Water
+  tim_res: Day
+  data_groupby: Year
   variables:
     Snow_Water_Equivalent:
       varname: swe

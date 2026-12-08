@@ -1191,7 +1191,7 @@ GCOS_LowRes:
   years:
   - 1995
   - 2023
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Lake_Surface_Water_Temperature:
       varname: lake_surface_water_temperature
@@ -1218,7 +1218,7 @@ GCOS_MidRes:
   grid_res: 0.25
   variables:
     Lake_Surface_Water_Temperature:
-      varname: Lake_Surface_Water_Temperature
+      varname: lake_surface_water_temperature
       varunit: K
       sub_dir: Meteo/Lake_Surface_Water_Temperature/GCOS
       prefix: LAKES-L3S-LSWT-
@@ -1392,7 +1392,7 @@ GIMMS_LAI4g_LowRes:
   years:
   - 1982
   - 2020
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Leaf_Area_Index:
       varname: LAI
@@ -1460,7 +1460,7 @@ GLDAS-2.2_LowRes:
   data_groupby: Single
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/LowRes
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Ground_Heat:
       varname: Qg_tavg
@@ -1506,7 +1506,7 @@ GLEAM_v4.2a_LowRes:
   years:
   - 1980
   - 2023
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Bare_Soil_Evaporation:
       varname: Eb
@@ -2144,7 +2144,7 @@ GRFR_LowRes:
   years:
   - 1980
   - 2019
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Total_Runoff:
       sub_dir: Water/Total_Runoff/GRFR
@@ -3464,7 +3464,7 @@ globsnow_v3_LowRes:
   data_groupby: Single
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/LowRes
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Snow_Water_Equivalent:
       varname: swe
@@ -3480,7 +3480,7 @@ globsnow_v3_MidRes:
   description: globsnow_v3 reference dataset (MidRes)
   category: Water
   data_type: grid
-  tim_res: 2-Day
+  tim_res: Day
   data_groupby: Year
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/MidRes
