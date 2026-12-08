@@ -1570,7 +1570,7 @@ Linetal2023:
       varname: lai
       varunit: m2 m-2
 MCD43A3:
-  description: MCD43A3 reference dataset (LowRes)
+  description: MODIS MCD43A3 V6.1 urban albedo climatology (2001–2020, monthly labels in 2010)
   category: Urban
   tim_res: Month
   data_groupby: Single
