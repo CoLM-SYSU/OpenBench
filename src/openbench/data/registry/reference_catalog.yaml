@@ -2583,7 +2583,7 @@ MODIS_MOD10CM_LowRes:
     grid_res: nc
 MSWEP_0p25_MidRes:
   name: MSWEP_0p25_MidRes
-  description: MSWEP_0p25 reference dataset (MidRes)
+  description: MSWEP v2.8 Past daily precipitation on a 0.25-degree grid (1979-01-02 to 2020-12-31)
   category: Water
   data_type: grid
   tim_res: Day
@@ -2606,7 +2606,7 @@ MSWEP_0p25_MidRes:
     grid_res: nc
 MSWEP_V280_LowRes:
   name: MSWEP_V280_LowRes
-  description: MSWEP_V280 reference dataset (LowRes)
+  description: MSWEP v2.8 Past monthly mean daily precipitation on a 0.25-degree grid (1979-2020, January 1979 uses days 2-31)
   category: Water
   data_type: grid
   tim_res: Month
