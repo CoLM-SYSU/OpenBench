@@ -2637,7 +2637,9 @@ MSWEP_V280_LowRes:
     grid_res: scan
 MSWX_0p25_LowRes:
   name: MSWX_0p25_LowRes
-  description: MSWX_0p25 reference dataset (LowRes)
+  description: >-
+    MSWX monthly data on a 0.25° grid. Maximum and minimum air temperatures
+    are monthly means of daily extrema.
   category: Energy
   data_type: grid
   tim_res: Month
@@ -2748,7 +2750,9 @@ MSWX_0p25_MidRes:
     grid_res: nc
 MSWX_LowRes:
   name: MSWX_LowRes
-  description: MSWX reference dataset (LowRes)
+  description: >-
+    MSWX monthly data on a 0.25° grid, including precipitation. Maximum and
+    minimum air temperatures are monthly means of daily extrema.
   category: Energy
   data_type: grid
   tim_res: Month
