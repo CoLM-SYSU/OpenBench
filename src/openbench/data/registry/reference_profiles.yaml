@@ -1588,7 +1588,7 @@ MODIS_LST:
       varname: LST_D
       varunit: degC
 MODIS_MOD10CM:
-  description: MODIS_MOD10CM reference dataset (LowRes)
+  description: MODIS Terra MOD10CM Collection 6.1 monthly snow cover (0.25°)
   category: Water
   tim_res: Month
   data_groupby: Single

@@ -2565,7 +2565,7 @@ MODIS_LST_LowRes:
     grid_res: scan
 MODIS_MOD10CM_LowRes:
   name: MODIS_MOD10CM_LowRes
-  description: MODIS_MOD10CM reference dataset (LowRes)
+  description: MODIS Terra MOD10CM Collection 6.1 monthly snow cover (0.25°)
   category: Water
   data_type: grid
   tim_res: Month
@@ -2576,13 +2576,13 @@ MODIS_MOD10CM_LowRes:
   variables:
     Snow_Cover_Extent:
       varname: Snow_Cover_Monthly_CMG
-      varunit: none
+      varunit: percent
       sub_dir: Water/Snow_Cover_Extent/MODIS_MOD10CM
       prefix: MOD10CM_merged_0p25d
   _provenance:
     data_groupby: profile
     tim_res: nc
-    grid_res: scan
+    grid_res: nc
 MSWEP_0p25_MidRes:
   name: MSWEP_0p25_MidRes
   description: MSWEP_0p25 reference dataset (MidRes)
