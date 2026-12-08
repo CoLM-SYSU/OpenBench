@@ -244,6 +244,7 @@ def test_gcos_midres_binds_the_netcdf_field_name(tmp_path):
         ("ET_Xu_etal_2025_LowRes", 0.25),
         ("GCOS_LowRes", 0.25),
         ("GIMMS_LAI4g_LowRes", 0.25),
+        ("GLASS_LowRes", 0.25),
         ("GLDAS-2.2_LowRes", 0.25),
         ("GLEAM_v4.2a_LowRes", 0.25),
         ("GRADES_LowRes", 0.25),
@@ -287,6 +288,31 @@ def test_swamps_advertises_daily_coverage_only_for_daily_records(tmp_path):
     daily = registry.get_reference("SWAMPS_v3.2_MidRes")
     assert (monthly.tim_res, monthly.years) == ("Month", [1992, 2020])
     assert (daily.tim_res, daily.years) == ("Day", [2000, 2020])
+
+
+def test_lgs_reco_catalog_distinguishes_the_two_observed_longitude_grids(tmp_path):
+    from openbench.config.resolver import _strict_provenance_errors
+
+    registry = registry_manager.RegistryManager(user_dir=tmp_path)
+    catalog = _catalog()
+    for name, convention in [("LGS_Reco_LowRes", "−180–180°"), ("LGS_Reco_MidRes", "0–360°")]:
+        reference = registry.get_reference(name)
+        assert convention in reference.description
+        assert (reference.grid_res, reference.tim_res) == (0.25, "Day")
+        assert _strict_provenance_errors(name, catalog[name]["_provenance"]) == []
+
+
+@pytest.mark.parametrize("name", ["CARE_LowRes", "CARE_MidRes"])
+def test_care_reference_selects_all_twelve_hourly_month_files(name, tmp_path):
+    from openbench.data.file_lookup import year_file_paths
+
+    reference = registry_manager.RegistryManager(user_dir=tmp_path).get_reference(name)
+    binding = reference.variables["Surface_Downward_LW_Radiation"]
+    for month in range(1, 13):
+        (tmp_path / f"CARE_LWDR_2000{month:02d}.nc").touch()
+    found = year_file_paths(str(tmp_path), binding.prefix, 2000, binding.suffix or "")
+    assert [Path(p).name for p in found] == [f"CARE_LWDR_2000{m:02d}.nc" for m in range(1, 13)]
+    assert (reference.grid_res, reference.tim_res, reference.data_groupby) == (0.25, "Hour", "Month")
 
 
 def test_imerg_reference_finds_all_monthly_files(tmp_path):

@@ -107,7 +107,7 @@ CAMELSH_Hourly:
   - 2024
 CARE_LowRes:
   name: CARE_LowRes
-  description: CARE reference dataset (LowRes)
+  description: CARE hourly downward longwave radiation (0.25°, cell-centered latitude)
   category: Energy
   data_type: grid
   tim_res: Hour
@@ -117,21 +117,20 @@ CARE_LowRes:
   years:
   - 2000
   - 2020
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Surface_Downward_LW_Radiation:
       varname: LWDR
       varunit: W m**-2
       sub_dir: Heat/Surface_Downward_LW_Radiation/CARE
       prefix: CARE_LWDR_
-      suffix: '01'
   _provenance:
     data_groupby: scan
     tim_res: nc
-    grid_res: scan
+    grid_res: nc
 CARE_MidRes:
   name: CARE_MidRes
-  description: CARE reference dataset (MidRes)
+  description: CARE hourly downward longwave radiation (0.25°, latitude including both poles)
   category: Energy
   data_type: grid
   tim_res: Hour
@@ -148,11 +147,10 @@ CARE_MidRes:
       varunit: W m**-2
       sub_dir: Heat/Surface_Downward_LW_Radiation/CARE
       prefix: CARE_LWDR_
-      suffix: '01'
   _provenance:
     data_groupby: scan
     tim_res: nc
-    grid_res: scan
+    grid_res: nc
 CERES_EBAF_Ed4.2_LowRes:
   name: CERES_EBAF_Ed4.2_LowRes
   description: CERES_EBAF_Ed4.2 reference dataset (LowRes)
@@ -1429,7 +1427,7 @@ GIWUED_LowRes:
     grid_res: scan
 GLASS_LowRes:
   name: GLASS_LowRes
-  description: GLASS reference dataset (LowRes)
+  description: GLASS AVHRR V40 monthly net primary productivity (0.25°)
   category: Carbon
   data_type: grid
   tim_res: Month
@@ -1450,7 +1448,7 @@ GLASS_LowRes:
   _provenance:
     data_groupby: profile
     tim_res: nc
-    grid_res: scan
+    grid_res: nc
 GLDAS-2.2_LowRes:
   name: GLDAS-2.2_LowRes
   description: GLDAS-2.2 reference dataset (LowRes)
@@ -2470,7 +2468,7 @@ LAI_Yuan2011:
     tim_res: nc
 LGS_Reco_LowRes:
   name: LGS_Reco_LowRes
-  description: LGS_Reco reference dataset (LowRes)
+  description: LGS-Reco daily ecosystem respiration (0.25°, −180–180° longitude)
   category: Carbon
   data_type: grid
   tim_res: Day
@@ -2490,7 +2488,7 @@ LGS_Reco_LowRes:
   _provenance:
     data_groupby: profile
     tim_res: nc
-    grid_res: scan
+    grid_res: nc
 Linetal2023_LowRes:
   name: Linetal2023_LowRes
   description: Yuan, Dai and Li (2020) reprocessed MODIS LAI V6 (8-day, 0.25°)
@@ -3504,7 +3502,7 @@ globsnow_v3_MidRes:
     grid_res: scan
 LGS_Reco_MidRes:
   name: LGS_Reco_MidRes
-  description: LGS_Reco reference dataset (LowRes)
+  description: LGS-Reco daily ecosystem respiration (0.25°, 0–360° longitude)
   category: Carbon
   data_type: grid
   tim_res: Day
@@ -3524,8 +3522,8 @@ LGS_Reco_MidRes:
   grid_res: 0.25
   _provenance:
     data_groupby: profile
-    tim_res: profile
-    grid_res: default
+    tim_res: nc
+    grid_res: nc
 SMAP_L4_0p25_MidRes:
   name: SMAP_L4_0p25_MidRes
   description: SMAP_L4_0p25 reference dataset (MidRes)
