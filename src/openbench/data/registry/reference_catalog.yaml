@@ -1929,7 +1929,7 @@ GRADES_LowRes:
   years:
   - 1979
   - 2013
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Total_Runoff:
       varname: runoff
@@ -2337,7 +2337,7 @@ HOMTS_LowRes:
   years:
   - 1960
   - 2017
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Surface_Soil_Temperature:
       varname: TS
@@ -3248,7 +3248,7 @@ SWAMPS_v3.2_LowRes:
   data_groupby: Single
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/LowRes/Water/Inundation_Fraction/SWAMPS_v3.2
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Inundation_Fraction:
       varname: fw
