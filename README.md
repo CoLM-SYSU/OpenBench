@@ -728,6 +728,28 @@ to `concept_doi` for that variable and set it to the dataset ID in the
 published manifest. OpenBench still uses your selected reference's local
 file layout and records the manifest dataset with the pinned version.
 
+If one variable is published in several Zenodo records, use `concept_dois`
+in place of `concept_doi` in that variable's configuration. List the public
+Concept DOI for each block of years.
+
+```yaml
+reference:
+  zenodo:
+    Your_Dataset:
+      variables:
+        Your_Variable:
+          concept_dois:
+            - EARLIER_RECORD_CONCEPT_DOI
+            - LATER_RECORD_CONCEPT_DOI
+```
+
+Each record must contain an annual OpenBench manifest with the same dataset
+and variable and a distinct, consecutive block of years. Together the records
+must cover consecutive years. Use an annual reference layout and matching
+filenames. Each new run follows the latest published version of every record,
+downloads only the input files it needs, and verifies the file checksums.
+Resume uses the versions saved for all records in the run manifest.
+
 When one Zenodo record contains several variables, assign its Concept DOI to
 each matching variable under the dataset's `reference.zenodo` entry. The
 record's OpenBench manifest contains one annual file list for each variable.

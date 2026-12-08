@@ -1079,7 +1079,7 @@ def _reference_input_findings(cfg, resolved_ref, registry):
 
     manifest = configured_zenodo_files(cfg, resolved_ref)
     version = zenodo_version(cfg, resolved_ref.resolved_name, resolved_ref.var_name)
-    info = [f"Zenodo version {version.doi}"] if version is not None else []
+    info = [f"Zenodo version {doi}" for doi in version.dois] if version is not None else []
     if manifest is not None:
         layout = _effective_reference(cfg, resolved_ref)
         annual = isinstance(manifest, dict)

@@ -27,6 +27,7 @@ from openbench.config.schema import (
     ReferenceConfig,
     SimulationEntry,
     StatisticsConfig,
+    ZenodoConceptOptions,
     ZenodoConcepts,
     ZenodoFile,
     is_simple_project_name,
@@ -1104,27 +1105,47 @@ def _validate_zenodo_years(years: Any, record_id: int, path: str) -> dict[int, Z
     return annual_files
 
 
+def _validate_zenodo_concept_doi(doi, path: str) -> str:
+    if isinstance(doi, str):
+        doi = doi.strip().removeprefix("https://doi.org/")
+    if not isinstance(doi, str) or not re.fullmatch(r"10\.5281/zenodo\.[1-9][0-9]{0,18}", doi):
+        raise ConfigError(f"{path} must be a Zenodo Concept DOI or DOI URL")
+    return doi
+
+
 def _validate_zenodo_concepts(entry, evaluation_lookup: dict[str, str], path: str) -> ZenodoConcepts:
     variables = entry["variables"]
     if not isinstance(variables, dict) or not variables:
         raise ConfigError(f"{path}.variables must be a non-empty mapping")
-    normalized = {}
+    normalized: dict[str, ZenodoConceptOptions] = {}
+    doi_keys = {"concept_doi", "concept_dois"}
     for variable, value in variables.items():
         if not isinstance(variable, str) or not variable.strip():
             raise ConfigError(f"{path}.variables keys must be variable names")
         variable_path = f"{path}.variables.{variable}"
         if (
             not isinstance(value, dict)
-            or "concept_doi" not in value
-            or set(value) - {"concept_doi", "manifest_dataset"}
+            or len(set(value) & doi_keys) != 1
+            or set(value) - (doi_keys | {"manifest_dataset"})
         ):
-            raise ConfigError(f"{variable_path} requires concept_doi and allows manifest_dataset")
-        doi = value["concept_doi"]
-        if isinstance(doi, str):
-            doi = doi.strip().removeprefix("https://doi.org/")
-        if not isinstance(doi, str) or not re.fullmatch(r"10\.5281/zenodo\.[1-9][0-9]{0,18}", doi):
-            raise ConfigError(f"{variable_path}.concept_doi must be a Zenodo Concept DOI or DOI URL")
-        normalized[variable] = {"concept_doi": doi}
+            raise ConfigError(
+                f"{variable_path} requires either concept_doi or concept_dois and allows manifest_dataset"
+            )
+        if "concept_doi" in value:
+            normalized[variable] = {
+                "concept_doi": _validate_zenodo_concept_doi(value["concept_doi"], f"{variable_path}.concept_doi")
+            }
+        else:
+            dois = value["concept_dois"]
+            doi_path = f"{variable_path}.concept_dois"
+            if not isinstance(dois, list) or len(dois) < 2:
+                raise ConfigError(f"{doi_path} must be a list of at least two Concept DOIs")
+            normalized_dois = [
+                _validate_zenodo_concept_doi(doi, f"{doi_path}[{index}]") for index, doi in enumerate(dois)
+            ]
+            if len(set(normalized_dois)) != len(normalized_dois):
+                raise ConfigError(f"{doi_path} contains duplicate Concept DOIs")
+            normalized[variable] = {"concept_dois": normalized_dois}
         if "manifest_dataset" in value:
             source = value["manifest_dataset"]
             source_path = f"{variable_path}.manifest_dataset"
@@ -1150,11 +1171,12 @@ def _validate_zenodo_files(
             result[name] = _validate_zenodo_concepts(entry, evaluation_lookup, path)
             continue
         if not isinstance(entry, dict) or set(entry) not in (
-            _ZENODO_FILE_FIELDS | {"record_id"}, {"record_id", "years"}
+            _ZENODO_FILE_FIELDS | {"record_id"},
+            {"record_id", "years"},
         ):
             raise ConfigError(
                 f"{path} requires record_id with either filename, size and sha256 or a years mapping, "
-                "or variables with concept_doi"
+                "or variables with concept_doi or concept_dois"
             )
         record_id = entry["record_id"]
         if type(record_id) is not int or record_id <= 0:

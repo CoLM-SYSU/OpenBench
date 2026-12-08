@@ -715,6 +715,41 @@ def test_zenodo_concept_doi_config_normalizes_variable_and_url(tmp_path):
     ) == {"Annual": ZenodoConcepts({"Total_Runoff": {"concept_doi": "10.5281/zenodo.42"}})}
 
 
+def test_zenodo_concept_dois_normalize_and_preserve_record_order(tmp_path):
+    variable = {
+        "concept_dois": ["https://doi.org/10.5281/zenodo.42", "10.5281/zenodo.12"],
+        "manifest_dataset": "Shared",
+    }
+    assert _load_zenodo(tmp_path, {"Annual": {"variables": {"Runoff": variable}}}) == {
+        "Annual": ZenodoConcepts(
+            {
+                "Total_Runoff": {
+                    "concept_dois": ["10.5281/zenodo.42", "10.5281/zenodo.12"],
+                    "manifest_dataset": "Shared",
+                },
+            }
+        ),
+    }
+
+
+@pytest.mark.parametrize(
+    ("options", "message"),
+    [
+        ({"concept_dois": "10.5281/zenodo.42"}, "at least two"),
+        ({"concept_dois": ["10.5281/zenodo.42"]}, "at least two"),
+        ({"concept_dois": ["https://doi.org/10.5281/zenodo.42", "10.5281/zenodo.42"]}, "duplicate Concept DOIs"),
+        ({"concept_dois": ["10.5281/zenodo.42", "https://zenodo.org/records/12"]}, "must be a Zenodo Concept DOI"),
+        (
+            {"concept_doi": "10.5281/zenodo.42", "concept_dois": ["10.5281/zenodo.42", "10.5281/zenodo.12"]},
+            "requires either concept_doi or concept_dois",
+        ),
+    ],
+)
+def test_zenodo_concept_dois_rejects_invalid_record_lists(tmp_path, options, message):
+    with pytest.raises(ConfigError, match=message):
+        _load_zenodo(tmp_path, {"Annual": {"variables": {"Total_Runoff": options}}})
+
+
 @pytest.mark.parametrize(
     "concept_doi",
     [42, "https://zenodo.org/records/42", "https://doi.org/10.5281/zenodo.42?x=1", "10.5281/zenodo.0"],

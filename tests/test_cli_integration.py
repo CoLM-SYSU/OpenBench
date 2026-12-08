@@ -712,6 +712,162 @@ def test_zenodo_concept_refuses_changed_local_file_before_downloading(online_sma
     assert lookups == ["10.5281/zenodo.1234"]
 
 
+@pytest.fixture
+def sharded_smap_config(online_smap_config, monkeypatch):
+    from openbench.data import zenodo_latest
+
+    config, ref_dir, published, _lookups = online_smap_config
+    dataset, variable = "SMAPL3_LowRes", "Surface_Soil_Moisture"
+    archive = "SMAPL3_Monthly_Archive"
+    concepts = ["10.5281/zenodo.100", "10.5281/zenodo.200"]
+    project = yaml.safe_load(config.read_text(encoding="utf-8"))
+    project["reference"]["zenodo"][dataset]["variables"][variable] = {
+        "concept_dois": concepts,
+        "manifest_dataset": archive,
+    }
+    config.write_text(yaml.safe_dump(project, sort_keys=False), encoding="utf-8")
+
+    annual_files = {}
+    for year in range(2024, 2028):
+        filename = f"SMAPL3_05deg_monthly_{year}.nc"
+        contents = published[filename]
+        annual_files[str(year)] = {"filename": filename, "size": len(contents), "sha256": sha256(contents).hexdigest()}
+    manifests = {}
+    for concept, years in zip(concepts, [("2024", "2025"), ("2026", "2027")]):
+        manifests[concept] = {
+            "dataset": archive,
+            "variable": variable,
+            "years": {year: annual_files[year] for year in years},
+        }
+    records = dict(zip(concepts, (101, 201)))
+    lookups = []
+
+    def resolve(concept_doi):
+        lookups.append(concept_doi)
+        return records[concept_doi], manifests[concept_doi]
+
+    monkeypatch.setattr(zenodo_latest, "resolve_zenodo_manifest", resolve)
+    return config, ref_dir, published, records, manifests, lookups
+
+
+def test_zenodo_concept_shards_only_download_requested_years_and_pin_resume(sharded_smap_config, monkeypatch, tmp_path):
+    from openbench.config.adapter import build_runner_bindings
+    from openbench.data import zenodo
+    from openbench.runner import local
+    from openbench.runner.orchestration import _write_run_manifest
+
+    config, ref_dir, published, records, manifests, lookups = sharded_smap_config
+    concepts = list(records)
+    output = tmp_path / "output" / "test-minimal"
+    filenames = [f"SMAPL3_05deg_monthly_{year}.nc" for year in (2025, 2026)]
+    downloaded = []
+    evaluated = []
+
+    def fetch(request, *, timeout):
+        downloaded.append(request.full_url)
+        return BytesIO(published[request.full_url.split("/")[-2]])
+
+    def evaluate(cfg, **_kwargs):
+        assert {path.name for path in ref_dir.iterdir()} == set(filenames)
+        assert all((ref_dir / filename).read_bytes() == published[filename] for filename in filenames)
+        bindings = build_runner_bindings(cfg)
+        evaluated.append(bindings.namelists.reference["Surface_Soil_Moisture"]["SMAPL3_LowRes_zenodo_dois"])
+        _write_run_manifest(cfg, bindings, output, [])
+        return {"status": "success", "output_dir": str(output)}
+
+    def provenance():
+        metadata = json.loads((output / "run_manifest.json").read_text(encoding="utf-8"))
+        return metadata["zenodo_references"]["SMAPL3_LowRes"]["Surface_Soil_Moisture"]
+
+    monkeypatch.setattr(zenodo, "build_opener", lambda *_: SimpleNamespace(open=fetch))
+    monkeypatch.setattr(local, "_run_evaluation_impl", evaluate)
+
+    result = runner.invoke(cli, ["check", str(config)])
+    assert result.exit_code == 0, result.output
+    assert all(f"Zenodo record {record} will supply" in result.output for record in records.values())
+    assert all(filename in result.output for filename in filenames)
+    assert all(f"SMAPL3_05deg_monthly_{year}.nc" not in result.output for year in (2024, 2027))
+    assert not downloaded and not ref_dir.exists()
+
+    result = runner.invoke(cli, ["run", str(config)])
+    assert result.exit_code == 0, result.output
+    assert lookups == concepts * 2
+    original_downloads = [
+        f"https://zenodo.org/api/records/{record}/files/{filename}/content"
+        for record, filename in zip(records.values(), filenames)
+    ]
+    assert downloaded == original_downloads
+    saved = provenance()
+    assert saved == {
+        "manifest_dataset": "SMAPL3_Monthly_Archive",
+        "parts": [
+            {
+                "concept_doi": concept,
+                "record_id": record,
+                "doi": f"10.5281/zenodo.{record}",
+                "years": manifests[concept]["years"],
+            }
+            for concept, record in records.items()
+        ],
+    }
+
+    records.update(zip(concepts, (102, 202)))
+    for filename in filenames:
+        (ref_dir / filename).unlink()
+    lookups.clear()
+    downloaded.clear()
+    result = runner.invoke(cli, ["run", str(config), "--resume"])
+    assert result.exit_code == 0, result.output
+    assert not lookups and downloaded == original_downloads
+    assert provenance() == saved
+
+    downloaded.clear()
+    result = runner.invoke(cli, ["run", str(config)])
+    assert result.exit_code == 0, result.output
+    assert lookups == concepts and not downloaded
+    assert [part["record_id"] for part in provenance()["parts"]] == [102, 202]
+    assert evaluated[:2] == [["10.5281/zenodo.101", "10.5281/zenodo.201"]] * 2
+    assert evaluated[2:] == [["10.5281/zenodo.102", "10.5281/zenodo.202"]]
+
+    project = yaml.safe_load(config.read_text(encoding="utf-8"))
+    settings = project["reference"]["zenodo"]["SMAPL3_LowRes"]["variables"]["Surface_Soil_Moisture"]
+    settings["concept_dois"].reverse()
+    config.write_text(yaml.safe_dump(project), encoding="utf-8")
+    lookups.clear()
+    result = runner.invoke(cli, ["run", str(config), "--resume"])
+    assert result.exit_code == 1, result.output
+    assert "Saved Zenodo Concept DOI differs" in result.output
+    assert not lookups
+
+
+@pytest.mark.parametrize(
+    ("failure", "message"),
+    [
+        ("overlap", "duplicate year"),
+        ("gap", "missing years"),
+        ("wrong-dataset", "wrong dataset or variable"),
+        ("whole-file", "must contain annual files"),
+    ],
+)
+def test_zenodo_concept_shards_reject_incompatible_manifests(sharded_smap_config, failure, message):
+    config, ref_dir, _published, _records, manifests, lookups = sharded_smap_config
+    first, second = manifests.values()
+    if failure == "overlap":
+        second["years"]["2025"] = first["years"]["2025"]
+    elif failure == "gap":
+        del second["years"]["2026"]
+    elif failure == "wrong-dataset":
+        second["dataset"] = "Another_Archive"
+    else:
+        year = second.pop("years")["2026"]
+        second["files"] = {second.pop("variable"): {**year, "coverage": [2026, 2026]}}
+
+    result = runner.invoke(cli, ["check", str(config)])
+    assert result.exit_code == 1, result.output
+    assert message in result.output
+    assert len(lookups) == 2 and not ref_dir.exists()
+
+
 @pytest.mark.parametrize("partial_stations", [False, True])
 def test_run_actual(tmp_path, partial_stations):
     import openbench.runner.local as local_runner

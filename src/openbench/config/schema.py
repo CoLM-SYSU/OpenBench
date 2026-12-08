@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import PurePosixPath, PureWindowsPath
-from typing import Any, Optional
+from typing import Any, ClassVar, Optional, TypedDict
 
 DEFAULT_NUM_CORES = 6
 
@@ -143,11 +143,17 @@ class ZenodoFile:
     sha256: str
 
 
+class ZenodoConceptOptions(TypedDict, total=False):
+    concept_doi: str
+    concept_dois: list[str]
+    manifest_dataset: str
+
+
 @dataclass(frozen=True)
 class ZenodoConcepts:
-    """Stable Zenodo DOI per logical variable for a resolved dataset."""
+    """Stable Zenodo DOIs per logical variable for a resolved dataset."""
 
-    variables: dict[str, dict[str, str]]
+    variables: dict[str, ZenodoConceptOptions]
 
 
 @dataclass(frozen=True)
@@ -161,6 +167,25 @@ class ZenodoVersion:
     file: ZenodoFile | None = None
     coverage: tuple[int, int] | None = None
     manifest_dataset: str | None = None
+
+    @property
+    def dois(self) -> tuple[str, ...]:
+        return (self.doi,)
+
+
+@dataclass(frozen=True)
+class ZenodoAnnualSeries:
+    """Annual files combined from several published records."""
+
+    parts: tuple[ZenodoVersion, ...]
+    years: dict[int, ZenodoFile]
+    manifest_dataset: str | None = None
+    file: ClassVar[None] = None
+    coverage: ClassVar[None] = None
+
+    @property
+    def dois(self) -> tuple[str, ...]:
+        return tuple(part.doi for part in self.parts)
 
 
 @dataclass
@@ -179,7 +204,7 @@ class ReferenceConfig:
     # Optional per-source overrides, keyed by source name.
     overrides: dict[str, dict[str, Any]] = field(default_factory=dict)
     zenodo: dict[str, ZenodoFile | dict[int, ZenodoFile] | ZenodoConcepts] = field(default_factory=dict)
-    _zenodo_versions: dict[str, dict[str, ZenodoVersion]] | None = field(default=None, repr=False)
+    _zenodo_versions: dict[str, dict[str, ZenodoVersion | ZenodoAnnualSeries]] | None = field(default=None, repr=False)
 
 
 @dataclass

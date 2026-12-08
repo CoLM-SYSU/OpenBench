@@ -10,7 +10,14 @@ from pathlib import Path
 
 from openbench.config.adapter import UNRESOLVED_ENV_RE, effective_reference_layout
 from openbench.config.reference_coverage import required_reference_years
-from openbench.config.schema import OpenBenchConfig, ZenodoConcepts, ZenodoFile, ZenodoVersion, is_simple_project_name
+from openbench.config.schema import (
+    OpenBenchConfig,
+    ZenodoAnnualSeries,
+    ZenodoConcepts,
+    ZenodoFile,
+    ZenodoVersion,
+    is_simple_project_name,
+)
 from openbench.data.coordinates import NC_SUFFIXES
 from openbench.data.file_lookup import prefix_candidates, single_file_paths, year_file_paths, year_matches
 from openbench.util.exceptions import DataProcessingError
@@ -18,7 +25,7 @@ from openbench.util.exceptions import DataProcessingError
 logger = logging.getLogger(__name__)
 
 
-def zenodo_version(cfg: OpenBenchConfig, dataset: str, variable: str) -> ZenodoVersion | None:
+def zenodo_version(cfg: OpenBenchConfig, dataset: str, variable: str) -> ZenodoVersion | ZenodoAnnualSeries | None:
     versions = getattr(cfg.reference, "_zenodo_versions", None) or {}
     return versions.get(dataset, {}).get(variable)
 
@@ -40,10 +47,8 @@ def prepare_zenodo(cfg: OpenBenchConfig, *, resolved=None, resume=False, output_
     ):
         return cfg
 
-    from openbench.config.loader import ConfigError, _validate_years, _validate_zenodo_file, _validate_zenodo_years
     from openbench.config.resolver import resolve_all_references
     from openbench.data.registry.manager import get_registry
-    from openbench.data.zenodo_latest import _manifest_variable_entries, resolve_zenodo_manifest
 
     saved = {}
     if resume or output_only:
@@ -70,64 +75,116 @@ def prepare_zenodo(cfg: OpenBenchConfig, *, resolved=None, resume=False, output_
         options = entry.variables.get(ref.var_name)
         if options is None:
             continue
-        concept_doi = options["concept_doi"]
         dataset, variable = ref.resolved_name, ref.var_name
         manifest_dataset = options.get("manifest_dataset", dataset)
         previous = saved.get(dataset, {}).get(variable)
-
-        if previous is not None:
-            if not isinstance(previous, dict) or previous.get("concept_doi") != concept_doi:
-                raise DataProcessingError(f"Saved Zenodo Concept DOI differs for {dataset}/{variable}")
-            if previous.get("manifest_dataset", dataset) != manifest_dataset:
-                raise DataProcessingError(f"Saved Zenodo manifest dataset differs for {dataset}/{variable}")
-            record_id = previous.get("record_id")
-            if type(record_id) is not int or record_id <= 0:
-                raise DataProcessingError(f"Invalid saved Zenodo record ID for {dataset}/{variable}")
-            whole_file = "file" in previous
-            if whole_file and "years" in previous:
-                raise DataProcessingError(
-                    f"Saved Zenodo manifest mixes whole and annual files for {dataset}/{variable}"
-                )
-            raw_entries = previous.get("file" if whole_file else "years")
-        elif output_only:
+        if previous is None and output_only:
             continue
-        else:
-            if concept_doi not in fetched:
-                fetched[concept_doi] = resolve_zenodo_manifest(concept_doi)
-            record_id, manifest = fetched[concept_doi]
-            whole_file, groups = _manifest_variable_entries(manifest, f"Zenodo record {record_id}")
-            if manifest.get("dataset") != manifest_dataset or variable not in groups:
-                raise DataProcessingError(
-                    f"Zenodo record {record_id} has the wrong dataset or variable for {dataset}/{variable}"
-                )
-            raw_entries = groups[variable]
+        if previous is not None and (
+            not isinstance(previous, dict) or previous.get("manifest_dataset", dataset) != manifest_dataset
+        ):
+            raise DataProcessingError(f"Saved Zenodo manifest dataset differs for {dataset}/{variable}")
 
-        doi = f"10.5281/zenodo.{record_id}"
-        label = f"Zenodo record {record_id} for {dataset}/{variable}"
-        try:
-            if whole_file:
-                if not isinstance(raw_entries, dict) or set(raw_entries) != {"filename", "size", "sha256", "coverage"}:
-                    raise ConfigError(f"{label} requires filename, size, sha256 and coverage")
-                file = _validate_zenodo_file(raw_entries, record_id, label)
-                coverage = raw_entries["coverage"]
-                _validate_years(coverage, f"{label}.coverage")
-                start, end = coverage
-                if not 1000 <= start <= end <= 9999:
-                    raise ConfigError(f"{label}.coverage must use four-digit years")
-                version = ZenodoVersion(concept_doi, record_id, doi, file=file, coverage=(start, end))
-            else:
-                years = _validate_zenodo_years(raw_entries, record_id, label)
-                version = ZenodoVersion(concept_doi, record_id, doi, years)
-        except ConfigError as exc:
-            raise DataProcessingError(str(exc)) from exc
+        if "concept_dois" in options:
+            dois = options["concept_dois"]
+            saved_parts = previous.get("parts") if previous is not None else [None] * len(dois)
+            if previous is not None and (
+                not isinstance(saved_parts, list)
+                or len(saved_parts) != len(dois)
+                or any(not isinstance(part, dict) for part in saved_parts)
+            ):
+                raise DataProcessingError(f"Saved Zenodo record parts differ for {dataset}/{variable}")
+            parts = tuple(
+                _select_zenodo_record(dataset, variable, manifest_dataset, doi, saved_part, fetched)
+                for doi, saved_part in zip(dois, saved_parts, strict=True)
+            )
+            version = _combine_annual_records(parts, f"{dataset}/{variable}")
+        else:
+            version = _select_zenodo_record(
+                dataset, variable, manifest_dataset, options["concept_doi"], previous, fetched
+            )
         if manifest_dataset != dataset:
             version = replace(version, manifest_dataset=manifest_dataset)
         versions.setdefault(dataset, {})[variable] = version
     return replace(cfg, reference=replace(cfg.reference, _zenodo_versions=versions))
 
 
+def _select_zenodo_record(dataset, variable, manifest_dataset, concept_doi, previous, fetched) -> ZenodoVersion:
+    from openbench.config.loader import ConfigError, _validate_years, _validate_zenodo_file, _validate_zenodo_years
+    from openbench.data.zenodo_latest import _manifest_variable_entries, resolve_zenodo_manifest
+
+    if previous is not None:
+        if previous.get("concept_doi") != concept_doi:
+            raise DataProcessingError(f"Saved Zenodo Concept DOI differs for {dataset}/{variable}")
+        record_id = previous.get("record_id")
+        if type(record_id) is not int or record_id <= 0:
+            raise DataProcessingError(f"Invalid saved Zenodo record ID for {dataset}/{variable}")
+        whole_file = "file" in previous
+        if whole_file and "years" in previous:
+            raise DataProcessingError(f"Saved Zenodo manifest mixes whole and annual files for {dataset}/{variable}")
+        raw_entries = previous.get("file" if whole_file else "years")
+    else:
+        if concept_doi not in fetched:
+            fetched[concept_doi] = resolve_zenodo_manifest(concept_doi)
+        record_id, manifest = fetched[concept_doi]
+        whole_file, groups = _manifest_variable_entries(manifest, f"Zenodo record {record_id}")
+        if manifest.get("dataset") != manifest_dataset or variable not in groups:
+            raise DataProcessingError(
+                f"Zenodo record {record_id} has the wrong dataset or variable for {dataset}/{variable}"
+            )
+        raw_entries = groups[variable]
+
+    doi = f"10.5281/zenodo.{record_id}"
+    label = f"Zenodo record {record_id} for {dataset}/{variable}"
+    try:
+        if whole_file:
+            if not isinstance(raw_entries, dict) or set(raw_entries) != {"filename", "size", "sha256", "coverage"}:
+                raise ConfigError(f"{label} requires filename, size, sha256 and coverage")
+            file = _validate_zenodo_file(raw_entries, record_id, label)
+            coverage = raw_entries["coverage"]
+            _validate_years(coverage, f"{label}.coverage")
+            start, end = coverage
+            if not 1000 <= start <= end <= 9999:
+                raise ConfigError(f"{label}.coverage must use four-digit years")
+            return ZenodoVersion(concept_doi, record_id, doi, file=file, coverage=(start, end))
+        years = _validate_zenodo_years(raw_entries, record_id, label)
+        return ZenodoVersion(concept_doi, record_id, doi, years)
+    except ConfigError as exc:
+        raise DataProcessingError(str(exc)) from exc
+
+
+def _combine_annual_records(parts: tuple[ZenodoVersion, ...], label: str) -> ZenodoAnnualSeries:
+    years: dict[int, ZenodoFile] = {}
+    filenames: set[str] = set()
+    for part in parts:
+        if part.file is not None:
+            raise DataProcessingError(f"Zenodo record {part.record_id} for {label} must contain annual files")
+        if len(part.years) != max(part.years) - min(part.years) + 1:
+            raise DataProcessingError(f"Zenodo record {part.record_id} for {label} contains missing years")
+        for year, file in part.years.items():
+            if year in years:
+                raise DataProcessingError(f"Zenodo records for {label} contain duplicate year {year}")
+            filename = file.filename.casefold()
+            if filename in filenames:
+                raise DataProcessingError(f"Zenodo records for {label} contain duplicate filename {file.filename}")
+            years[year] = file
+            filenames.add(filename)
+    if len(years) != max(years) - min(years) + 1:
+        raise DataProcessingError(f"Zenodo records for {label} contain missing years")
+    return ZenodoAnnualSeries(parts, years)
+
+
 def _file_metadata(file: ZenodoFile) -> dict:
     return {"filename": file.filename, "size": file.size, "sha256": file.sha256}
+
+
+def _version_metadata(version: ZenodoVersion) -> dict:
+    entry = {"concept_doi": version.concept_doi, "record_id": version.record_id, "doi": version.doi}
+    if version.file is not None:
+        entry["file"] = {**_file_metadata(version.file), "coverage": list(version.coverage)}
+    else:
+        entry["years"] = {year: _file_metadata(file) for year, file in sorted(version.years.items())}
+    return entry
 
 
 def zenodo_run_metadata(cfg: OpenBenchConfig) -> dict:
@@ -136,13 +193,12 @@ def zenodo_run_metadata(cfg: OpenBenchConfig) -> dict:
     for dataset, variables in (getattr(cfg.reference, "_zenodo_versions", None) or {}).items():
         result[dataset] = {}
         for variable, version in variables.items():
-            entry = {"concept_doi": version.concept_doi, "record_id": version.record_id, "doi": version.doi}
+            if isinstance(version, ZenodoAnnualSeries):
+                entry = {"parts": [_version_metadata(part) for part in version.parts]}
+            else:
+                entry = _version_metadata(version)
             if version.manifest_dataset is not None:
                 entry["manifest_dataset"] = version.manifest_dataset
-            if version.file is not None:
-                entry["file"] = {**_file_metadata(version.file), "coverage": list(version.coverage)}
-            else:
-                entry["years"] = {year: _file_metadata(file) for year, file in sorted(version.years.items())}
             result[dataset][variable] = entry
     return result
 
@@ -283,7 +339,7 @@ def download_configured_references(cfg: OpenBenchConfig) -> None:
             continue
         version = zenodo_version(cfg, ref.resolved_name, ref.var_name)
         if version is not None:
-            logger.info("Using Zenodo %s for %s/%s", version.doi, ref.resolved_name, ref.var_name)
+            logger.info("Using Zenodo %s for %s/%s", ", ".join(version.dois), ref.resolved_name, ref.var_name)
         targets, errors = reference_download_plan(
             cfg, ref, effective_reference_layout(cfg, ref), registry, verify_existing=version is not None
         )

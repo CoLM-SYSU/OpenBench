@@ -1303,7 +1303,10 @@ def build_legacy_namelists(cfg: OpenBenchConfig) -> tuple[dict, dict, dict]:
             section[f"{prefix}_eyear"] = ref_years[1] if len(ref_years) > 1 else cfg.project.years[1]
             version = zenodo_version(cfg, resolved_name, var_name)
             if version is not None:
-                section[f"{prefix}_zenodo_doi"] = version.doi
+                if len(version.dois) == 1:
+                    section[f"{prefix}_zenodo_doi"] = version.dois[0]
+                else:
+                    section[f"{prefix}_zenodo_dois"] = list(version.dois)
             section[f"{prefix}_dir"] = ref_dir
             section[f"{prefix}_prefix"] = var_map.prefix
             section[f"{prefix}_suffix"] = var_map.suffix
