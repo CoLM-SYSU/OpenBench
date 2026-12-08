@@ -59,10 +59,18 @@ def test_mswx_retains_native_fields_when_redundant_folder_suffix_is_removed(reso
 
 
 def test_rn_xu_uses_daily_samples_in_monthly_files_and_flat_scan_layout():
+    from openbench.config.resolver import _strict_provenance_errors
+
     catalog = _catalog()
     for name in ["Rn-Xu2022_MidRes", "Rn-Xu2022_0p25_MidRes"]:
         assert catalog[name]["tim_res"] == "Day"
         assert catalog[name]["data_groupby"] == "Month"
+        assert catalog[name]["years"] == [1982, 2019]
+        assert catalog[name]["grid_res"] == 0.25
+        assert catalog[name]["variables"]["Net_Radiation"]["varunit"] == "W m-2"
+        assert _strict_provenance_errors(name, catalog[name]["_provenance"]) == []
+    high_res = catalog["Rn-Xu2022_HigRes"]
+    assert _strict_provenance_errors(high_res["name"], high_res["_provenance"]) == []
     scan = _catalog("reference_profiles.yaml")["Rn-Xu2022_0p25"]["scan"]
     assert scan["root_sub_dir"] == "Grid/MidRes/Heat/Net_Radiation/Rn-Xu2022"
     assert scan["nc_sub_dir"] == "."
