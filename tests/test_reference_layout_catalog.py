@@ -273,6 +273,14 @@ def test_mcd43a3_uses_representative_year_for_monthly_climatology(tmp_path):
     assert reference.variables["Urban_Albedo"].prefix == "Urban_MCD43A3_2010_settime"
 
 
+def test_mod10cm_catalog_converts_snow_cover_percentage_to_fraction(tmp_path):
+    from openbench.data.unit import UnitProcessing
+
+    reference = registry_manager.RegistryManager(user_dir=tmp_path).get_reference("MODIS_MOD10CM_LowRes")
+    unit = reference.variables["Snow_Cover_Extent"].varunit
+    assert UnitProcessing.convert_unit(25.0, unit) == (0.25, "unitless")
+
+
 def test_imerg_reference_finds_all_monthly_files(tmp_path):
     from openbench.data.file_lookup import year_file_paths
 
