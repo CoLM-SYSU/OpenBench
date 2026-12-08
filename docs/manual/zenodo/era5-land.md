@@ -38,14 +38,14 @@ and pre-existing inputs. If a new release changes a local file, use a separate
 reference directory to keep both copies. Explicit reference year overrides
 continue to apply.
 
-The example uses the Concept DOI for ERA5-Land LowRes surface net shortwave
-radiation. Use this configuration once a new Zenodo version includes the
-manifest. The published record 24829173 and the other records in the table
-currently use the pinned YAML files linked below.
+This example downloads 2020 from the ERA5-Land LowRes surface net shortwave
+radiation series. [Version 1.0.1](https://doi.org/10.5281/zenodo.24966291) includes
+the OpenBench manifest for all 51 years from 1970 to 2020. The YAML files in
+the table pin their listed versions.
 
 ```yaml
 project:
-  years: [2026, 2026]
+  years: [2020, 2020]
 reference:
   data_root: /path/to/Reference/Grid/LowRes
   Surface_Net_SW_Radiation: ERA5LAND_LowRes
