@@ -1482,7 +1482,7 @@ GIWUED:
       varname: IWUens
       varunit: mm month-1
 GLASS:
-  description: GLASS reference dataset (LowRes)
+  description: GLASS AVHRR V40 monthly net primary productivity (0.25°)
   category: Carbon
   tim_res: Month
   data_groupby: Year
@@ -1551,7 +1551,7 @@ HOMTS:
       varname: TS
       varunit: degC
 LGS_Reco:
-  description: LGS_Reco reference dataset (LowRes)
+  description: LGS-Reco daily ecosystem respiration (Tagesson et al.)
   category: Carbon
   tim_res: Day
   data_groupby: Year
