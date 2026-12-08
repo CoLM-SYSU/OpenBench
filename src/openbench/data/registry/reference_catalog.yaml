@@ -162,7 +162,7 @@ CERES_EBAF_Ed4.2_LowRes:
   data_groupby: Single
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/LowRes
-  grid_res: 0.5
+  grid_res: 1.0
   variables:
     Net_Radiation:
       varname: sfc_net_tot_all_mon
