@@ -93,9 +93,7 @@ def normalize_cftime_axis(
     return ds
 
 
-def decode_nonstandard_time(
-    ds: xr.Dataset | xr.DataArray, source_path: str | None = None
-) -> xr.Dataset | xr.DataArray:
+def decode_nonstandard_time(ds: xr.Dataset | xr.DataArray, source_path: str | None = None) -> xr.Dataset | xr.DataArray:
     """Decode non-standard time units that xarray/cftime cannot handle.
 
     This function is called automatically when ``xr.open_dataset()`` falls
