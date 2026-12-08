@@ -1044,7 +1044,7 @@ FLUXCOM-X-BASE_MidRes:
     grid_res: scan
 FLUXCOM_LowRes:
   name: FLUXCOM_LowRes
-  description: FLUXCOM reference dataset (LowRes)
+  description: FLUXCOM v1 GSWP3v1 monthly latent heat flux (0.5 degrees, 1980–2014)
   category: Energy
   data_type: grid
   tim_res: Month
@@ -1052,6 +1052,7 @@ FLUXCOM_LowRes:
   timezone: 0
   root_dir: ${OPENBENCH_REF_ROOT}/Grid/LowRes
   grid_res: 0.5
+  years: [1980, 2014]
   variables:
     Latent_Heat:
       varname: le
