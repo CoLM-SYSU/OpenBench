@@ -672,7 +672,12 @@ annual downloads by Concept DOI.
 | GLEAM_v4.2a_LowRes (Evapotranspiration) | 1980–2023 | [24981476](https://doi.org/10.5281/zenodo.24981476) | [1.0.0](https://doi.org/10.5281/zenodo.24981477) |
 | ET_Xu_etal_2025_LowRes | 1950–2024 (monthly) | [24985563](https://doi.org/10.5281/zenodo.24985563) | [1.0.0](https://doi.org/10.5281/zenodo.24985564) |
 | GIMMS_LAI4g_LowRes | 1982–2020 | [24827138](https://doi.org/10.5281/zenodo.24827138) | [1.0.1](https://doi.org/10.5281/zenodo.24977217) |
+| GDHY2019ver_LowRes (Crop_Yield_Corn) | 1981–2016 | [24986305](https://doi.org/10.5281/zenodo.24986305) | [1.0.0](https://doi.org/10.5281/zenodo.24986306) |
+| GDHY2019ver_LowRes (Crop_Yield_Rice) | 1981–2016 | [24986324](https://doi.org/10.5281/zenodo.24986324) | [1.0.0](https://doi.org/10.5281/zenodo.24986325) |
+| GDHY2019ver_LowRes (Crop_Yield_Soybean) | 1981–2016 | [24986355](https://doi.org/10.5281/zenodo.24986355) | [1.0.0](https://doi.org/10.5281/zenodo.24986356) |
+| GDHY2019ver_LowRes (Crop_Yield_Wheat) | 1981–2016 | [24986381](https://doi.org/10.5281/zenodo.24986381) | [1.0.0](https://doi.org/10.5281/zenodo.24986382) |
 | SMAP_L4_Soil_LowRes | 2016–2024 | [24826659](https://doi.org/10.5281/zenodo.24826659) | [1.0.1](https://doi.org/10.5281/zenodo.24977215) |
+| SMAP_L4_Soil_MidRes | 2016–2024 (daily) | [24984879](https://doi.org/10.5281/zenodo.24984879) | [1.0.0](https://doi.org/10.5281/zenodo.24984880) |
 | FLUXCOM-X-BASE_LowRes | 2001–2020 | [24826712](https://doi.org/10.5281/zenodo.24826712) | [1.0.1](https://doi.org/10.5281/zenodo.24977216) |
 
 Keep the annual layout overrides shown above when selecting SMAPL3 or GPCP.
@@ -789,6 +794,7 @@ against the selected version before evaluation.
 | CRU4.02_LowRes | 1980–2017 | [24979798](https://doi.org/10.5281/zenodo.24979798) | [1.0.0](https://doi.org/10.5281/zenodo.24979799) |
 | CRU_TS_4.08_LowRes | 1901–2023 | [24979804](https://doi.org/10.5281/zenodo.24979804) | [1.0.0](https://doi.org/10.5281/zenodo.24979805) |
 | ESACCI-BIOMASS-L4_LowRes | 10 epochs during 2007–2022 | [24980141](https://doi.org/10.5281/zenodo.24980141) | [1.0.0](https://doi.org/10.5281/zenodo.24980142) |
+| GGMSEUD_LowRes (Total_Irrigation_Amount) | 1971–2010 (monthly) | [24986419](https://doi.org/10.5281/zenodo.24986419) | [1.0.0](https://doi.org/10.5281/zenodo.24986420) |
 | HSWUD_v8_MidRes | 1965–2022 | [24826754](https://doi.org/10.5281/zenodo.24826754) | [1.0.1](https://doi.org/10.5281/zenodo.24978847) |
 | GRPI_v1.0_LowRes | 2022 | [24787801](https://doi.org/10.5281/zenodo.24787801) | [1.0.1](https://doi.org/10.5281/zenodo.24978848) |
 | TEMP_Zhang_etal_2022_LowRes | 2003–2020 | [24980526](https://doi.org/10.5281/zenodo.24980526) | [1.0.0](https://doi.org/10.5281/zenodo.24980527) |
