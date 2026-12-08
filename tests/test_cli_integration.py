@@ -369,6 +369,57 @@ def test_zenodo_annual_reports_missing_manifest_year(annual_smap_config, monkeyp
     assert {path.name for path in ref_dir.iterdir()} == {"SMAPL3_05deg_monthly_2017.nc"}
 
 
+def test_zenodo_shared_manifest_plans_a_file_per_variable(annual_smap_config, monkeypatch):
+    from openbench.config import load_config
+    from openbench.config.adapter import effective_reference_layout
+    from openbench.config.resolver import resolve_all_references
+    from openbench.config.zenodo import prepare_zenodo, reference_download_plan
+    from openbench.data import zenodo_latest
+    from openbench.data.registry.manager import get_registry
+
+    path, _ = annual_smap_config
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    dataset = "SMAP_L4_Soil_LowRes"
+    doi = "10.5281/zenodo.1234"
+    variables = {
+        "Surface_Soil_Moisture": "SMAP_L4_sm_surface_2018.nc",
+        "Root_Zone_Soil_Moisture": "SMAP_L4_sm_rootzone_2018.nc",
+    }
+    data["project"]["years"] = [2018, 2018]
+    data["evaluation"]["variables"] = list(variables)
+    data["reference"] = {
+        "data_root": data["reference"]["data_root"],
+        **dict.fromkeys(variables, dataset),
+        "zenodo": {dataset: {"variables": {var: {"concept_doi": doi} for var in variables}}},
+    }
+    path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    calls = []
+
+    def fake_resolve(concept):
+        calls.append(concept)
+        return 1235, {
+            "dataset": dataset,
+            "variables": {
+                var: {"2018": {"filename": filename, "size": 1, "sha256": "a" * 64}}
+                for var, filename in variables.items()
+            },
+        }
+
+    monkeypatch.setattr(zenodo_latest, "resolve_zenodo_manifest", fake_resolve)
+    cfg = prepare_zenodo(load_config(path))
+    assert calls == [doi]
+
+    registry = get_registry()
+    resolved = resolve_all_references(cfg, registry)
+    assert len(resolved) == 2
+    for ref in resolved:
+        targets, errors = reference_download_plan(cfg, ref, effective_reference_layout(cfg, ref), registry)
+        assert not errors
+        ((artifact, destination),) = targets
+        assert artifact.record_id == 1235
+        assert artifact.filename == variables[ref.var_name] == destination.name
+
+
 @pytest.fixture
 def online_smap_config(annual_smap_config, monkeypatch, tmp_path):
     from openbench.data import zenodo_latest

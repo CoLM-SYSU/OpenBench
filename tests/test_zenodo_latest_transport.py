@@ -65,6 +65,23 @@ def test_resolves_public_concept_to_pinned_file_manifest(zenodo_service):
     assert all(not request.has_header("Authorization") for request in requests)
 
 
+@pytest.mark.parametrize("bad_size", [False, True])
+def test_checks_all_variables_of_a_shared_annual_manifest(zenodo_service, bad_size):
+    record, manifest, _ = zenodo_service
+    manifest["variables"] = {
+        manifest.pop("variable"): manifest.pop("years"),
+        "Precipitation": {"2026": {"filename": "rain_2026.nc", "size": 7, "sha256": "b" * 64}},
+    }
+    record["files"][0]["size"] = len(json.dumps(manifest).encode())
+    record["files"].append({"key": "rain_2026.nc", "size": 8 if bad_size else 7})
+
+    if bad_size:
+        with pytest.raises(DataProcessingError, match="mismatched file size.*Precipitation"):
+            zenodo_latest.resolve_zenodo_manifest(CONCEPT_DOI)
+    else:
+        assert zenodo_latest.resolve_zenodo_manifest(CONCEPT_DOI) == (RECORD_ID, manifest)
+
+
 def test_allows_the_official_doi_redirect_chain():
     redirect = zenodo_latest._ZenodoVersionRedirect()
     zenodo_doi = f"https://zenodo.org/doi/{CONCEPT_DOI}"

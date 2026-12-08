@@ -43,7 +43,7 @@ def prepare_zenodo(cfg: OpenBenchConfig, *, resolved=None, resume=False, output_
     from openbench.config.loader import ConfigError, _validate_zenodo_years
     from openbench.config.resolver import resolve_all_references
     from openbench.data.registry.manager import get_registry
-    from openbench.data.zenodo_latest import resolve_zenodo_manifest
+    from openbench.data.zenodo_latest import _manifest_variable_years, resolve_zenodo_manifest
 
     saved = {}
     if resume or output_only:
@@ -87,11 +87,12 @@ def prepare_zenodo(cfg: OpenBenchConfig, *, resolved=None, resume=False, output_
             if concept_doi not in fetched:
                 fetched[concept_doi] = resolve_zenodo_manifest(concept_doi)
             record_id, manifest = fetched[concept_doi]
-            if (manifest.get("dataset"), manifest.get("variable")) != (dataset, variable):
+            groups = _manifest_variable_years(manifest, f"Zenodo record {record_id}")
+            if manifest.get("dataset") != dataset or variable not in groups:
                 raise DataProcessingError(
                     f"Zenodo record {record_id} has the wrong dataset or variable for {dataset}/{variable}"
                 )
-            raw_years = manifest.get("years")
+            raw_years = groups[variable]
 
         try:
             years = _validate_zenodo_years(raw_years, record_id, f"Zenodo record {record_id}")

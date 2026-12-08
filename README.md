@@ -661,6 +661,20 @@ For annual releases that ship an OpenBench manifest, configure a
 [stable Concept DOI](docs/manual/zenodo/era5-land.md#follow-new-versions-through-a-concept-doi)
 to use new published versions automatically.
 
+When one Zenodo record contains several variables, assign its Concept DOI to
+each matching variable under the dataset's `reference.zenodo` entry. The
+record's OpenBench manifest contains one annual file list for each variable.
+To build that shared manifest, pass one pinned YAML per variable.
+
+```bash
+python scripts/build_zenodo_manifest.py SMAP_L4_Soil_LowRes \
+  --variable-yaml Surface_Soil_Moisture=docs/manual/zenodo/smap-l4-surface-soil-moisture.yaml \
+  --variable-yaml Root_Zone_Soil_Moisture=docs/manual/zenodo/smap-l4-root-zone-soil-moisture.yaml \
+  --variable-yaml Surface_Soil_Temperature=docs/manual/zenodo/smap-l4-surface-soil-temperature.yaml \
+  --variable-yaml Root_Zone_Soil_Temperature=docs/manual/zenodo/smap-l4-root-zone-soil-temperature.yaml \
+  > openbench-manifest.json
+```
+
 For the other annual datasets, choose the manifest for the evaluation variable
 and include it under the corresponding dataset key. Set `grid_res: 0.25` in the
 reference override for GIMMS LAI4g.

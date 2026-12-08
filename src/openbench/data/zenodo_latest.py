@@ -95,6 +95,27 @@ def _public_file_sizes(record: dict, record_id: int, concept_doi: str) -> dict[s
     return sizes
 
 
+def _manifest_variable_years(manifest: dict, label: str) -> dict[str, dict]:
+    if "variables" in manifest:
+        groups = manifest["variables"]
+        if not isinstance(groups, dict) or not groups or "years" in manifest or "variable" in manifest:
+            raise DataProcessingError(
+                f"{label} must contain a non-empty variables object instead of variable and years"
+            )
+    else:
+        years = manifest.get("years")
+        if not isinstance(years, dict):
+            raise DataProcessingError(f"{label} must contain a years object")
+        variable = manifest.get("variable")
+        if not isinstance(variable, str) or not variable.strip():
+            raise DataProcessingError(f"{label} must name an evaluation variable")
+        groups = {variable: years}
+    for variable, years in groups.items():
+        if not isinstance(variable, str) or not variable.strip() or not isinstance(years, dict) or not years:
+            raise DataProcessingError(f"{label} requires a non-empty years object for each named variable")
+    return groups
+
+
 def resolve_zenodo_manifest(concept_doi: str) -> tuple[int, dict]:
     """Return the latest version's ID and manifest after checking its public file list."""
     if not isinstance(concept_doi, str) or _DOI_PATTERN.fullmatch(concept_doi) is None:
@@ -114,19 +135,19 @@ def resolve_zenodo_manifest(concept_doi: str) -> tuple[int, dict]:
     manifest_url = f"{record_url}/files/{_MANIFEST_FILENAME}/content"
     manifest = _read_json(opener, manifest_url, manifest_size, label, expected_size=manifest_size)
 
-    years = manifest.get("years")
-    if not isinstance(years, dict):
-        raise DataProcessingError(f"{label} must contain a years object")
-    for year, entry in years.items():
-        if not isinstance(entry, dict):
-            raise DataProcessingError(f"{label} has an invalid file entry for {year!r}")
-        filename = entry.get("filename")
-        size = entry.get("size")
-        if (
-            not isinstance(filename, str)
-            or filename == _MANIFEST_FILENAME
-            or type(size) is not int
-            or sizes.get(filename) != size
-        ):
-            raise DataProcessingError(f"{label} references a missing file or mismatched file size for {year!r}")
+    for variable, years in _manifest_variable_years(manifest, label).items():
+        for year, entry in years.items():
+            if not isinstance(entry, dict):
+                raise DataProcessingError(f"{label} has an invalid file entry for {year!r} ({variable})")
+            filename = entry.get("filename")
+            size = entry.get("size")
+            if (
+                not isinstance(filename, str)
+                or filename == _MANIFEST_FILENAME
+                or type(size) is not int
+                or sizes.get(filename) != size
+            ):
+                raise DataProcessingError(
+                    f"{label} references a missing file or mismatched file size for {year!r} ({variable})"
+                )
     return record_id, manifest
