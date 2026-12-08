@@ -1,6 +1,7 @@
 import hashlib
 import io
 from dataclasses import replace
+from http.client import IncompleteRead
 from urllib.error import HTTPError, URLError
 from urllib.request import Request
 
@@ -50,6 +51,31 @@ def test_download_validates_and_reuses_local_file(tmp_path, monkeypatch):
     assert url == "https://zenodo.org/api/records/12345/files/reference.nc/content"
     assert agent.startswith("OpenBench")
     assert timeout > 0
+
+
+@pytest.mark.parametrize("short_response", [False, True])
+def test_whole_download_retries_an_incomplete_response(tmp_path, monkeypatch, short_response):
+    opener = _stub_zenodo(monkeypatch)
+    monkeypatch.setattr(zenodo.time, "sleep", lambda _delay: None)
+    first = _PAYLOAD[:-2]
+    requests = []
+
+    def open_response(request, *, timeout):
+        requests.append(request)
+        if len(requests) == 1:
+            if short_response:
+                return io.BytesIO(first)
+            raise IncompleteRead(first, 2)
+        return io.BytesIO(_PAYLOAD)
+
+    monkeypatch.setattr(opener, "open", open_response)
+    destination = tmp_path / "data" / _SOURCE.filename
+
+    assert zenodo.download_missing_file(_SOURCE, destination)
+    assert destination.read_bytes() == _PAYLOAD
+    assert len(requests) == 2
+    assert all(request.get_header("Range") is None for request in requests)
+    assert list(destination.parent.iterdir()) == [destination]
 
 
 def _range_response(body, status, content_range=None):
@@ -122,6 +148,7 @@ def test_large_download_handles_unexpected_range_responses(tmp_path, monkeypatch
 )
 def test_download_failure_keeps_no_partial_files(tmp_path, monkeypatch, payload, message):
     _stub_zenodo(monkeypatch, payload)
+    monkeypatch.setattr(zenodo.time, "sleep", lambda _delay: None)
     destination = tmp_path / "data" / _SOURCE.filename
 
     with pytest.raises(DataProcessingError, match=message):

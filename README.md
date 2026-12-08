@@ -665,6 +665,7 @@ annual downloads by Concept DOI.
 | --- | --- | --- | --- |
 | SMAPL3_LowRes | 2016–2020 | [24788635](https://doi.org/10.5281/zenodo.24788635) | [1.0.1](https://doi.org/10.5281/zenodo.24977212) |
 | GPCPv3.2_LowRes | 1983–2023 | [24824610](https://doi.org/10.5281/zenodo.24824610) | [1.0.1](https://doi.org/10.5281/zenodo.24977213) |
+| MSWEP_V280_LowRes (Precipitation) | 1979–2020 (monthly) | [24987270](https://doi.org/10.5281/zenodo.24987270) | [1.0.0](https://doi.org/10.5281/zenodo.24987271) |
 | GCOS_LowRes | June 1995–December 2023 | [24980592](https://doi.org/10.5281/zenodo.24980592) | [1.0.0](https://doi.org/10.5281/zenodo.24980593) |
 | GCOS_MidRes | June 1995–December 2023 (daily with gaps) | [24983379](https://doi.org/10.5281/zenodo.24983379) | [1.0.0](https://doi.org/10.5281/zenodo.24983380) |
 | GLDAS-2.2_MidRes (Ground_Heat) | February 2003–June 2025 | [24984285](https://doi.org/10.5281/zenodo.24984285) | [1.0.0](https://doi.org/10.5281/zenodo.24984286) |
@@ -684,6 +685,10 @@ annual downloads by Concept DOI.
 The FireCCI v5.1 burned area files include the source provider's corrected
 October–December 2019 fields. Cite the [CEDA source data](https://doi.org/10.5285/3628cb2fdba443588155e15dee8e5352)
 and retain the [ESA Fire CCI terms and acknowledgments](https://artefacts.ceda.ac.uk/licences/specific_licences/esacci_fire_terms_and_conditions.pdf).
+
+MSWEP v2.8 stores monthly mean daily precipitation rates. January 1979
+covers January 2–31. The source [CC BY-NC 4.0 licence](https://creativecommons.org/licenses/by-nc/4.0/)
+applies to the published files.
 
 Keep the annual layout overrides shown above when selecting SMAPL3 or GPCP.
 Use these overrides when selecting an annual IMERG, SMAP L4 snow-depth or
@@ -836,16 +841,24 @@ against the selected version before evaluation.
 
 | Dataset | Whole-period coverage | Concept DOI | First version with a manifest |
 | --- | --- | --- | --- |
+| AH4GUC_LowRes | 2010 monthly climatology | [24805700](https://doi.org/10.5281/zenodo.24805700) | [1.0.1](https://doi.org/10.5281/zenodo.24987470) |
 | CERES_EBAF_Ed4.2_LowRes | March 2000–May 2024 | [24829496](https://doi.org/10.5281/zenodo.24829496) | [1.0.1](https://doi.org/10.5281/zenodo.24978846) |
 | CLASS_LowRes | 2003–2009 | [24985347](https://doi.org/10.5281/zenodo.24985347) | [1.0.0](https://doi.org/10.5281/zenodo.24985348) |
 | CRU4.02_LowRes | 1980–2017 | [24979798](https://doi.org/10.5281/zenodo.24979798) | [1.0.0](https://doi.org/10.5281/zenodo.24979799) |
 | CRU_TS_4.08_LowRes | 1901–2023 | [24979804](https://doi.org/10.5281/zenodo.24979804) | [1.0.0](https://doi.org/10.5281/zenodo.24979805) |
 | ESACCI-BIOMASS-L4_LowRes | 10 epochs during 2007–2022 | [24980141](https://doi.org/10.5281/zenodo.24980141) | [1.0.0](https://doi.org/10.5281/zenodo.24980142) |
+| GCP-CLASSIC-GSWP3_LowRes | 2000–2016 | [24805678](https://doi.org/10.5281/zenodo.24805678) | [1.0.1](https://doi.org/10.5281/zenodo.24987453) |
+| GIEMS-MC_v1.1_LowRes | 1992–2020 | [24806923](https://doi.org/10.5281/zenodo.24806923) | [1.0.1](https://doi.org/10.5281/zenodo.24987445) |
 | GGMSEUD_LowRes (Total_Irrigation_Amount) | 1971–2010 (monthly) | [24986419](https://doi.org/10.5281/zenodo.24986419) | [1.0.0](https://doi.org/10.5281/zenodo.24986420) |
+| GLDAS-2.2_LowRes (Ground_Heat) | February 2003–June 2025 | [24829585](https://doi.org/10.5281/zenodo.24829585) | [1.0.1](https://doi.org/10.5281/zenodo.24987471) |
 | HSWUD_v8_MidRes | 1965–2022 | [24826754](https://doi.org/10.5281/zenodo.24826754) | [1.0.1](https://doi.org/10.5281/zenodo.24978847) |
 | GRPI_v1.0_LowRes | 2022 | [24787801](https://doi.org/10.5281/zenodo.24787801) | [1.0.1](https://doi.org/10.5281/zenodo.24978848) |
 | TEMP_Zhang_etal_2022_LowRes | 2003–2020 | [24980526](https://doi.org/10.5281/zenodo.24980526) | [1.0.0](https://doi.org/10.5281/zenodo.24980527) |
 | UpCH4_v0.4_WAD2M_LowRes | 2001–2018 | [24827298](https://doi.org/10.5281/zenodo.24827298) | [1.0.1](https://doi.org/10.5281/zenodo.24978849) |
+
+For AH4GUC, use a separate reference subdirectory for the online archive
+when the local copy uses a calendar-month time axis. The released file uses
+CF days for its 2010 monthly climatology.
 
 CLASS v1.1 provides monthly downward soil heat flux under the
 [CC BY-NC-SA 4.0 licence](https://creativecommons.org/licenses/by-nc-sa/4.0/).

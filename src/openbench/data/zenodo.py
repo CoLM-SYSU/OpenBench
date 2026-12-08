@@ -8,7 +8,7 @@ import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
-from http.client import HTTPException
+from http.client import HTTPException, IncompleteRead
 from pathlib import Path
 from typing import TYPE_CHECKING
 from urllib.error import HTTPError, URLError
@@ -108,18 +108,27 @@ def _download_ranges(url: str, staged: Path, total: int) -> str | None:
 def _download_whole(url: str, staged: Path, expected_size: int) -> str:
     request = Request(url, headers={"User-Agent": _USER_AGENT})
     opener = build_opener(_ZenodoRedirect())
-    digest = hashlib.sha256()
-    size = 0
-    with opener.open(request, timeout=30) as response, staged.open("wb") as stream:
-        while chunk := response.read(min(_CHUNK_SIZE, expected_size - size + 1)):
-            size += len(chunk)
-            if size > expected_size:
-                raise DataProcessingError(f"Zenodo file exceeds its configured size of {expected_size} bytes: {url}")
-            digest.update(chunk)
-            stream.write(chunk)
-    if size != expected_size:
-        raise DataProcessingError(f"Zenodo file size mismatch at {url}: expected {expected_size}, received {size}")
-    return digest.hexdigest()
+    for delay in (0, 1, 2):
+        if delay:
+            time.sleep(delay)
+        digest = hashlib.sha256()
+        size = 0
+        try:
+            with opener.open(request, timeout=30) as response, staged.open("wb") as stream:
+                while chunk := response.read(min(_CHUNK_SIZE, expected_size - size + 1)):
+                    size += len(chunk)
+                    if size > expected_size:
+                        raise DataProcessingError(
+                            f"Zenodo file exceeds its configured size of {expected_size} bytes: {url}"
+                        )
+                    digest.update(chunk)
+                    stream.write(chunk)
+        except IncompleteRead as exc:
+            size += len(exc.partial)
+        else:
+            if size == expected_size:
+                return digest.hexdigest()
+    raise DataProcessingError(f"Zenodo file size mismatch at {url}: expected {expected_size}, received {size}")
 
 
 def download_missing_file(source: ZenodoFile, destination: Path) -> bool:
