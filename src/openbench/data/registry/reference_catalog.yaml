@@ -1268,7 +1268,7 @@ GDHY2019ver_LowRes:
   _provenance:
     data_groupby: profile
     tim_res: profile
-    grid_res: default
+    grid_res: profile
 GEBA:
   name: GEBA
   description: Global Energy Balance Archive station data
@@ -1944,7 +1944,7 @@ GRADES_LowRes:
       prefix: runoff_
   _provenance:
     data_groupby: scan
-    tim_res: default
+    tim_res: profile
     grid_res: scan
 GRADES_MidRes:
   name: GRADES_MidRes
@@ -1967,7 +1967,7 @@ GRADES_MidRes:
       prefix: runoff_
   _provenance:
     data_groupby: scan
-    tim_res: default
+    tim_res: profile
     grid_res: scan
 GRAiCE_LowRes:
   name: GRAiCE_LowRes
