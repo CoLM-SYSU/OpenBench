@@ -674,6 +674,7 @@ annual downloads by Concept DOI.
 | MSWX_0p25_LowRes (Surface_Downward_SW_Radiation) | 1979–2020 (monthly) | [24987754](https://doi.org/10.5281/zenodo.24987754) | [1.0.0](https://doi.org/10.5281/zenodo.24987755) |
 | MSWX_0p25_LowRes (Diurnal_Max_Temperature) | 1979–2020 (monthly) | [24988194](https://doi.org/10.5281/zenodo.24988194) | [1.0.0](https://doi.org/10.5281/zenodo.24988195) |
 | MSWX_0p25_LowRes (Diurnal_Min_Temperature) | 1979–2020 (monthly) | [24988420](https://doi.org/10.5281/zenodo.24988420) | [1.0.0](https://doi.org/10.5281/zenodo.24988421) |
+| MSWX_0p25_LowRes (Surface_Air_Temperature) | 1979–2020 (monthly) | [24988648](https://doi.org/10.5281/zenodo.24988648) | [1.0.0](https://doi.org/10.5281/zenodo.24988649) |
 | MSWEP_V280_LowRes (Precipitation) | 1979–2020 (monthly) | [24987270](https://doi.org/10.5281/zenodo.24987270) | [1.0.0](https://doi.org/10.5281/zenodo.24987271) |
 | GCOS_LowRes | June 1995–December 2023 | [24980592](https://doi.org/10.5281/zenodo.24980592) | [1.0.0](https://doi.org/10.5281/zenodo.24980593) |
 | GCOS_MidRes | June 1995–December 2023 (daily with gaps) | [24983379](https://doi.org/10.5281/zenodo.24983379) | [1.0.0](https://doi.org/10.5281/zenodo.24983380) |
@@ -681,6 +682,7 @@ annual downloads by Concept DOI.
 | globsnow_v3_MidRes | January 1979–May 2018 (seasonal daily retrievals) | [24985374](https://doi.org/10.5281/zenodo.24985374) | [1.0.0](https://doi.org/10.5281/zenodo.24985375) |
 | ESACCI-L4_FIRE-BA-MODIS_LowRes (Burned_Area) | 2001–2020 (monthly) | [24987227](https://doi.org/10.5281/zenodo.24987227) | [1.0.0](https://doi.org/10.5281/zenodo.24987228) |
 | GLEAM_v4.2a_LowRes (Evapotranspiration) | 1980–2023 | [24981476](https://doi.org/10.5281/zenodo.24981476) | [1.0.0](https://doi.org/10.5281/zenodo.24981477) |
+| ET_Xu_etal_2025_0p25_MidRes (Evapotranspiration) | 1950–2024 (daily) | [24986433](https://doi.org/10.5281/zenodo.24986433) | [1.0.0](https://doi.org/10.5281/zenodo.24986434) |
 | ET_Xu_etal_2025_LowRes | 1950–2024 (monthly) | [24985563](https://doi.org/10.5281/zenodo.24985563) | [1.0.0](https://doi.org/10.5281/zenodo.24985564) |
 | GIMMS_LAI4g_LowRes | 1982–2020 | [24827138](https://doi.org/10.5281/zenodo.24827138) | [1.0.1](https://doi.org/10.5281/zenodo.24977217) |
 | GDHY2019ver_LowRes (Crop_Yield_Corn) | 1981–2016 | [24986305](https://doi.org/10.5281/zenodo.24986305) | [1.0.0](https://doi.org/10.5281/zenodo.24986306) |
@@ -708,6 +710,11 @@ respective daily extrema within each month. Their NetCDF files retain the
 For these MSWX releases, set
 `manifest_dataset: MSWX_0p25_LowRes` alongside the selected variable's Concept
 DOI when using the `MSWX_LowRes` alias.
+
+The daily Xu AutoML archive uses `ET_Xu_etal_2025_0p25_MidRes`. For the
+`ET_Xu_etal_2025_MidRes` alias, set
+`manifest_dataset: ET_Xu_etal_2025_0p25_MidRes` next to the daily archive's
+Concept DOI. Both names use the default annual layout.
 
 Keep the annual layout overrides shown above when selecting SMAPL3 or GPCP.
 Use these overrides when selecting an annual IMERG, SMAP L4 snow-depth or
