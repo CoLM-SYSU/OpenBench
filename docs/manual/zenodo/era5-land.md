@@ -88,6 +88,32 @@ Its `zenodo_references` section records the exact version DOI and its annual
 file checksums. `openbench run --resume` uses the saved version for the same
 project and selected bindings.
 
+### MidRes daily references
+
+These ERA5-Land MidRes series use daily 0.25° NetCDF files.
+
+| Evaluation variable | Years in 1.0.1 | Concept DOI | First version with a manifest |
+| --- | --- | --- | --- |
+| Diurnal_Max_Temperature | 1950–2022 | [24848360](https://doi.org/10.5281/zenodo.24848360) | [1.0.1](https://doi.org/10.5281/zenodo.24975042) |
+| Diurnal_Min_Temperature | 1950–2022 | [24842719](https://doi.org/10.5281/zenodo.24842719) | [1.0.1](https://doi.org/10.5281/zenodo.24975041) |
+| Evapotranspiration | 1970–2022 | [24842575](https://doi.org/10.5281/zenodo.24842575) | [1.0.1](https://doi.org/10.5281/zenodo.24975040) |
+| Latent_Heat | 1970–2022 | [24875724](https://doi.org/10.5281/zenodo.24875724) | [1.0.1](https://doi.org/10.5281/zenodo.24975046) |
+| Precipitation | 1950–2022 | [24841596](https://doi.org/10.5281/zenodo.24841596) | [1.0.1](https://doi.org/10.5281/zenodo.24975045) |
+| Sensible_Heat | 1970–2020 | [24842585](https://doi.org/10.5281/zenodo.24842585) | [1.0.1](https://doi.org/10.5281/zenodo.24975074) |
+| Soil_Moisture_Lev2 | 1950–2022 | [24848722](https://doi.org/10.5281/zenodo.24848722) | [1.0.1](https://doi.org/10.5281/zenodo.24975077) |
+| Surface_Air_Temperature | 1950–2022 | [24842692](https://doi.org/10.5281/zenodo.24842692) | [1.0.1](https://doi.org/10.5281/zenodo.24975082) |
+| Surface_Albedo | 1979–2020 | [24841786](https://doi.org/10.5281/zenodo.24841786) | [1.0.1](https://doi.org/10.5281/zenodo.24975073) |
+| Surface_Downward_LW_Radiation | 1950–2022 | [24851891](https://doi.org/10.5281/zenodo.24851891) | [1.0.1](https://doi.org/10.5281/zenodo.24975081) |
+| Surface_Downward_SW_Radiation | 1950–2022 | [24842573](https://doi.org/10.5281/zenodo.24842573) | [1.0.1](https://doi.org/10.5281/zenodo.24975095) |
+| Surface_Net_LW_Radiation | 1970–2020 | [24872836](https://doi.org/10.5281/zenodo.24872836) | [1.0.1](https://doi.org/10.5281/zenodo.24975092) |
+| Surface_Net_SW_Radiation | 1970–2020 | [24842149](https://doi.org/10.5281/zenodo.24842149) | [1.0.1](https://doi.org/10.5281/zenodo.24975089) |
+| Surface_Pressure | 1950–2022 | [24848578](https://doi.org/10.5281/zenodo.24848578) | [1.0.1](https://doi.org/10.5281/zenodo.24975094) |
+| Surface_Soil_Moisture | 1950–2022 | [24852488](https://doi.org/10.5281/zenodo.24852488) | [1.0.1](https://doi.org/10.5281/zenodo.24975093) |
+| Surface_Specific_Humidity | 1950–2022 | [24855479](https://doi.org/10.5281/zenodo.24855479) | [1.0.1](https://doi.org/10.5281/zenodo.24975099) |
+| Surface_Wind_Speed_U10 | 1950–2022 | [24852516](https://doi.org/10.5281/zenodo.24852516) | [1.0.1](https://doi.org/10.5281/zenodo.24975100) |
+| Surface_Wind_Speed_V10 | 1950–2022 | [24854246](https://doi.org/10.5281/zenodo.24854246) | [1.0.1](https://doi.org/10.5281/zenodo.24975101) |
+| Total_Runoff | 1950–2022 | [24871715](https://doi.org/10.5281/zenodo.24871715) | [1.0.1](https://doi.org/10.5281/zenodo.24975102) |
+
 ### Publish an annual update
 
 1. Create a new version of the existing Zenodo record. Keep the existing files
