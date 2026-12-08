@@ -16,6 +16,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from openbench.config.loader import ConfigError, _validate_zenodo_years  # noqa: E402
 from openbench.util.names import canonical_variable_name  # noqa: E402
 
+_RECORD_BYTES = 50_000_000_000
+_RECORD_FILES = 100
+
 
 def _read_annual_yaml(path: Path) -> tuple[int | None, dict]:
     raw = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -70,12 +73,47 @@ def _shared_variable_years(assignments: list[str]) -> dict:
     return variables
 
 
+def _manifest_json(manifest: dict | list[dict]) -> str:
+    return json.dumps(manifest, indent=2, sort_keys=True) + "\n"
+
+
+def _split_manifest(manifest: dict) -> list[dict]:
+    years = manifest["years"]
+    if max(years) - min(years) + 1 != len(years):
+        raise ConfigError("A split release requires consecutive years")
+
+    def fits(files: dict, data_bytes: int) -> bool:
+        manifest_bytes = len(_manifest_json({**manifest, "years": files}).encode())
+        return len(files) < _RECORD_FILES and data_bytes + manifest_bytes <= _RECORD_BYTES
+
+    records = []
+    files = {}
+    data_bytes = 0
+    for year, entry in sorted(years.items()):
+        size = entry["size"]
+        if not fits({year: entry}, size):
+            raise ConfigError(f"Year {year} and its manifest exceed the default Zenodo record capacity")
+        if files and not fits({**files, year: entry}, data_bytes + size):
+            records.append({**manifest, "years": files})
+            files = {}
+            data_bytes = 0
+        files[year] = entry
+        data_bytes += size
+    records.append({**manifest, "years": files})
+    return records
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dataset", help="Resolved OpenBench dataset name")
     parser.add_argument("variable", nargs="?", help="OpenBench evaluation variable name")
     parser.add_argument("--from-yaml", type=Path, help="Existing annual pinned manifest")
     parser.add_argument("--year", action="append", default=[], metavar="YEAR=PATH", help="Set or replace a year")
+    parser.add_argument(
+        "--split",
+        action="store_true",
+        help="Print a JSON list of single-variable manifests within the default Zenodo record limits",
+    )
     parser.add_argument(
         "--variable-yaml",
         action="append",
@@ -88,18 +126,21 @@ def main() -> None:
     manifest = {"dataset": args.dataset}
     try:
         if args.variable_yaml:
-            if args.variable or args.from_yaml or args.year:
-                parser.error("--variable-yaml cannot be used with a positional variable, --from-yaml, or --year")
+            if args.variable or args.from_yaml or args.year or args.split:
+                parser.error(
+                    "--variable-yaml cannot be used with a positional variable, --from-yaml, --year, or --split"
+                )
             manifest["variables"] = _shared_variable_years(args.variable_yaml)
         else:
             if not args.variable:
                 parser.error("supply a positional variable or --variable-yaml")
             manifest["variable"] = canonical_variable_name(args.variable)
             manifest["years"] = _single_variable_years(args.from_yaml, args.year)
+        output = _split_manifest(manifest) if args.split else manifest
     except (OSError, ValueError, ConfigError, yaml.YAMLError) as exc:
         parser.error(str(exc))
 
-    print(json.dumps(manifest, indent=2, sort_keys=True))
+    print(_manifest_json(output), end="")
 
 
 if __name__ == "__main__":

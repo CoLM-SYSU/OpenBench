@@ -779,6 +779,17 @@ filenames. Each new run follows the latest published version of every record,
 downloads only the input files it needs, and verifies the file checksums.
 Resume uses the versions saved for all records in the run manifest.
 
+To split verified annual files before uploading, run the manifest builder
+with `--split`. It prints a JSON list in chronological order. Each entry
+has the dataset, variable, and years for one record. Save each entry as
+`openbench-manifest.json` and upload it alongside the listed files. The
+builder includes the manifest in Zenodo's default 50 GB and 100-file limits.
+
+```bash
+python scripts/build_zenodo_manifest.py DATASET VARIABLE \
+  --from-yaml verified-annual.yaml --split > zenodo-parts.json
+```
+
 When one Zenodo record contains several variables, assign its Concept DOI to
 each matching variable under the dataset's `reference.zenodo` entry. The
 record's OpenBench manifest contains one annual file list for each variable.
