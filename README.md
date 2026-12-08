@@ -672,6 +672,7 @@ annual downloads by Concept DOI.
 | GPCPv3.2_LowRes | 1983–2023 | [24824610](https://doi.org/10.5281/zenodo.24824610) | [1.0.1](https://doi.org/10.5281/zenodo.24977213) |
 | MSWX_0p25_LowRes (Surface_Downward_LW_Radiation) | 1979–2020 (monthly) | [24987524](https://doi.org/10.5281/zenodo.24987524) | [1.0.0](https://doi.org/10.5281/zenodo.24987525) |
 | MSWX_0p25_LowRes (Surface_Downward_SW_Radiation) | 1979–2020 (monthly) | [24987754](https://doi.org/10.5281/zenodo.24987754) | [1.0.0](https://doi.org/10.5281/zenodo.24987755) |
+| MSWX_0p25_LowRes (Diurnal_Max_Temperature) | 1979–2020 (monthly) | [24988194](https://doi.org/10.5281/zenodo.24988194) | [1.0.0](https://doi.org/10.5281/zenodo.24988195) |
 | MSWEP_V280_LowRes (Precipitation) | 1979–2020 (monthly) | [24987270](https://doi.org/10.5281/zenodo.24987270) | [1.0.0](https://doi.org/10.5281/zenodo.24987271) |
 | GCOS_LowRes | June 1995–December 2023 | [24980592](https://doi.org/10.5281/zenodo.24980592) | [1.0.0](https://doi.org/10.5281/zenodo.24980593) |
 | GCOS_MidRes | June 1995–December 2023 (daily with gaps) | [24983379](https://doi.org/10.5281/zenodo.24983379) | [1.0.0](https://doi.org/10.5281/zenodo.24983380) |
@@ -700,9 +701,11 @@ applies to the published files.
 
 The MSWX monthly downward longwave and shortwave radiation records both
 include the partial day on January 31, 1979, with source observations through
-12:00 UTC. When selecting the `MSWX_LowRes` alias, use
-`manifest_dataset: MSWX_0p25_LowRes` with the Concept DOI for the selected
-radiation variable.
+12:00 UTC. The monthly maximum-temperature archive averages the daily maxima
+within each month. Its NetCDF files retain `cell_methods = "time: maximum"`
+from the daily input. For these MSWX releases, set
+`manifest_dataset: MSWX_0p25_LowRes` alongside the selected variable's Concept
+DOI when using the `MSWX_LowRes` alias.
 
 Keep the annual layout overrides shown above when selecting SMAPL3 or GPCP.
 Use these overrides when selecting an annual IMERG, SMAP L4 snow-depth or
