@@ -1527,6 +1527,8 @@ GPCPv3.2:
     Precipitation:
       varname: sat_gauge_precip
       varunit: mm day-1
+      prefix: GPCPMON_L3_
+      suffix: _V3.2
 GRAiCE:
   description: GRAiCE reference dataset (LowRes)
   category: Water

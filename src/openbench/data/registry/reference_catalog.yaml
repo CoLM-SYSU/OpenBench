@@ -1919,7 +1919,7 @@ GPCPv3.2_LowRes:
       varunit: mm day-1
       sub_dir: Water/Precipitation/GPCPv3.2
       prefix: GPCPMON_L3_
-      suffix: 01_V3.2
+      suffix: _V3.2
   _provenance:
     data_groupby: profile
     tim_res: profile

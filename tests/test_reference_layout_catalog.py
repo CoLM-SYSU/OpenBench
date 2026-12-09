@@ -284,6 +284,20 @@ def test_mod10cm_catalog_converts_snow_cover_percentage_to_fraction(tmp_path):
     assert UnitProcessing.convert_unit(25.0, unit) == (0.25, "unitless")
 
 
+def test_gpcp_keeps_all_twelve_months_and_scans_the_same_layout(tmp_path):
+    from openbench.data.file_lookup import year_file_paths
+
+    registry = registry_manager.RegistryManager(user_dir=tmp_path / "registry")
+    mapping = registry.get_reference("GPCPv3.2_LowRes").variables["Precipitation"]
+    profile = _catalog("reference_profiles.yaml")["GPCPv3.2"]["variables"]["Precipitation"]
+    assert (profile["prefix"], profile["suffix"]) == (mapping.prefix, mapping.suffix)
+    filenames = [f"GPCPMON_L3_2000{month:02d}_V3.2.nc" for month in range(1, 13)]
+    for filename in [*filenames, "GPCPMON_L3_200101_V3.2.nc", "GPCPMON_L3_200002_V3.3.nc"]:
+        (tmp_path / filename).touch()
+    found = year_file_paths(str(tmp_path), mapping.prefix, 2000, mapping.suffix)
+    assert sorted(Path(path).name for path in found) == filenames
+
+
 def test_swamps_advertises_daily_coverage_only_for_daily_records(tmp_path):
     registry = registry_manager.RegistryManager(user_dir=tmp_path)
     monthly = registry.get_reference("SWAMPS_v3.2_LowRes")
@@ -343,11 +357,12 @@ def test_cru_precipitation_uses_processed_daily_rate(tmp_path):
 
 
 def test_era5land_lowres_wind_uses_half_degree_monthly_product(tmp_path):
-    from openbench.data.registry.schema import reference_years
+    from openbench.data.registry.schema import reference_grid_res, reference_years
 
     ref = registry_manager.RegistryManager(user_dir=tmp_path / "user").get_reference("ERA5LAND_LowRes")
     mapping = ref.variables["Surface_Wind_Speed"]
-    assert ref.grid_res == 0.5
+    assert ref.grid_res == 0.25
+    assert reference_grid_res(ref, mapping) == 0.5
     assert mapping.sub_dir == "Meteo/Surface_Wind_Speed/ERA5LAND"
     assert mapping.prefix == "ERA5LAND_"
     assert mapping.suffix == "_ws_monmean_0p5"
