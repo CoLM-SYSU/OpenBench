@@ -6,6 +6,7 @@ import json
 import logging
 import os
 import re
+from calendar import monthrange
 from dataclasses import replace
 from pathlib import Path
 
@@ -46,15 +47,15 @@ def configured_zenodo_files(cfg: OpenBenchConfig, resolved_ref) -> ZenodoFile | 
 
 
 def _annual_cache_prefix(var_map, options) -> str | None:
-    if not options.get("monthly_files"):
+    if not options.get("annual_cache"):
         return None
     prefix = var_map.prefix or ""
     _, cached = prefix_candidates(prefix, ["_zenodo_"])
     return cached if prefix_candidates(prefix, var_map.prefix_fallback) == [prefix, cached] else None
 
 
-def _local_annual_inputs(directory, var_map, years, cache_prefix, inventory=None):
-    # Keeping the annual file under its own prefix prevents merging it with that year's monthly files.
+def _local_annual_inputs(directory, var_map, years, cache_prefix, grouping, inventory=None):
+    # The separate cache prefix prevents merging an annual download with native files.
     prefix, suffix = var_map.prefix or "", var_map.suffix or ""
     if cache_prefix is None:
         return year_matches(directory, prefix, suffix, years, var_map.prefix_fallback, inventory=inventory)
@@ -72,8 +73,18 @@ def _local_annual_inputs(directory, var_map, years, cache_prefix, inventory=None
         names = {Path(path).name for path in paths}
         if len(paths) == 1 and names & {f"{prefix}{year}{suffix}{ext}" for ext in NC_SUFFIXES}:
             continue
-        pattern = re.compile(rf"{re.escape(prefix)}{year}[-_]?(0[1-9]|1[0-2]){re.escape(suffix)}\.nc4?$", re.IGNORECASE)
-        if len(paths) != 12 or len({m[1] for name in names if (m := pattern.fullmatch(name))}) != 12:
+        if grouping == "day":
+            date_part = r"(\d{2})[-_]?(\d{2})"
+            expected = {
+                (f"{month:02d}", f"{day:02d}")
+                for month in range(1, 13)
+                for day in range(1, monthrange(year, month)[1] + 1)
+            }
+        else:
+            date_part = r"(\d{2})"
+            expected = {(f"{month:02d}",) for month in range(1, 13)}
+        pattern = re.compile(rf"{re.escape(prefix)}{year}[-_]?{date_part}{re.escape(suffix)}\.nc4?$", re.IGNORECASE)
+        if len(paths) != len(expected) or {m.groups() for name in names if (m := pattern.fullmatch(name))} != expected:
             native[year] = []
     return native
 
@@ -95,7 +106,7 @@ def _needs_catalog_download(cfg, ref, registry, options) -> bool:
     prefix, suffix = var_map.prefix or "", var_map.suffix or ""
     grouping = str(ref_ds.data_groupby).strip().lower()
     cache_prefix = _annual_cache_prefix(var_map, options)
-    if options.get("monthly_files") and (cache_prefix is None or grouping not in {"year", "month"}):
+    if options.get("annual_cache") and (cache_prefix is None or grouping not in {"year", "month", "day"}):
         return False
     if grouping == "single":
         return not any(
@@ -106,7 +117,7 @@ def _needs_catalog_download(cfg, ref, registry, options) -> bool:
     if grouping == "year" or cache_prefix is not None:
         # The remote record may already cover years beyond the bundled reference metadata.
         years = required_reference_years(cfg, registry, ref.var_name, ref_ds, replace(var_map, years=cfg.project.years))
-        matches = _local_annual_inputs(directory, var_map, years, cache_prefix)
+        matches = _local_annual_inputs(directory, var_map, years, cache_prefix, grouping)
         return any(not paths for paths in matches.values())
     return False
 
@@ -305,7 +316,7 @@ def reference_download_plan(
     grouping = str(ref_ds.data_groupby).strip().lower()
     options = entry.variables.get(resolved_ref.var_name, {}) if fallback else {}
     cache_prefix = _annual_cache_prefix(var_map, options) if annual and var_map is not None else None
-    grouped_archive = grouping == "month" and cache_prefix is not None
+    grouped_archive = grouping in {"month", "day"} and cache_prefix is not None
     if (
         ref_ds.data_type != "grid"
         or (grouping != expected_grouping and not grouped_archive)
@@ -373,9 +384,9 @@ def reference_download_plan(
     years = required_reference_years(cfg, registry, resolved_ref.var_name, ref_ds, var_map)
     if not years:
         return [], []
-    if options.get("monthly_files") and cache_prefix is None:
+    if options.get("annual_cache") and cache_prefix is None:
         return [], [f"Zenodo annual cache for {name} requires the _zenodo_ prefix fallback"]
-    local = _local_annual_inputs(directory, var_map, years, cache_prefix, inventory=inventory)
+    local = _local_annual_inputs(directory, var_map, years, cache_prefix, grouping, inventory=inventory)
     targets, errors = [], []
     for year, files in local.items():
         cached = cache_prefix is not None and files and Path(files[0]).name.startswith(cache_prefix)

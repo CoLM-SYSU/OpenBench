@@ -432,7 +432,7 @@ GPCPv3.2_LowRes:
   variables:
     Precipitation:
       concept_doi: 10.5281/zenodo.24824610
-      monthly_files: true
+      annual_cache: true
 GRAiCE_LowRes:
   variables:
     Terrestrial_Water_Storage_Change:
@@ -463,7 +463,7 @@ IMERG_v7_LowRes:
   variables:
     Precipitation:
       concept_doi: 10.5281/zenodo.24989852
-      monthly_files: true
+      annual_cache: true
       annual_prefix: IMERG_monthly_0p25_
 Johnson_etal_2022_LowRes:
   variables:
@@ -519,7 +519,7 @@ SMAP_L4_0p25_MidRes:
   variables:
     Baseflow:
       concept_doi: 10.5281/zenodo.24993181
-      monthly_files: true
+      annual_cache: true
 SMAP_L4_LowRes:
   variables:
     Snow_Depth:
@@ -528,7 +528,7 @@ SMAP_L4_MidRes:
   variables:
     Snow_Depth:
       concept_doi: 10.5281/zenodo.24987978
-      monthly_files: true
+      annual_cache: true
 SMAP_L4_Soil_LowRes:
   variables:
     Root_Zone_Soil_Moisture:

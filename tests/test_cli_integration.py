@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import sys
+from datetime import date, timedelta
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
@@ -327,16 +328,17 @@ def test_zenodo_catalog_downloads_missing_year_and_uses_local_files_offline(tmp_
 
 
 @pytest.mark.parametrize(
-    "name,variable,start,concept,record,separator,archive_prefix",
+    "name,variable,start,concept,record,separator,archive_prefix,grouping",
     [
-        ("GPCPv3.2_LowRes", "Precipitation", 2000, 24824610, 24977213, "", "GPCPMON_L3_"),
-        ("SMAP_L4_MidRes", "Snow_Depth", 2016, 24987978, 24987979, "", "SMAP_L4_snow_depth_"),
-        ("IMERG_v7_LowRes", "Precipitation", 2000, 24989852, 24989853, "_", "IMERG_monthly_0p25_"),
+        ("GPCPv3.2_LowRes", "Precipitation", 2000, 24824610, 24977213, "", "GPCPMON_L3_", "Month"),
+        ("SMAP_L4_MidRes", "Snow_Depth", 2016, 24987978, 24987979, "", "SMAP_L4_snow_depth_", "Month"),
+        ("IMERG_v7_LowRes", "Precipitation", 2000, 24989852, 24989853, "_", "IMERG_monthly_0p25_", "Month"),
+        ("SMAP_L4_MidRes", "Snow_Depth", 2016, 24987978, 24987979, "", "SMAP_L4_snow_depth_", "Day"),
     ],
-    ids=["gpcp", "smap", "imerg"],
+    ids=["gpcp", "smap-month-files", "imerg", "smap-day-files"],
 )
 def test_zenodo_catalog_fills_partial_year_without_combining_overlapping_files(
-    tmp_path, monkeypatch, name, variable, start, concept, record, separator, archive_prefix
+    tmp_path, monkeypatch, name, variable, start, concept, record, separator, archive_prefix, grouping
 ):
     from openbench.config.zenodo import zenodo_run_metadata
     from openbench.data import zenodo, zenodo_latest
@@ -355,14 +357,33 @@ def test_zenodo_catalog_fills_partial_year_without_combining_overlapping_files(
     data["evaluation"]["variables"] = [variable]
     root = tmp_path / "reference"
     data["reference"] = {"data_root": str(root), "zenodo": "auto", variable: name}
+    if grouping != reference.data_groupby:
+        data["reference"]["overrides"] = {name: {"data_groupby": grouping}}
     config.write_text(yaml.safe_dump(data), encoding="utf-8")
     for year in (start, end):
         (tmp_path / "sim" / "CoLM2024" / f"{year}.nc").touch()
     directory = root / mapping.sub_dir
     directory.mkdir(parents=True)
-    monthly = [directory / f"{prefix}{start}{separator}{month:02d}{suffix}.nc" for month in range(1, 13)]
-    partial = directory / f"{prefix}{end}{separator}01{suffix}.nc"
-    for path in [*monthly, partial]:
+    def native_path(year, stamp):
+        return directory / f"{prefix}{year}{separator}{stamp}{suffix}.nc"
+
+    def native_year(year):
+        first = date(year, 1, 1)
+        if grouping == "Day":
+            return [
+                native_path(year, (first + timedelta(days=offset)).strftime("%m%d"))
+                for offset in range((date(year + 1, 1, 1) - first).days)
+            ]
+        return [native_path(year, f"{month:02d}") for month in range(1, 13)]
+
+    complete = native_year(start)
+    incomplete = native_year(end)
+    if grouping == "Day":
+        # Keep the file count correct while omitting a real day in a common year.
+        incomplete[incomplete.index(native_path(end, "0228"))] = native_path(end, "0229")
+    else:
+        incomplete = incomplete[:1]
+    for path in [*complete, *incomplete]:
         path.write_bytes(b"native")
     archive = directory / f"{prefix}zenodo_{end}{suffix}.nc"
     content = b"published year"
@@ -392,10 +413,10 @@ def test_zenodo_catalog_fills_partial_year_without_combining_overlapping_files(
             )
             return sorted(Path(file) for file in files)
 
-        assert selected(start) == monthly
+        assert selected(start) == complete
         assert selected(end) == [archive]
         assert archive.read_bytes() == content
-        assert partial.read_bytes() == b"native"
+        assert all(path.read_bytes() == b"native" for path in incomplete)
         if metadata := zenodo_run_metadata(cfg):
             manifest = tmp_path / "output" / "test-minimal" / "run_manifest.json"
             manifest.parent.mkdir(parents=True, exist_ok=True)

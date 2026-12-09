@@ -148,7 +148,7 @@ class ZenodoConceptOptions(TypedDict, total=False):
     concept_dois: list[str]
     manifest_dataset: str
     grid_res: float
-    monthly_files: bool
+    annual_cache: bool
     annual_prefix: str
 
 

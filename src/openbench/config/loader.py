@@ -1122,7 +1122,7 @@ def _validate_zenodo_concepts(entry, evaluation_lookup: dict[str, str], path: st
     doi_keys = {"concept_doi", "concept_dois"}
     permitted = doi_keys | {"manifest_dataset"}
     if fallback:
-        permitted.update({"grid_res", "monthly_files", "annual_prefix"})
+        permitted.update({"grid_res", "annual_cache", "annual_prefix"})
     for variable, value in variables.items():
         if not isinstance(variable, str) or not variable.strip():
             raise ConfigError(f"{path}.variables keys must be variable names")
@@ -1157,18 +1157,18 @@ def _validate_zenodo_concepts(entry, evaluation_lookup: dict[str, str], path: st
             if type(grid_res) not in (int, float) or not 0 < grid_res <= 180:
                 raise ConfigError(f"{variable_path}.grid_res must be a grid spacing in degrees")
             normalized[variable]["grid_res"] = float(grid_res)
-        if "monthly_files" in value:
-            if type(value["monthly_files"]) is not bool:
-                raise ConfigError(f"{variable_path}.monthly_files must be a boolean")
-            normalized[variable]["monthly_files"] = value["monthly_files"]
+        if "annual_cache" in value:
+            if type(value["annual_cache"]) is not bool:
+                raise ConfigError(f"{variable_path}.annual_cache must be a boolean")
+            normalized[variable]["annual_cache"] = value["annual_cache"]
         if "annual_prefix" in value:
             prefix = value["annual_prefix"]
             if (
-                not normalized[variable].get("monthly_files")
+                not normalized[variable].get("annual_cache")
                 or not isinstance(prefix, str)
                 or re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", prefix) is None
             ):
-                raise ConfigError(f"{variable_path}.annual_prefix requires monthly_files and a plain filename prefix")
+                raise ConfigError(f"{variable_path}.annual_prefix requires annual_cache and a plain filename prefix")
             normalized[variable]["annual_prefix"] = prefix
     canonical = _canonicalize_variable_mapping_keys(normalized, evaluation_lookup, path=f"{path}.variables")
     return ZenodoConcepts(canonical or {}, fallback=fallback)
