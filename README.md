@@ -685,7 +685,7 @@ For releases that ship an OpenBench manifest, configure a
 to use new published versions automatically. These additional records support
 annual downloads by Concept DOI.
 
-| Dataset | Annual coverage | Concept DOI | First version with a manifest |
+| Dataset | Annual coverage | Concept DOI | Version with a manifest |
 | --- | --- | --- | --- |
 | SMAPL3_LowRes | 2016–2020 | [24788635](https://doi.org/10.5281/zenodo.24788635) | [1.0.1](https://doi.org/10.5281/zenodo.24977212) |
 | GPCPv3.2_LowRes | 1983–2023 | [24824610](https://doi.org/10.5281/zenodo.24824610) | [1.0.1](https://doi.org/10.5281/zenodo.24977213) |
@@ -702,7 +702,7 @@ annual downloads by Concept DOI.
 | MSWEP_V280_LowRes (Precipitation) | 1979–2020 (monthly) | [24987270](https://doi.org/10.5281/zenodo.24987270) | [1.0.0](https://doi.org/10.5281/zenodo.24987271) |
 | GCOS_LowRes | June 1995–December 2023 | [24980592](https://doi.org/10.5281/zenodo.24980592) | [1.0.0](https://doi.org/10.5281/zenodo.24980593) |
 | GCOS_MidRes | June 1995–December 2023 (daily with gaps) | [24983379](https://doi.org/10.5281/zenodo.24983379) | [1.0.0](https://doi.org/10.5281/zenodo.24983380) |
-| CLARA_3_LowRes (Net_Radiation) | 1979–2024 (monthly) | [24989112](https://doi.org/10.5281/zenodo.24989112) | [1.0.0](https://doi.org/10.5281/zenodo.24989113) |
+| CLARA_3_LowRes (Net_Radiation) | 1979–2024 (monthly) | [24989112](https://doi.org/10.5281/zenodo.24989112) | [1.0.1](https://doi.org/10.5281/zenodo.24991909) |
 | CLARA_3_LowRes (Surface_Downward_LW_Radiation) | 1979–2024 (monthly) | [24989157](https://doi.org/10.5281/zenodo.24989157) | [1.0.0](https://doi.org/10.5281/zenodo.24989158) |
 | CLARA_3_LowRes (Surface_Net_LW_Radiation) | 1979–2024 (monthly) | [24989296](https://doi.org/10.5281/zenodo.24989296) | [1.0.0](https://doi.org/10.5281/zenodo.24989297) |
 | CLARA_3_LowRes (Surface_Net_SW_Radiation) | 1979–2024 (monthly) | [24989401](https://doi.org/10.5281/zenodo.24989401) | [1.0.0](https://doi.org/10.5281/zenodo.24989402) |
