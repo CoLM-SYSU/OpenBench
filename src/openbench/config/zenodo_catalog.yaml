@@ -440,6 +440,16 @@ HOMTS_LowRes:
   variables:
     Surface_Soil_Temperature:
       concept_doi: 10.5281/zenodo.24989846
+HSWUD_v8_MidRes:
+  variables:
+    Domestic_Water_Withdrawal:
+      concept_doi: 10.5281/zenodo.24826754
+    Irrigation_Water_Withdrawal:
+      concept_doi: 10.5281/zenodo.24826754
+    Manufacturing_Water_Withdrawal:
+      concept_doi: 10.5281/zenodo.24826754
+    Thermoelectric_Water_Withdrawal:
+      concept_doi: 10.5281/zenodo.24826754
 Johnson_etal_2022_LowRes:
   variables:
     Lake_Methane_Emission:
