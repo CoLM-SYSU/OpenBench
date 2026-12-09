@@ -1,12 +1,12 @@
 import io
 import json
 from unittest.mock import Mock
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request
 
 import pytest
 
-from openbench.data import zenodo_latest
+from openbench.data import zenodo, zenodo_latest
 from openbench.util.exceptions import DataProcessingError
 
 CONCEPT_DOI = "10.5281/zenodo.24829172"
@@ -63,6 +63,25 @@ def test_resolves_public_concept_to_pinned_file_manifest(zenodo_service):
     requests = [call.args[0] for call in opener.open.call_args_list]
     assert [request.full_url for request in requests] == [DOI_URL, RECORD_URL, MANIFEST_URL]
     assert all(not request.has_header("Authorization") for request in requests)
+
+
+@pytest.mark.parametrize("limited_url", [DOI_URL, MANIFEST_URL])
+def test_waits_when_zenodo_limits_manifest_lookup(zenodo_service, monkeypatch, limited_url):
+    _, manifest, opener = zenodo_service
+    open_url = opener.open.side_effect
+    waits = []
+    monkeypatch.setattr(zenodo.time, "sleep", waits.append)
+
+    def open_then_retry(request, *, timeout):
+        if request.full_url == limited_url and not waits:
+            raise HTTPError(limited_url, 429, "Too many requests", {"Retry-After": "11"}, None)
+        return open_url(request, timeout=timeout)
+
+    opener.open.side_effect = open_then_retry
+
+    assert zenodo_latest.resolve_zenodo_manifest(CONCEPT_DOI) == (RECORD_ID, manifest)
+    assert waits == [11]
+    assert opener.open.call_count == 4
 
 
 @pytest.mark.parametrize("bad_size", [False, True])

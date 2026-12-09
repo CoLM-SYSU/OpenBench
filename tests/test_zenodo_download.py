@@ -85,6 +85,42 @@ def _range_response(body, status, content_range=None):
     return response
 
 
+@pytest.mark.parametrize(
+    ("headers", "delay", "ranged"),
+    [
+        ({"Retry-After": "8"}, 8, True),
+        ({"Retry-After": "Thu, 01 Jan 1970 00:00:36 GMT"}, 6, False),
+        ({"X-RateLimit-Reset": "45"}, 15, True),
+        ({"Retry-After": "0", "X-RateLimit-Reset": "45"}, 15, False),
+        ({"Retry-After": "invalid", "X-RateLimit-Reset": "29"}, 60, False),
+    ],
+)
+def test_download_respects_zenodo_rate_limit(tmp_path, monkeypatch, headers, delay, ranged):
+    if ranged:
+        monkeypatch.setattr(zenodo, "_RANGE_THRESHOLD", 4)
+    opener = _stub_zenodo(monkeypatch)
+    requests, waits = [], []
+    monkeypatch.setattr(zenodo.time, "time", lambda: 30)
+    monkeypatch.setattr(zenodo.time, "sleep", waits.append)
+
+    def open_response(request, *, timeout):
+        request_range = request.get_header("Range")
+        requests.append(request_range)
+        if len(requests) == 1:
+            raise HTTPError(request.full_url, 429, "Too many requests", headers, None)
+        if ranged:
+            return _range_response(_PAYLOAD, 206, f"bytes 0-{len(_PAYLOAD) - 1}/{len(_PAYLOAD)}")
+        return io.BytesIO(_PAYLOAD)
+
+    monkeypatch.setattr(opener, "open", open_response)
+    destination = tmp_path / _SOURCE.filename
+
+    assert zenodo.download_missing_file(_SOURCE, destination)
+    assert destination.read_bytes() == _PAYLOAD
+    assert waits == [delay]
+    assert requests == [f"bytes=0-{len(_PAYLOAD) - 1}" if ranged else None] * 2
+
+
 def test_large_download_retries_a_truncated_range(tmp_path, monkeypatch):
     monkeypatch.setattr(zenodo, "_RANGE_THRESHOLD", 4)
     monkeypatch.setattr(zenodo, "_RANGE_SIZE", 4)
@@ -144,6 +180,7 @@ def test_large_download_handles_unexpected_range_responses(tmp_path, monkeypatch
         (_PAYLOAD + b"+", "exceeds its configured size"),
         (b"x" * len(_PAYLOAD), "SHA-256 mismatch"),
         (HTTPError("https://zenodo.org", 403, "Forbidden", {}, None), "HTTP Error 403"),
+        (HTTPError("https://zenodo.org", 429, "Too many requests", {}, None), "HTTP Error 429"),
     ],
 )
 def test_download_failure_keeps_no_partial_files(tmp_path, monkeypatch, payload, message):

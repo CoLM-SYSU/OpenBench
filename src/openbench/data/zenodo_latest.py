@@ -10,7 +10,7 @@ from urllib.error import URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, OpenerDirector, Request, build_opener
 
-from openbench.data.zenodo import _USER_AGENT
+from openbench.data.zenodo import _USER_AGENT, _open_rate_limited
 from openbench.util.exceptions import DataProcessingError
 
 if TYPE_CHECKING:
@@ -43,7 +43,7 @@ class _ZenodoVersionRedirect(HTTPRedirectHandler):
 def _resolve_record_id(opener: OpenerDirector, concept_doi: str) -> int:
     request = Request(f"https://doi.org/{concept_doi}", headers={"User-Agent": _USER_AGENT})
     try:
-        with opener.open(request, timeout=_TIMEOUT) as response:
+        with _open_rate_limited(opener, request, timeout=_TIMEOUT) as response:
             destination = urlsplit(response.geturl())
     except (OSError, HTTPException, ValueError) as exc:
         raise DataProcessingError(f"Could not resolve Zenodo Concept DOI {concept_doi}", original_error=exc) from exc
@@ -57,7 +57,7 @@ def _resolve_record_id(opener: OpenerDirector, concept_doi: str) -> int:
 def _read_json(opener: OpenerDirector, url: str, limit: int, label: str, *, expected_size: int | None = None) -> dict:
     request = Request(url, headers={"User-Agent": _USER_AGENT, "Accept": "application/json"})
     try:
-        with opener.open(request, timeout=_TIMEOUT) as response:
+        with _open_rate_limited(opener, request, timeout=_TIMEOUT) as response:
             content = response.read(limit + 1)
         if len(content) > limit:
             raise DataProcessingError(f"{label} exceeds the limit of {limit} bytes")
