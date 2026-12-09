@@ -319,16 +319,31 @@ def test_lgs_reco_catalog_distinguishes_the_two_observed_longitude_grids(tmp_pat
 
 
 @pytest.mark.parametrize("name", ["CARE_LowRes", "CARE_MidRes"])
-def test_care_reference_selects_all_twelve_hourly_month_files(name, tmp_path):
-    from openbench.data.file_lookup import year_file_paths
+def test_care_reference_accepts_monthly_files_and_annual_cache(name, tmp_path):
+    from openbench.config.zenodo import _annual_cache_prefix, _local_annual_inputs
+    from openbench.data.file_lookup import select_data_files
 
     reference = registry_manager.RegistryManager(user_dir=tmp_path).get_reference(name)
     binding = reference.variables["Surface_Downward_LW_Radiation"]
-    for month in range(1, 13):
-        (tmp_path / f"CARE_LWDR_2000{month:02d}.nc").touch()
-    found = year_file_paths(str(tmp_path), binding.prefix, 2000, binding.suffix or "")
-    assert [Path(p).name for p in found] == [f"CARE_LWDR_2000{m:02d}.nc" for m in range(1, 13)]
     assert (reference.grid_res, reference.tim_res, reference.data_groupby) == (0.25, "Hour", "Month")
+    native = [tmp_path / f"CARE_LWDR_2000{month:02d}.nc" for month in range(1, 13)]
+    for path in native:
+        path.touch()
+    cache_prefix = _annual_cache_prefix(binding, {"annual_cache": True})
+    assert cache_prefix == "CARE_LWDR_zenodo_"
+    assert _local_annual_inputs(str(tmp_path), binding, [2000], cache_prefix, "month") == {
+        2000: [str(path) for path in native],
+    }
+    native[-1].unlink()
+    assert _local_annual_inputs(str(tmp_path), binding, [2000], cache_prefix, "month") == {2000: []}
+
+    archive = tmp_path / "CARE_LWDR_zenodo_2000.nc"
+    archive.touch()
+    selected, computed = select_data_files(
+        str(tmp_path), binding.prefix, binding.suffix or "", 2000,
+        prefix_fallback=binding.prefix_fallback, candidate_varnames=[binding.varname],
+    )
+    assert selected == [str(archive)] and not computed
 
 
 def test_imerg_reference_finds_all_monthly_files(tmp_path):

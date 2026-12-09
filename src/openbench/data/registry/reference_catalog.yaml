@@ -124,6 +124,7 @@ CARE_LowRes:
       varunit: W m**-2
       sub_dir: Heat/Surface_Downward_LW_Radiation/CARE
       prefix: CARE_LWDR_
+      prefix_fallback: [_zenodo_]
   _provenance:
     data_groupby: scan
     tim_res: nc
@@ -147,6 +148,7 @@ CARE_MidRes:
       varunit: W m**-2
       sub_dir: Heat/Surface_Downward_LW_Radiation/CARE
       prefix: CARE_LWDR_
+      prefix_fallback: [_zenodo_]
   _provenance:
     data_groupby: scan
     tim_res: nc
