@@ -535,6 +535,21 @@ remains available under its original names for existing configurations.
 
 ### Download missing references from Zenodo
 
+Set `reference.zenodo: auto` to use the bundled Concept DOIs for supported
+gridded references. OpenBench checks the configured local reference path first.
+When a file is missing, it follows the Concept DOI to the latest published
+manifest and downloads only the required file or years. A resumed run keeps
+the versions it previously selected. This option uses the standard layouts
+listed in the [bundled catalog](src/openbench/config/zenodo_catalog.yaml).
+Each Zenodo record retains the source license and attribution.
+
+```yaml
+reference:
+  data_root: /path/to/Reference/Grid/LowRes
+  Surface_Soil_Moisture: SMAPL3_LowRes
+  zenodo: auto
+```
+
 For a gridded reference stored as one NetCDF file, opt in for the exact
 registered dataset by adding its public Zenodo record ID, file name, byte count,
 and SHA-256 to the project YAML. This example uses the complete 2016–2020
@@ -679,6 +694,7 @@ annual downloads by Concept DOI.
 | MSWX_0p25_LowRes (Surface_Wind_Speed) | 1979–2020 (monthly) | [24988838](https://doi.org/10.5281/zenodo.24988838) | [1.0.0](https://doi.org/10.5281/zenodo.24988839) |
 | MSWX_LowRes (Precipitation) | 1979–2020 (monthly) | [24988942](https://doi.org/10.5281/zenodo.24988942) | [1.0.0](https://doi.org/10.5281/zenodo.24988943) |
 | MSWX_0p25_MidRes (Precipitation) | 1979–2020 (daily) | [24989268](https://doi.org/10.5281/zenodo.24989268) | [1.0.0](https://doi.org/10.5281/zenodo.24989269) |
+| MSWEP_0p25_MidRes (Precipitation) | 1979–2020 (daily, from January 2 in 1979) | [24990350](https://doi.org/10.5281/zenodo.24990350) | [1.0.0](https://doi.org/10.5281/zenodo.24990351) |
 | MSWEP_V280_LowRes (Precipitation) | 1979–2020 (monthly) | [24987270](https://doi.org/10.5281/zenodo.24987270) | [1.0.0](https://doi.org/10.5281/zenodo.24987271) |
 | GCOS_LowRes | June 1995–December 2023 | [24980592](https://doi.org/10.5281/zenodo.24980592) | [1.0.0](https://doi.org/10.5281/zenodo.24980593) |
 | GCOS_MidRes | June 1995–December 2023 (daily with gaps) | [24983379](https://doi.org/10.5281/zenodo.24983379) | [1.0.0](https://doi.org/10.5281/zenodo.24983380) |

@@ -835,6 +835,11 @@ def _effective_reference_metadata(cfg, resolved_ref, override):
         if "years" not in var_overrides.get(variable_key, {}):
             # Published coverage can extend the catalog's default reference window.
             coverage = version.coverage or (min(version.years), max(version.years))
+            entry = cfg.reference.zenodo.get(resolved_ref.resolved_name)
+            if version.file is None and getattr(entry, "fallback", False):
+                local_years = reference_years(ref_ds, var_map)
+                if local_years:
+                    coverage = min(coverage[0], local_years[0]), max(coverage[1], local_years[1])
             var_map = replace(var_map, years=list(coverage))
     return ref_ds, var_map
 

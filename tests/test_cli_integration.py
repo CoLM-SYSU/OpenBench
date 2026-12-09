@@ -266,6 +266,66 @@ def _write_smap_year(path, year):
         dataset.createVariable("sm_0_5", "f4", ("time",))[:] = 0.2
 
 
+def test_zenodo_catalog_downloads_missing_year_and_uses_local_files_offline(tmp_path, monkeypatch):
+    from openbench.data import zenodo, zenodo_latest
+    from openbench.runner import local
+
+    config = _fixture_with_existing_sim_roots(tmp_path, "minimal.yaml")
+    data = yaml.safe_load(config.read_text(encoding="utf-8"))
+    data["project"].update(years=[1996, 1997], tim_res="Month", output_dir=str(tmp_path / "output"))
+    dataset, variable = "CLARA_3_LowRes", "Net_Radiation"
+    data["evaluation"]["variables"] = [variable]
+    root = tmp_path / "reference"
+    data["reference"] = {"data_root": str(root), "zenodo": "auto", variable: dataset}
+    config.write_text(yaml.safe_dump(data), encoding="utf-8")
+    for year in (1996, 1997):
+        (tmp_path / "sim" / "CoLM2024" / f"{year}.nc").touch()
+    directory = root / "Heat" / "Net_Radiation" / "CLARA_3"
+    directory.mkdir(parents=True)
+    existing = directory / "Rnmm1996.nc"
+    existing.write_bytes(b"existing local reference")
+    missing = directory / "Rnmm1997.nc"
+    remote = b"published reference"
+    lookups, downloads = [], []
+
+    def resolve(concept_doi):
+        lookups.append(concept_doi)
+        return 24991909, {
+            "dataset": dataset,
+            "variable": variable,
+            "years": {
+                str(year): {"filename": f"Rnmm{year}.nc", "size": len(remote), "sha256": sha256(remote).hexdigest()}
+                for year in (1996, 1997)
+            },
+        }
+
+    def fetch(request, *, timeout):
+        downloads.append(request.full_url)
+        return BytesIO(remote)
+
+    def evaluate(*args, **kwargs):
+        assert existing.read_bytes() == b"existing local reference"
+        assert missing.read_bytes() == remote
+        return {"status": "success"}
+
+    monkeypatch.setattr(zenodo_latest, "resolve_zenodo_manifest", resolve)
+    monkeypatch.setattr(zenodo, "build_opener", lambda *_: SimpleNamespace(open=fetch))
+    monkeypatch.setattr(local, "_run_evaluation_impl", evaluate)
+
+    dry_run = runner.invoke(cli, ["run", str(config), "--dry-run"])
+    assert dry_run.exit_code == 0, dry_run.output
+    assert missing.name in dry_run.output and not missing.exists() and not downloads
+    run = runner.invoke(cli, ["run", str(config)])
+    assert run.exit_code == 0, run.output
+    assert lookups == ["10.5281/zenodo.24989112"] * 2
+    assert downloads == ["https://zenodo.org/api/records/24991909/files/Rnmm1997.nc/content"]
+    lookups.clear()
+    downloads.clear()
+    offline = runner.invoke(cli, ["run", str(config)])
+    assert offline.exit_code == 0, offline.output
+    assert not lookups and not downloads
+
+
 @pytest.fixture
 def annual_smap_config(tmp_path):
     config = _fixture_with_existing_sim_roots(tmp_path, "minimal.yaml")

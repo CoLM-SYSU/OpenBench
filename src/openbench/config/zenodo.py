@@ -1,4 +1,4 @@
-"""Resolve explicitly configured Zenodo files to OpenBench reference paths."""
+"""Resolve Zenodo files to OpenBench reference paths."""
 
 from __future__ import annotations
 
@@ -38,6 +38,35 @@ def configured_zenodo_files(cfg: OpenBenchConfig, resolved_ref) -> ZenodoFile | 
     return None if isinstance(configured, ZenodoConcepts) else configured
 
 
+def _needs_catalog_download(cfg, ref, registry) -> bool:
+    ref_ds, var_map, root, directory = effective_reference_layout(cfg, ref)
+    if (
+        ref_ds.data_type != "grid"
+        or var_map is None
+        or var_map.compute
+        or not root
+        or not directory
+        or UNRESOLVED_ENV_RE.search(root)
+        or UNRESOLVED_ENV_RE.search(directory)
+        or (os.path.exists(directory) and not os.path.isdir(directory))
+    ):
+        return False
+    prefix, suffix = var_map.prefix or "", var_map.suffix or ""
+    grouping = str(ref_ds.data_groupby).strip().lower()
+    if grouping == "single":
+        return not any(
+            Path(path).is_file()
+            for candidate in prefix_candidates(prefix, var_map.prefix_fallback)
+            for path in single_file_paths(directory, candidate, suffix)
+        )
+    if grouping == "year":
+        # The remote record may already cover years beyond the bundled reference metadata.
+        years = required_reference_years(cfg, registry, ref.var_name, ref_ds, replace(var_map, years=cfg.project.years))
+        matches = year_matches(directory, prefix, suffix, years, var_map.prefix_fallback)
+        return any(not paths for paths in matches.values())
+    return False
+
+
 def prepare_zenodo(cfg: OpenBenchConfig, *, resolved=None, resume=False, output_only=False) -> OpenBenchConfig:
     """Resolve selected Concept DOIs once and keep the caller's configuration reusable."""
     reference = getattr(cfg, "reference", None)
@@ -64,8 +93,10 @@ def prepare_zenodo(cfg: OpenBenchConfig, *, resolved=None, resume=False, output_
         if not isinstance(saved, dict) or any(not isinstance(group, dict) for group in saved.values()):
             raise DataProcessingError(f"Invalid Zenodo versions in {manifest_path}")
 
+    registry = None
     if resolved is None:
-        resolved = resolve_all_references(cfg, get_registry(), strict=cfg.project.strict_reference)
+        registry = get_registry()
+        resolved = resolve_all_references(cfg, registry, strict=cfg.project.strict_reference)
     versions = {}
     fetched = {}
     for ref in resolved:
@@ -80,6 +111,10 @@ def prepare_zenodo(cfg: OpenBenchConfig, *, resolved=None, resume=False, output_
         previous = saved.get(dataset, {}).get(variable)
         if previous is None and output_only:
             continue
+        if previous is None and entry.fallback:
+            registry = registry or get_registry()
+            if not _needs_catalog_download(cfg, ref, registry):
+                continue
         if previous is not None and (
             not isinstance(previous, dict) or previous.get("manifest_dataset", dataset) != manifest_dataset
         ):
@@ -217,6 +252,8 @@ def reference_download_plan(
     online = version is not None
     if manifest is None or resolved_ref.status != "ok":
         return [], []
+    entry = cfg.reference.zenodo.get(name)
+    fallback = isinstance(entry, ZenodoConcepts) and entry.fallback
 
     ref_ds, var_map, root, directory = layout
     annual = isinstance(manifest, dict)
@@ -270,7 +307,7 @@ def reference_download_plan(
         ]
         if files:
             first, *others = files
-            if online:
+            if online and not fallback:
                 if any(not first.samefile(path) for path in others):
                     return [], [
                         f"Zenodo record {manifest.record_id} requires one file for {name}/{resolved_ref.var_name}"
@@ -291,7 +328,7 @@ def reference_download_plan(
     local = year_matches(directory, prefix, suffix, years, var_map.prefix_fallback, inventory=inventory)
     targets, errors = [], []
     for year, files in local.items():
-        if files and not online:
+        if files and (not online or fallback):
             continue
         source = manifest.get(year)
         if source is None:

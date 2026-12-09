@@ -1,0 +1,467 @@
+# Public releases with manifests verified against the default reference layout.
+AH4GUC_LowRes:
+  variables:
+    Urban_Anthropogenic_Heat_Flux:
+      concept_doi: 10.5281/zenodo.24805700
+CERES_EBAF_Ed4.2_LowRes:
+  variables:
+    Net_Radiation:
+      concept_doi: 10.5281/zenodo.24829496
+    Surface_Downward_LW_Radiation:
+      concept_doi: 10.5281/zenodo.24829496
+    Surface_Downward_SW_Radiation:
+      concept_doi: 10.5281/zenodo.24829496
+    Surface_Net_LW_Radiation:
+      concept_doi: 10.5281/zenodo.24829496
+    Surface_Net_SW_Radiation:
+      concept_doi: 10.5281/zenodo.24829496
+    Surface_Upward_LW_Radiation:
+      concept_doi: 10.5281/zenodo.24829496
+    Surface_Upward_SW_Radiation:
+      concept_doi: 10.5281/zenodo.24829496
+CLARA_3_LowRes:
+  variables:
+    Surface_Downward_LW_Radiation:
+      concept_doi: 10.5281/zenodo.24989157
+    Surface_Net_LW_Radiation:
+      concept_doi: 10.5281/zenodo.24989296
+    Surface_Net_SW_Radiation:
+      concept_doi: 10.5281/zenodo.24989401
+    Surface_Upward_LW_Radiation:
+      concept_doi: 10.5281/zenodo.24989432
+    Surface_Albedo:
+      concept_doi: 10.5281/zenodo.24989674
+    Net_Radiation:
+      concept_doi: 10.5281/zenodo.24989112
+CLASS_LowRes:
+  variables:
+    Ground_Heat:
+      concept_doi: 10.5281/zenodo.24985347
+CRU4.02_LowRes:
+  variables:
+    Surface_Relative_Humidity:
+      concept_doi: 10.5281/zenodo.24979798
+CRU_TS_4.08_LowRes:
+  variables:
+    Cloud_Cover:
+      concept_doi: 10.5281/zenodo.24979804
+    Diurnal_Max_Temperature:
+      concept_doi: 10.5281/zenodo.24979804
+    Diurnal_Min_Temperature:
+      concept_doi: 10.5281/zenodo.24979804
+    Ground_Frost_Frequency:
+      concept_doi: 10.5281/zenodo.24979804
+    Precipitation:
+      concept_doi: 10.5281/zenodo.24979804
+    Surface_Air_Temperature:
+      concept_doi: 10.5281/zenodo.24979804
+ERA5LAND_LowRes:
+  variables:
+    Surface_Wind_Speed:
+      concept_doi: 10.5281/zenodo.24826723
+ERA5LAND_MidRes:
+  variables:
+    Evapotranspiration:
+      concept_doi: 10.5281/zenodo.24842575
+    Diurnal_Min_Temperature:
+      concept_doi: 10.5281/zenodo.24842719
+    Diurnal_Max_Temperature:
+      concept_doi: 10.5281/zenodo.24848360
+    Precipitation:
+      concept_doi: 10.5281/zenodo.24841596
+    Latent_Heat:
+      concept_doi: 10.5281/zenodo.24875724
+    Surface_Albedo:
+      concept_doi: 10.5281/zenodo.24841786
+    Sensible_Heat:
+      concept_doi: 10.5281/zenodo.24842585
+    Soil_Moisture_Lev2:
+      concept_doi: 10.5281/zenodo.24848722
+    Surface_Downward_LW_Radiation:
+      concept_doi: 10.5281/zenodo.24851891
+    Surface_Air_Temperature:
+      concept_doi: 10.5281/zenodo.24842692
+    Surface_Net_SW_Radiation:
+      concept_doi: 10.5281/zenodo.24842149
+    Surface_Net_LW_Radiation:
+      concept_doi: 10.5281/zenodo.24872836
+    Surface_Soil_Moisture:
+      concept_doi: 10.5281/zenodo.24852488
+    Surface_Pressure:
+      concept_doi: 10.5281/zenodo.24848578
+    Surface_Downward_SW_Radiation:
+      concept_doi: 10.5281/zenodo.24842573
+    Surface_Specific_Humidity:
+      concept_doi: 10.5281/zenodo.24855479
+    Surface_Wind_Speed_U10:
+      concept_doi: 10.5281/zenodo.24852516
+    Surface_Wind_Speed_V10:
+      concept_doi: 10.5281/zenodo.24854246
+    Total_Runoff:
+      concept_doi: 10.5281/zenodo.24871715
+    Surface_Upward_LW_Radiation:
+      concept_doi: 10.5281/zenodo.24910132
+    Net_Radiation:
+      concept_doi: 10.5281/zenodo.24910136
+    Surface_Upward_SW_Radiation:
+      concept_doi: 10.5281/zenodo.24910143
+    Surface_Wind_Speed:
+      concept_doi: 10.5281/zenodo.24913911
+ESACCI-BIOMASS-L4_LowRes:
+  variables:
+    Biomass:
+      concept_doi: 10.5281/zenodo.24980141
+ESACCI-L4_FIRE-BA-MODIS_LowRes:
+  variables:
+    Burned_Area:
+      concept_doi: 10.5281/zenodo.24987227
+ET_Xu_etal_2025_0p25_MidRes:
+  variables:
+    Evapotranspiration:
+      concept_doi: 10.5281/zenodo.24986433
+ET_Xu_etal_2025_LowRes:
+  variables:
+    Evapotranspiration:
+      concept_doi: 10.5281/zenodo.24985563
+ETMonitor_LowRes:
+  variables:
+    Urban_Latent_Heat_Flux:
+      concept_doi: 10.5281/zenodo.24990218
+FLUXCOM-X-BASE_LowRes:
+  variables:
+    Canopy_Transpiration:
+      concept_doi: 10.5281/zenodo.24826712
+    Evapotranspiration:
+      concept_doi: 10.5281/zenodo.24826712
+    Gross_Primary_Productivity:
+      concept_doi: 10.5281/zenodo.24826712
+    Net_Ecosystem_Exchange:
+      concept_doi: 10.5281/zenodo.24826712
+FLUXCOM-X-BASE_MidRes:
+  variables:
+    Canopy_Transpiration:
+      concept_doi: 10.5281/zenodo.24985689
+    Evapotranspiration:
+      concept_doi: 10.5281/zenodo.24985689
+    Gross_Primary_Productivity:
+      concept_doi: 10.5281/zenodo.24985689
+    Net_Ecosystem_Exchange:
+      concept_doi: 10.5281/zenodo.24985689
+FLUXCOM_LowRes:
+  variables:
+    Latent_Heat:
+      concept_doi: 10.5281/zenodo.24983315
+FLUXCOM_RS_METEO_Ensemble_LowRes:
+  variables:
+    Gross_Primary_Productivity:
+      concept_doi: 10.5281/zenodo.24989553
+    Ecosystem_Respiration:
+      concept_doi: 10.5281/zenodo.24989553
+    Net_Ecosystem_Exchange:
+      concept_doi: 10.5281/zenodo.24989553
+    Sensible_Heat:
+      concept_doi: 10.5281/zenodo.24989553
+    Latent_Heat:
+      concept_doi: 10.5281/zenodo.24989553
+    Net_Radiation:
+      concept_doi: 10.5281/zenodo.24989553
+GCOS_LowRes:
+  variables:
+    Lake_Surface_Water_Temperature:
+      concept_doi: 10.5281/zenodo.24980592
+GCOS_MidRes:
+  variables:
+    Lake_Surface_Water_Temperature:
+      concept_doi: 10.5281/zenodo.24983379
+GCP-CLASSIC-CRU_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24824771
+    Wetland_Fraction:
+      concept_doi: 10.5281/zenodo.24824771
+GCP-CLASSIC-GSWP3_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24805678
+    Wetland_Fraction:
+      concept_doi: 10.5281/zenodo.24805678
+GCP-ELM-CRU_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24824771
+    Wetland_Fraction:
+      concept_doi: 10.5281/zenodo.24824771
+GCP-ELM-GSWP3_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24824771
+    Wetland_Fraction:
+      concept_doi: 10.5281/zenodo.24824771
+GCP-Ensemble_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24817453
+    Wetland_Fraction:
+      concept_doi: 10.5281/zenodo.24817453
+GCP-ISAM-CRU_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24824771
+GCP-ISAM-GSWP3_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24824771
+GCP-JSBACH-CRU_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24824771
+    Wetland_Fraction:
+      concept_doi: 10.5281/zenodo.24824771
+GCP-JSBACH-GSWP3_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24824771
+    Wetland_Fraction:
+      concept_doi: 10.5281/zenodo.24824771
+GCP-JULES-CRU_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24824771
+    Wetland_Fraction:
+      concept_doi: 10.5281/zenodo.24824771
+GCP-JULES-GSWP3_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24824771
+    Wetland_Fraction:
+      concept_doi: 10.5281/zenodo.24824771
+GCP-LPJ-MPI-CRU_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24824771
+    Wetland_Fraction:
+      concept_doi: 10.5281/zenodo.24824771
+GCP-LPJ-MPI-GSWP3_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24824771
+    Wetland_Fraction:
+      concept_doi: 10.5281/zenodo.24824771
+GCP-LPJ-wsl-CRU_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24824771
+    Wetland_Fraction:
+      concept_doi: 10.5281/zenodo.24824771
+GCP-LPJ-wsl-GSWP3_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24824771
+    Wetland_Fraction:
+      concept_doi: 10.5281/zenodo.24824771
+GCP-LPX-Bern-CRU_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24824771
+    Wetland_Fraction:
+      concept_doi: 10.5281/zenodo.24824771
+GCP-LPX-Bern-GSWP3_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24824771
+    Wetland_Fraction:
+      concept_doi: 10.5281/zenodo.24824771
+GCP-ORCHIDEE-CRU_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24824771
+    Wetland_Fraction:
+      concept_doi: 10.5281/zenodo.24824771
+GCP-ORCHIDEE-GSWP3_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24824771
+    Wetland_Fraction:
+      concept_doi: 10.5281/zenodo.24824771
+GCP-SDGVM-CRU_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24824771
+    Wetland_Fraction:
+      concept_doi: 10.5281/zenodo.24824771
+GCP-SDGVM-GSWP3_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24824771
+    Wetland_Fraction:
+      concept_doi: 10.5281/zenodo.24824771
+GCP-VISIT-CRU_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24824771
+    Wetland_Fraction:
+      concept_doi: 10.5281/zenodo.24824771
+GCP-VISIT-GSWP3_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24824771
+GDHY2019ver_LowRes:
+  variables:
+    Crop_Yield_Corn:
+      concept_doi: 10.5281/zenodo.24986305
+    Crop_Yield_Rice:
+      concept_doi: 10.5281/zenodo.24986324
+    Crop_Yield_Soybean:
+      concept_doi: 10.5281/zenodo.24986355
+    Crop_Yield_Wheat:
+      concept_doi: 10.5281/zenodo.24986381
+GGMSEUD_LowRes:
+  variables:
+    Total_Irrigation_Amount:
+      concept_doi: 10.5281/zenodo.24986419
+GIEMS-MC_v1.1_LowRes:
+  variables:
+    Wetland_Fraction:
+      concept_doi: 10.5281/zenodo.24806923
+GIMMS_LAI4g_LowRes:
+  variables:
+    Leaf_Area_Index:
+      concept_doi: 10.5281/zenodo.24827138
+GIWUED_LowRes:
+  variables:
+    Total_Irrigation_Amount:
+      concept_doi: 10.5281/zenodo.24989947
+GLDAS-2.2_LowRes:
+  variables:
+    Ground_Heat:
+      concept_doi: 10.5281/zenodo.24829585
+GLDAS-2.2_MidRes:
+  variables:
+    Ground_Heat:
+      concept_doi: 10.5281/zenodo.24984285
+GLEAM_v4.2a_LowRes:
+  variables:
+    Evapotranspiration:
+      concept_doi: 10.5281/zenodo.24981476
+globsnow_v3_LowRes:
+  variables:
+    Snow_Water_Equivalent:
+      concept_doi: 10.5281/zenodo.24827040
+globsnow_v3_MidRes:
+  variables:
+    Snow_Water_Equivalent:
+      concept_doi: 10.5281/zenodo.24985374
+GLWD_v2.0_LowRes:
+  variables:
+    Rice_Area_Fraction:
+      concept_doi: 10.5281/zenodo.24806465
+    Lake_Fraction:
+      concept_doi: 10.5281/zenodo.24807337
+    Wetland_Fraction:
+      concept_doi: 10.5281/zenodo.24807337
+GPCC_LowRes:
+  variables:
+    Precipitation:
+      concept_doi: 10.5281/zenodo.24827099
+GRAiCE_LowRes:
+  variables:
+    Terrestrial_Water_Storage_Change:
+      concept_doi: 10.5281/zenodo.24806842
+GRPI_v1.0_LowRes:
+  variables:
+    Rice_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24787801
+GRUN_ENSEMBLE_LowRes:
+  variables:
+    Total_Runoff:
+      concept_doi: 10.5281/zenodo.24807434
+HOMTS_LowRes:
+  variables:
+    Surface_Soil_Temperature:
+      concept_doi: 10.5281/zenodo.24989846
+MCD43A3_LowRes:
+  variables:
+    Urban_Albedo:
+      concept_doi: 10.5281/zenodo.24990094
+MIRCA2000_v1.1_LowRes:
+  variables:
+    Rice_Area_Fraction:
+      concept_doi: 10.5281/zenodo.24792861
+MODIS_LST_LowRes:
+  variables:
+    Urban_Surface_Temperature:
+      concept_doi: 10.5281/zenodo.24825247
+MSWEP_0p25_MidRes:
+  variables:
+    Precipitation:
+      concept_doi: 10.5281/zenodo.24990350
+MSWEP_V280_LowRes:
+  variables:
+    Precipitation:
+      concept_doi: 10.5281/zenodo.24987270
+MSWX_0p25_LowRes:
+  variables:
+    Surface_Downward_LW_Radiation:
+      concept_doi: 10.5281/zenodo.24987524
+    Surface_Downward_SW_Radiation:
+      concept_doi: 10.5281/zenodo.24987754
+    Diurnal_Max_Temperature:
+      concept_doi: 10.5281/zenodo.24988194
+    Diurnal_Min_Temperature:
+      concept_doi: 10.5281/zenodo.24988420
+    Surface_Air_Temperature:
+      concept_doi: 10.5281/zenodo.24988648
+    Surface_Specific_Humidity:
+      concept_doi: 10.5281/zenodo.24988786
+    Surface_Wind_Speed:
+      concept_doi: 10.5281/zenodo.24988838
+MSWX_0p25_MidRes:
+  variables:
+    Precipitation:
+      concept_doi: 10.5281/zenodo.24989268
+MSWX_LowRes:
+  variables:
+    Precipitation:
+      concept_doi: 10.5281/zenodo.24988942
+SMAP_L4_LowRes:
+  variables:
+    Snow_Depth:
+      concept_doi: 10.5281/zenodo.24987966
+SMAP_L4_Soil_LowRes:
+  variables:
+    Root_Zone_Soil_Moisture:
+      concept_doi: 10.5281/zenodo.24826659
+    Root_Zone_Soil_Temperature:
+      concept_doi: 10.5281/zenodo.24826659
+    Surface_Soil_Moisture:
+      concept_doi: 10.5281/zenodo.24826659
+    Surface_Soil_Temperature:
+      concept_doi: 10.5281/zenodo.24826659
+SMAP_L4_Soil_MidRes:
+  variables:
+    Root_Zone_Soil_Moisture:
+      concept_doi: 10.5281/zenodo.24984879
+    Root_Zone_Soil_Temperature:
+      concept_doi: 10.5281/zenodo.24984879
+    Surface_Soil_Moisture:
+      concept_doi: 10.5281/zenodo.24984879
+    Surface_Soil_Temperature:
+      concept_doi: 10.5281/zenodo.24984879
+SMAPL3_LowRes:
+  variables:
+    Surface_Soil_Moisture:
+      concept_doi: 10.5281/zenodo.24787488
+TEMP_Zhang_etal_2022_LowRes:
+  variables:
+    Urban_Air_Temperature_Max:
+      concept_doi: 10.5281/zenodo.24980526
+    Urban_Air_Temperature_Min:
+      concept_doi: 10.5281/zenodo.24980526
+TRIMS_LowRes:
+  variables:
+    Urban_Surface_Temperature:
+      concept_doi: 10.5281/zenodo.24989941
+WAD2M_v2.0_LowRes:
+  variables:
+    Wetland_Fraction:
+      concept_doi: 10.5281/zenodo.24805471

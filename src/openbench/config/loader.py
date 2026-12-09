@@ -12,6 +12,7 @@ import os
 import re
 import threading
 from difflib import get_close_matches
+from importlib.resources import files
 from pathlib import Path
 from typing import Any
 
@@ -1159,8 +1160,15 @@ def _validate_zenodo_concepts(entry, evaluation_lookup: dict[str, str], path: st
 def _validate_zenodo_files(
     raw: Any, evaluation_lookup: dict[str, str]
 ) -> dict[str, ZenodoFile | dict[int, ZenodoFile] | ZenodoConcepts]:
+    if raw == "auto":
+        catalog = files("openbench.config").joinpath("zenodo_catalog.yaml")
+        entries = yaml.safe_load(catalog.read_text(encoding="utf-8"))
+        return {
+            name: ZenodoConcepts(_validate_zenodo_concepts(entry, evaluation_lookup, name).variables, fallback=True)
+            for name, entry in entries.items()
+        }
     if not isinstance(raw, dict):
-        raise ConfigError("reference.zenodo must map resolved dataset names to Zenodo files")
+        raise ConfigError("reference.zenodo must be auto or map resolved dataset names to Zenodo files")
     result: dict[str, ZenodoFile | dict[int, ZenodoFile] | ZenodoConcepts] = {}
     for name, entry in raw.items():
         if not isinstance(name, str):

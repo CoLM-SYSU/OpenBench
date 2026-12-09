@@ -154,6 +154,7 @@ class ZenodoConcepts:
     """Stable Zenodo DOIs per logical variable for a resolved dataset."""
 
     variables: dict[str, ZenodoConceptOptions]
+    fallback: bool = False
 
 
 @dataclass(frozen=True)
