@@ -521,7 +521,7 @@ Name                           Category     Type   Res      Years          Varia
 ────────────────────────────────────────────────────────────────────────────────────
 AH4GUC_LowRes                  Urban        grid   0.5°     2010-2010      1
 CERES_EBAF_Ed4.2_LowRes        Energy       grid   1.0°     ...            7
-CLARA_3_LowRes                 Energy       grid   0.5°     1979-2024      8
+CLARA_3_LowRes                 Energy       grid   0.25°     1979-2024      8
 CN05.1_MidRes                  Meteorology  grid   0.25°    1961-2021      2
 Caravan_Daily                  Water        stn    stn      1950-2023      1
 ...                            ...          ...    ...      ...            ...
@@ -678,11 +678,18 @@ annual downloads by Concept DOI.
 | MSWX_0p25_LowRes (Surface_Specific_Humidity) | 1979–2020 (monthly) | [24988786](https://doi.org/10.5281/zenodo.24988786) | [1.0.0](https://doi.org/10.5281/zenodo.24988787) |
 | MSWX_0p25_LowRes (Surface_Wind_Speed) | 1979–2020 (monthly) | [24988838](https://doi.org/10.5281/zenodo.24988838) | [1.0.0](https://doi.org/10.5281/zenodo.24988839) |
 | MSWX_LowRes (Precipitation) | 1979–2020 (monthly) | [24988942](https://doi.org/10.5281/zenodo.24988942) | [1.0.0](https://doi.org/10.5281/zenodo.24988943) |
+| MSWX_0p25_MidRes (Precipitation) | 1979–2020 (daily) | [24989268](https://doi.org/10.5281/zenodo.24989268) | [1.0.0](https://doi.org/10.5281/zenodo.24989269) |
 | MSWEP_V280_LowRes (Precipitation) | 1979–2020 (monthly) | [24987270](https://doi.org/10.5281/zenodo.24987270) | [1.0.0](https://doi.org/10.5281/zenodo.24987271) |
 | GCOS_LowRes | June 1995–December 2023 | [24980592](https://doi.org/10.5281/zenodo.24980592) | [1.0.0](https://doi.org/10.5281/zenodo.24980593) |
 | GCOS_MidRes | June 1995–December 2023 (daily with gaps) | [24983379](https://doi.org/10.5281/zenodo.24983379) | [1.0.0](https://doi.org/10.5281/zenodo.24983380) |
 | CLARA_3_LowRes (Net_Radiation) | 1979–2024 (monthly) | [24989112](https://doi.org/10.5281/zenodo.24989112) | [1.0.0](https://doi.org/10.5281/zenodo.24989113) |
 | CLARA_3_LowRes (Surface_Downward_LW_Radiation) | 1979–2024 (monthly) | [24989157](https://doi.org/10.5281/zenodo.24989157) | [1.0.0](https://doi.org/10.5281/zenodo.24989158) |
+| CLARA_3_LowRes (Surface_Net_LW_Radiation) | 1979–2024 (monthly) | [24989296](https://doi.org/10.5281/zenodo.24989296) | [1.0.0](https://doi.org/10.5281/zenodo.24989297) |
+| CLARA_3_LowRes (Surface_Upward_LW_Radiation) | 1979–2024 (monthly) | [24989432](https://doi.org/10.5281/zenodo.24989432) | [1.0.0](https://doi.org/10.5281/zenodo.24989433) |
+| CLARA_3_LowRes (Surface_Albedo) | 1979–2024 (monthly) | [24989674](https://doi.org/10.5281/zenodo.24989674) | [1.0.0](https://doi.org/10.5281/zenodo.24989675) |
+| FLUXCOM_RS_METEO_Ensemble_LowRes | 2001–2010 (carbon), 2001–2013 (energy) | [24989553](https://doi.org/10.5281/zenodo.24989553) | [1.0.0](https://doi.org/10.5281/zenodo.24989554) |
+| GIWUED_LowRes (Total_Irrigation_Amount) | 2011–2018 (monthly) | [24989947](https://doi.org/10.5281/zenodo.24989947) | [1.0.0](https://doi.org/10.5281/zenodo.24989948) |
+| IMERG_v7_LowRes (Precipitation) | January 1998–March 2025 (monthly) | [24989852](https://doi.org/10.5281/zenodo.24989852) | [1.0.0](https://doi.org/10.5281/zenodo.24989853) |
 | GLDAS-2.2_MidRes (Ground_Heat) | February 2003–June 2025 | [24984285](https://doi.org/10.5281/zenodo.24984285) | [1.0.0](https://doi.org/10.5281/zenodo.24984286) |
 | globsnow_v3_MidRes | January 1979–May 2018 (seasonal daily retrievals) | [24985374](https://doi.org/10.5281/zenodo.24985374) | [1.0.0](https://doi.org/10.5281/zenodo.24985375) |
 | ESACCI-L4_FIRE-BA-MODIS_LowRes (Burned_Area) | 2001–2020 (monthly) | [24987227](https://doi.org/10.5281/zenodo.24987227) | [1.0.0](https://doi.org/10.5281/zenodo.24987228) |
@@ -699,6 +706,10 @@ annual downloads by Concept DOI.
 | SMAP_L4_Soil_MidRes | 2016–2024 (daily) | [24984879](https://doi.org/10.5281/zenodo.24984879) | [1.0.0](https://doi.org/10.5281/zenodo.24984880) |
 | FLUXCOM-X-BASE_LowRes | 2001–2020 | [24826712](https://doi.org/10.5281/zenodo.24826712) | [1.0.1](https://doi.org/10.5281/zenodo.24977216) |
 | FLUXCOM-X-BASE_MidRes | 2001–2021 (daily) | [24985689](https://doi.org/10.5281/zenodo.24985689) | [1.0.0](https://doi.org/10.5281/zenodo.24985690) |
+
+The CLARA-A3 net radiation file for 1997 in version 1.0.0 includes one
+February grid cell at 67.875° S, 62.625° W affected by a negative source
+net shortwave retrieval. The corrected version is in preparation.
 
 The FireCCI v5.1 burned area files include the source provider's corrected
 October–December 2019 fields. Cite the [CEDA source data](https://doi.org/10.5285/3628cb2fdba443588155e15dee8e5352)
@@ -905,6 +916,10 @@ uses the same Concept DOI for 21 model and forcing combinations.
 | AH4GUC_LowRes | 2010 monthly climatology | [24805700](https://doi.org/10.5281/zenodo.24805700) | [1.0.1](https://doi.org/10.5281/zenodo.24987470) |
 | CERES_EBAF_Ed4.2_LowRes | March 2000–May 2024 | [24829496](https://doi.org/10.5281/zenodo.24829496) | [1.0.1](https://doi.org/10.5281/zenodo.24978846) |
 | CLASS_LowRes | 2003–2009 | [24985347](https://doi.org/10.5281/zenodo.24985347) | [1.0.0](https://doi.org/10.5281/zenodo.24985348) |
+| ETMonitor_LowRes (Urban_Latent_Heat_Flux) | 2001–2019 (monthly) | [24990218](https://doi.org/10.5281/zenodo.24990218) | [1.0.0](https://doi.org/10.5281/zenodo.24990219) |
+| HOMTS_LowRes (Surface_Soil_Temperature) | 1960–2017 (monthly) | [24989846](https://doi.org/10.5281/zenodo.24989846) | [1.0.0](https://doi.org/10.5281/zenodo.24989847) |
+| MCD43A3_LowRes (Urban_Albedo) | 2001–2020 monthly climatology, timestamps in 2010 | [24990094](https://doi.org/10.5281/zenodo.24990094) | [1.0.0](https://doi.org/10.5281/zenodo.24990095) |
+| TRIMS_LowRes (Urban_Surface_Temperature) | 2000–2020 (monthly) | [24989941](https://doi.org/10.5281/zenodo.24989941) | [1.0.0](https://doi.org/10.5281/zenodo.24989942) |
 | GCP-Ensemble_LowRes | 2000–2020 | [24817453](https://doi.org/10.5281/zenodo.24817453) | [1.0.1](https://doi.org/10.5281/zenodo.24987658) |
 | GLWD_v2.0_LowRes (Rice_Area_Fraction) | 2000–2020 static baseline | [24806465](https://doi.org/10.5281/zenodo.24806465) | [1.0.1](https://doi.org/10.5281/zenodo.24987661) |
 | GLWD_v2.0_LowRes (Lake_Fraction and Wetland_Fraction) | 2000–2020 static baseline | [24807337](https://doi.org/10.5281/zenodo.24807337) | [1.0.1](https://doi.org/10.5281/zenodo.24987662) |
