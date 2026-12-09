@@ -3564,6 +3564,7 @@ SMAP_L4_0p25_MidRes:
       varname: baseflow_flux
       varunit: kg m-2 s-1
       prefix: SMAP_L4_SM_gph_
+      prefix_fallback: [_zenodo_]
     Snow_Depth:
       varname: snow_depth
       varunit: m

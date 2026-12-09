@@ -515,6 +515,11 @@ MSWX_LowRes:
   variables:
     Precipitation:
       concept_doi: 10.5281/zenodo.24988942
+SMAP_L4_0p25_MidRes:
+  variables:
+    Baseflow:
+      concept_doi: 10.5281/zenodo.24993181
+      monthly_files: true
 SMAP_L4_LowRes:
   variables:
     Snow_Depth:

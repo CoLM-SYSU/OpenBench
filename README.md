@@ -725,6 +725,7 @@ annual downloads by Concept DOI.
 | GDHY2019ver_LowRes (Crop_Yield_Soybean) | 1981–2016 | [24986355](https://doi.org/10.5281/zenodo.24986355) | [1.0.0](https://doi.org/10.5281/zenodo.24986356) |
 | GDHY2019ver_LowRes (Crop_Yield_Wheat) | 1981–2016 | [24986381](https://doi.org/10.5281/zenodo.24986381) | [1.0.0](https://doi.org/10.5281/zenodo.24986382) |
 | SMAP_L4_MidRes (Snow_Depth) | 2016–2024 (daily) | [24987978](https://doi.org/10.5281/zenodo.24987978) | [1.0.0](https://doi.org/10.5281/zenodo.24987979) |
+| SMAP_L4_0p25_MidRes (Baseflow) | 2016–2024 (daily) | [24993181](https://doi.org/10.5281/zenodo.24993181) | [1.0.0](https://doi.org/10.5281/zenodo.24993182) |
 | SMAP_L4_Soil_LowRes | 2016–2024 | [24826659](https://doi.org/10.5281/zenodo.24826659) | [1.0.1](https://doi.org/10.5281/zenodo.24977215) |
 | SMAP_L4_Soil_MidRes | 2016–2024 (daily) | [24984879](https://doi.org/10.5281/zenodo.24984879) | [1.0.0](https://doi.org/10.5281/zenodo.24984880) |
 | FLUXCOM-X-BASE_LowRes | 2001–2020 | [24826712](https://doi.org/10.5281/zenodo.24826712) | [1.0.1](https://doi.org/10.5281/zenodo.24977216) |
@@ -765,12 +766,13 @@ The daily Xu AutoML archive uses `ET_Xu_etal_2025_0p25_MidRes`. For the
 Concept DOI. Both names use the default annual layout.
 
 Keep the annual layout overrides shown above when pinning an annual SMAPL3
-or GPCP record. With `reference.zenodo: auto`, daily SMAP L4 snow depth
-and monthly IMERG precipitation reuse complete local years and download only
-missing or incomplete years. Each archive keeps its observation cadence. The
-published IMERG archive for 2025 covers January through March. Use the overrides
-below when explicitly configuring annual IMERG, SMAP L4 snow depth or baseflow,
-or Rn-Xu with a separate subfolder for the annual archive.
+or GPCP record. With `reference.zenodo: auto`, SMAP L4 daily snow depth and
+daily baseflow, as well as IMERG monthly precipitation, reuse complete
+local years and download only missing or incomplete years. Each archive
+keeps its observation cadence. The published IMERG archive for 2025 covers
+January through March. Use the overrides below when explicitly configuring
+annual IMERG, SMAP L4 snow depth or baseflow, or Rn-Xu with a separate
+subfolder for the annual archive.
 
 ```yaml
 reference:
