@@ -149,6 +149,7 @@ class ZenodoConceptOptions(TypedDict, total=False):
     manifest_dataset: str
     grid_res: float
     monthly_files: bool
+    annual_prefix: str
 
 
 @dataclass(frozen=True)

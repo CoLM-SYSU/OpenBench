@@ -765,10 +765,11 @@ Concept DOI. Both names use the default annual layout.
 
 Keep the annual layout overrides shown above when pinning an annual SMAPL3
 or GPCP record. With `reference.zenodo: auto`, daily SMAP L4 snow depth
-reuses complete local years and downloads only missing or incomplete years.
-The annual download preserves the daily observations. Use the overrides below
-when explicitly configuring annual IMERG, SMAP L4 snow depth or baseflow, or
-Rn-Xu with a separate subfolder for the annual archive.
+and monthly IMERG precipitation reuse complete local years and download only
+missing or incomplete years. Each archive keeps its observation cadence. The
+published IMERG archive for 2025 covers January through March. Use the overrides
+below when explicitly configuring annual IMERG, SMAP L4 snow depth or baseflow,
+or Rn-Xu with a separate subfolder for the annual archive.
 
 ```yaml
 reference:

@@ -389,7 +389,8 @@ def reference_download_plan(
         destination = Path(directory) / source.filename
         if cache_prefix is not None:
             ext = destination.suffix
-            if ext in NC_SUFFIXES and source.filename == f"{prefix}{year}{suffix}{ext}":
+            annual_prefix = options.get("annual_prefix", prefix)
+            if ext in NC_SUFFIXES and source.filename == f"{annual_prefix}{year}{suffix}{ext}":
                 destination = destination.with_name(f"{cache_prefix}{year}{suffix}{ext}")
             else:
                 errors.append(f"Zenodo filename {source.filename!r} for {name} is not the annual file for {year}")

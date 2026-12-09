@@ -327,15 +327,16 @@ def test_zenodo_catalog_downloads_missing_year_and_uses_local_files_offline(tmp_
 
 
 @pytest.mark.parametrize(
-    "name,variable,start,concept,record",
+    "name,variable,start,concept,record,separator,archive_prefix",
     [
-        ("GPCPv3.2_LowRes", "Precipitation", 2000, 24824610, 24977213),
-        ("SMAP_L4_MidRes", "Snow_Depth", 2016, 24987978, 24987979),
+        ("GPCPv3.2_LowRes", "Precipitation", 2000, 24824610, 24977213, "", "GPCPMON_L3_"),
+        ("SMAP_L4_MidRes", "Snow_Depth", 2016, 24987978, 24987979, "", "SMAP_L4_snow_depth_"),
+        ("IMERG_v7_LowRes", "Precipitation", 2000, 24989852, 24989853, "_", "IMERG_monthly_0p25_"),
     ],
-    ids=["gpcp", "smap"],
+    ids=["gpcp", "smap", "imerg"],
 )
 def test_zenodo_catalog_fills_partial_year_without_combining_overlapping_files(
-    tmp_path, monkeypatch, name, variable, start, concept, record
+    tmp_path, monkeypatch, name, variable, start, concept, record, separator, archive_prefix
 ):
     from openbench.config.zenodo import zenodo_run_metadata
     from openbench.data import zenodo, zenodo_latest
@@ -359,8 +360,8 @@ def test_zenodo_catalog_fills_partial_year_without_combining_overlapping_files(
         (tmp_path / "sim" / "CoLM2024" / f"{year}.nc").touch()
     directory = root / mapping.sub_dir
     directory.mkdir(parents=True)
-    monthly = [directory / f"{prefix}{start}{month:02d}{suffix}.nc" for month in range(1, 13)]
-    partial = directory / f"{prefix}{end}01{suffix}.nc"
+    monthly = [directory / f"{prefix}{start}{separator}{month:02d}{suffix}.nc" for month in range(1, 13)]
+    partial = directory / f"{prefix}{end}{separator}01{suffix}.nc"
     for path in [*monthly, partial]:
         path.write_bytes(b"native")
     archive = directory / f"{prefix}zenodo_{end}{suffix}.nc"
@@ -373,7 +374,9 @@ def test_zenodo_catalog_fills_partial_year_without_combining_overlapping_files(
             "dataset": name,
             "variable": variable,
             "years": {str(year): {
-                "filename": f"{prefix}{year}{suffix}.nc", "size": len(content), "sha256": sha256(content).hexdigest(),
+                "filename": f"{archive_prefix}{year}{suffix}.nc",
+                "size": len(content),
+                "sha256": sha256(content).hexdigest(),
             } for year in (start, end)},
         }
 
@@ -412,7 +415,7 @@ def test_zenodo_catalog_fills_partial_year_without_combining_overlapping_files(
     assert run.exit_code == 0, run.output
     assert calls == [
         doi,
-        f"https://zenodo.org/api/records/{record}/files/{prefix}{end}{suffix}.nc/content",
+        f"https://zenodo.org/api/records/{record}/files/{archive_prefix}{end}{suffix}.nc/content",
     ]
     calls.clear()
     offline = runner.invoke(cli, ["run", str(config)])

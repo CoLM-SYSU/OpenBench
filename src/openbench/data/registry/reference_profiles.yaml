@@ -1530,6 +1530,17 @@ GPCPv3.2:
       prefix: GPCPMON_L3_
       prefix_fallback: [_zenodo_]
       suffix: _V3.2
+IMERG_v7_LowRes:
+  description: IMERG v7 Final monthly precipitation (LowRes)
+  category: Water
+  tim_res: Month
+  data_groupby: Month
+  variables:
+    Precipitation:
+      varname: precipitation
+      varunit: mm day-1
+      prefix: IMERG_daily_
+      prefix_fallback: [_zenodo_]
 GRAiCE:
   description: GRAiCE reference dataset (LowRes)
   category: Water

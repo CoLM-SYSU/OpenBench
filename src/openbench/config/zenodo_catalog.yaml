@@ -457,6 +457,12 @@ HSWUD_v8_MidRes:
       concept_doi: 10.5281/zenodo.24826754
     Thermoelectric_Water_Withdrawal:
       concept_doi: 10.5281/zenodo.24826754
+IMERG_v7_LowRes:
+  variables:
+    Precipitation:
+      concept_doi: 10.5281/zenodo.24989852
+      monthly_files: true
+      annual_prefix: IMERG_monthly_0p25_
 Johnson_etal_2022_LowRes:
   variables:
     Lake_Methane_Emission:
