@@ -685,6 +685,7 @@ annual downloads by Concept DOI.
 | CLARA_3_LowRes (Net_Radiation) | 1979–2024 (monthly) | [24989112](https://doi.org/10.5281/zenodo.24989112) | [1.0.0](https://doi.org/10.5281/zenodo.24989113) |
 | CLARA_3_LowRes (Surface_Downward_LW_Radiation) | 1979–2024 (monthly) | [24989157](https://doi.org/10.5281/zenodo.24989157) | [1.0.0](https://doi.org/10.5281/zenodo.24989158) |
 | CLARA_3_LowRes (Surface_Net_LW_Radiation) | 1979–2024 (monthly) | [24989296](https://doi.org/10.5281/zenodo.24989296) | [1.0.0](https://doi.org/10.5281/zenodo.24989297) |
+| CLARA_3_LowRes (Surface_Net_SW_Radiation) | 1979–2024 (monthly) | [24989401](https://doi.org/10.5281/zenodo.24989401) | [1.0.0](https://doi.org/10.5281/zenodo.24989402) |
 | CLARA_3_LowRes (Surface_Upward_LW_Radiation) | 1979–2024 (monthly) | [24989432](https://doi.org/10.5281/zenodo.24989432) | [1.0.0](https://doi.org/10.5281/zenodo.24989433) |
 | CLARA_3_LowRes (Surface_Albedo) | 1979–2024 (monthly) | [24989674](https://doi.org/10.5281/zenodo.24989674) | [1.0.0](https://doi.org/10.5281/zenodo.24989675) |
 | FLUXCOM_RS_METEO_Ensemble_LowRes | 2001–2010 (carbon), 2001–2013 (energy) | [24989553](https://doi.org/10.5281/zenodo.24989553) | [1.0.0](https://doi.org/10.5281/zenodo.24989554) |
@@ -707,9 +708,10 @@ annual downloads by Concept DOI.
 | FLUXCOM-X-BASE_LowRes | 2001–2020 | [24826712](https://doi.org/10.5281/zenodo.24826712) | [1.0.1](https://doi.org/10.5281/zenodo.24977216) |
 | FLUXCOM-X-BASE_MidRes | 2001–2021 (daily) | [24985689](https://doi.org/10.5281/zenodo.24985689) | [1.0.0](https://doi.org/10.5281/zenodo.24985690) |
 
-The CLARA-A3 net radiation file for 1997 in version 1.0.0 includes one
-February grid cell at 67.875° S, 62.625° W affected by a negative source
-net shortwave retrieval. The corrected version is in preparation.
+The CLARA-A3 net shortwave release and net radiation version 1.0.1 mark
+the February 1997 grid cell at 67.875° S, 62.625° W as missing because
+its source net shortwave retrieval was negative. The net radiation
+Concept DOI is unchanged. [Corrected net radiation file and manifest](https://doi.org/10.5281/zenodo.24991909)
 
 The FireCCI v5.1 burned area files include the source provider's corrected
 October–December 2019 fields. Cite the [CEDA source data](https://doi.org/10.5285/3628cb2fdba443588155e15dee8e5352)
