@@ -413,6 +413,8 @@ GLEAM_v4.2a_LowRes:
       concept_doi: 10.5281/zenodo.24993300
     Canopy_Evaporation:
       concept_doi: 10.5281/zenodo.24994465
+    Open_Water_Evaporation:
+      concept_doi: 10.5281/zenodo.24996690
 globsnow_v3_LowRes:
   variables:
     Snow_Water_Equivalent:
