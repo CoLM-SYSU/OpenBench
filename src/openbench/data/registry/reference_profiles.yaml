@@ -1645,6 +1645,8 @@ SMAP_L4_MidRes:
     Snow_Depth:
       varname: snow_depth
       varunit: m
+      prefix: SMAP_L4_snow_depth_
+      prefix_fallback: [_zenodo_]
 SMAP_L4_Soil_LowRes:
   description: >-
     SMAP L4 SPL4SMGP v7 soil products derived from 0.1-degree daily intermediates.

@@ -763,10 +763,12 @@ The daily Xu AutoML archive uses `ET_Xu_etal_2025_0p25_MidRes`. For the
 `manifest_dataset: ET_Xu_etal_2025_0p25_MidRes` next to the daily archive's
 Concept DOI. Both names use the default annual layout.
 
-Keep the annual layout overrides shown above when selecting SMAPL3 or GPCP.
-Use these overrides when selecting an annual IMERG, SMAP L4 snow-depth or
-baseflow, or Rn-Xu archive from Zenodo. Each annual archive uses a separate
-subfolder so the original source files can coexist.
+Keep the annual layout overrides shown above when pinning an annual SMAPL3
+or GPCP record. With `reference.zenodo: auto`, daily SMAP L4 snow depth
+reuses complete local years and downloads only missing or incomplete years.
+The annual download preserves the daily observations. Use the overrides below
+when explicitly configuring annual IMERG, SMAP L4 snow depth or baseflow, or
+Rn-Xu with a separate subfolder for the annual archive.
 
 ```yaml
 reference:

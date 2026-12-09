@@ -511,6 +511,11 @@ SMAP_L4_LowRes:
   variables:
     Snow_Depth:
       concept_doi: 10.5281/zenodo.24987966
+SMAP_L4_MidRes:
+  variables:
+    Snow_Depth:
+      concept_doi: 10.5281/zenodo.24987978
+      monthly_files: true
 SMAP_L4_Soil_LowRes:
   variables:
     Root_Zone_Soil_Moisture:

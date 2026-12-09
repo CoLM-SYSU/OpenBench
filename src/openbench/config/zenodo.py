@@ -94,18 +94,18 @@ def _needs_catalog_download(cfg, ref, registry, options) -> bool:
         return False
     prefix, suffix = var_map.prefix or "", var_map.suffix or ""
     grouping = str(ref_ds.data_groupby).strip().lower()
+    cache_prefix = _annual_cache_prefix(var_map, options)
+    if options.get("monthly_files") and (cache_prefix is None or grouping not in {"year", "month"}):
+        return False
     if grouping == "single":
         return not any(
             Path(path).is_file()
             for candidate in prefix_candidates(prefix, var_map.prefix_fallback)
             for path in single_file_paths(directory, candidate, suffix)
         )
-    if grouping == "year":
+    if grouping == "year" or cache_prefix is not None:
         # The remote record may already cover years beyond the bundled reference metadata.
         years = required_reference_years(cfg, registry, ref.var_name, ref_ds, replace(var_map, years=cfg.project.years))
-        cache_prefix = _annual_cache_prefix(var_map, options)
-        if options.get("monthly_files") and cache_prefix is None:
-            return False
         matches = _local_annual_inputs(directory, var_map, years, cache_prefix)
         return any(not paths for paths in matches.values())
     return False
@@ -302,9 +302,13 @@ def reference_download_plan(
     ref_ds, var_map, root, directory = layout
     annual = isinstance(manifest, dict)
     expected_grouping = "year" if annual else "single"
+    grouping = str(ref_ds.data_groupby).strip().lower()
+    options = entry.variables.get(resolved_ref.var_name, {}) if fallback else {}
+    cache_prefix = _annual_cache_prefix(var_map, options) if annual and var_map is not None else None
+    grouped_archive = grouping == "month" and cache_prefix is not None
     if (
         ref_ds.data_type != "grid"
-        or str(ref_ds.data_groupby).strip().lower() != expected_grouping
+        or (grouping != expected_grouping and not grouped_archive)
         or var_map is None
         or var_map.compute
     ):
@@ -369,8 +373,6 @@ def reference_download_plan(
     years = required_reference_years(cfg, registry, resolved_ref.var_name, ref_ds, var_map)
     if not years:
         return [], []
-    options = entry.variables.get(resolved_ref.var_name, {}) if fallback else {}
-    cache_prefix = _annual_cache_prefix(var_map, options)
     if options.get("monthly_files") and cache_prefix is None:
         return [], [f"Zenodo annual cache for {name} requires the _zenodo_ prefix fallback"]
     local = _local_annual_inputs(directory, var_map, years, cache_prefix, inventory=inventory)

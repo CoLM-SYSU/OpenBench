@@ -326,40 +326,55 @@ def test_zenodo_catalog_downloads_missing_year_and_uses_local_files_offline(tmp_
     assert not lookups and not downloads
 
 
-def test_zenodo_catalog_gpcp_fills_partial_year_without_combining_overlapping_files(tmp_path, monkeypatch):
+@pytest.mark.parametrize(
+    "name,variable,start,concept,record",
+    [
+        ("GPCPv3.2_LowRes", "Precipitation", 2000, 24824610, 24977213),
+        ("SMAP_L4_MidRes", "Snow_Depth", 2016, 24987978, 24987979),
+    ],
+    ids=["gpcp", "smap"],
+)
+def test_zenodo_catalog_fills_partial_year_without_combining_overlapping_files(
+    tmp_path, monkeypatch, name, variable, start, concept, record
+):
     from openbench.config.zenodo import zenodo_run_metadata
     from openbench.data import zenodo, zenodo_latest
     from openbench.data.file_lookup import select_data_files
+    from openbench.data.registry.manager import get_registry
     from openbench.runner import local
 
     config = _fixture_with_existing_sim_roots(tmp_path, "minimal.yaml")
     data = yaml.safe_load(config.read_text(encoding="utf-8"))
-    data["project"].update(years=[2000, 2001], tim_res="Month", output_dir=str(tmp_path / "output"))
-    name, variable = "GPCPv3.2_LowRes", "Precipitation"
+    reference = get_registry().get_reference(name)
+    mapping = reference.variables[variable]
+    prefix, suffix = mapping.prefix, mapping.suffix or ""
+    end = start + 1
+    doi = f"10.5281/zenodo.{concept}"
+    data["project"].update(years=[start, end], tim_res=reference.tim_res, output_dir=str(tmp_path / "output"))
     data["evaluation"]["variables"] = [variable]
     root = tmp_path / "reference"
     data["reference"] = {"data_root": str(root), "zenodo": "auto", variable: name}
     config.write_text(yaml.safe_dump(data), encoding="utf-8")
-    for year in (2000, 2001):
+    for year in (start, end):
         (tmp_path / "sim" / "CoLM2024" / f"{year}.nc").touch()
-    directory = root / "Water" / "Precipitation" / "GPCPv3.2"
+    directory = root / mapping.sub_dir
     directory.mkdir(parents=True)
-    monthly = [directory / f"GPCPMON_L3_2000{month:02d}_V3.2.nc" for month in range(1, 13)]
-    partial = directory / "GPCPMON_L3_200101_V3.2.nc"
+    monthly = [directory / f"{prefix}{start}{month:02d}{suffix}.nc" for month in range(1, 13)]
+    partial = directory / f"{prefix}{end}01{suffix}.nc"
     for path in [*monthly, partial]:
         path.write_bytes(b"native")
-    archive = directory / "GPCPMON_L3_zenodo_2001_V3.2.nc"
+    archive = directory / f"{prefix}zenodo_{end}{suffix}.nc"
     content = b"published year"
     calls = []
 
     def resolve(doi):
         calls.append(doi)
-        return 24977213, {
+        return record, {
             "dataset": name,
             "variable": variable,
             "years": {str(year): {
-                "filename": f"GPCPMON_L3_{year}_V3.2.nc", "size": len(content), "sha256": sha256(content).hexdigest(),
-            } for year in (2000, 2001)},
+                "filename": f"{prefix}{year}{suffix}.nc", "size": len(content), "sha256": sha256(content).hexdigest(),
+            } for year in (start, end)},
         }
 
     def fetch(request, *, timeout):
@@ -369,13 +384,13 @@ def test_zenodo_catalog_gpcp_fills_partial_year_without_combining_overlapping_fi
     def evaluate(cfg, **kwargs):
         def selected(year):
             files, _ = select_data_files(
-                str(directory), "GPCPMON_L3_", "_V3.2", year,
-                prefix_fallback=["_zenodo_"], candidate_varnames=["sat_gauge_precip"],
+                str(directory), prefix, suffix, year,
+                prefix_fallback=mapping.prefix_fallback, candidate_varnames=[mapping.varname],
             )
             return sorted(Path(file) for file in files)
 
-        assert selected(2000) == monthly
-        assert selected(2001) == [archive]
+        assert selected(start) == monthly
+        assert selected(end) == [archive]
         assert archive.read_bytes() == content
         assert partial.read_bytes() == b"native"
         if metadata := zenodo_run_metadata(cfg):
@@ -391,13 +406,13 @@ def test_zenodo_catalog_gpcp_fills_partial_year_without_combining_overlapping_fi
     dry_run = runner.invoke(cli, ["run", str(config), "--dry-run"])
     assert dry_run.exit_code == 0, dry_run.output
     assert archive.name in dry_run.output
-    assert calls == ["10.5281/zenodo.24824610"] and not archive.exists()
+    assert calls == [doi] and not archive.exists()
     calls.clear()
     run = runner.invoke(cli, ["run", str(config)])
     assert run.exit_code == 0, run.output
     assert calls == [
-        "10.5281/zenodo.24824610",
-        "https://zenodo.org/api/records/24977213/files/GPCPMON_L3_2001_V3.2.nc/content",
+        doi,
+        f"https://zenodo.org/api/records/{record}/files/{prefix}{end}{suffix}.nc/content",
     ]
     calls.clear()
     offline = runner.invoke(cli, ["run", str(config)])
@@ -407,14 +422,14 @@ def test_zenodo_catalog_gpcp_fills_partial_year_without_combining_overlapping_fi
     archive.write_bytes(b"x" * len(content))
     resumed = runner.invoke(cli, ["run", str(config), "--resume"])
     assert resumed.exit_code != 0
-    assert "differs from Zenodo record 24977213" in resumed.output
+    assert f"differs from Zenodo record {record}" in resumed.output
     assert calls == []
 
     archive.write_bytes(content)
     archive.with_suffix(".nc4").write_bytes(content)
     duplicate = runner.invoke(cli, ["run", str(config), "--dry-run"])
     assert duplicate.exit_code != 0
-    assert "Expected one annual Zenodo cache file for 2001" in duplicate.output
+    assert f"Expected one annual Zenodo cache file for {end}" in duplicate.output
     assert calls == []
 
 
