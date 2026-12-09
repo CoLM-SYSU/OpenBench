@@ -32,6 +32,7 @@ from openbench.data.registry.schema import (
     ReferenceDataset,
     StationMatchingConfig,
     VariableMapping,
+    reference_grid_res,
 )
 from openbench.util.names import canonical_variable_name, get_mapping_key_case_insensitive, normalize_name
 
@@ -237,6 +238,8 @@ def clear_registry_cache() -> None:
 
 class RegistryManager:
     """Manages reference dataset and model profile descriptors."""
+
+    supports_variable_grid_resolution = True
 
     def __init__(self, user_dir: Optional[Path] = None):
         self._references: dict[str, ReferenceDataset] = {}
@@ -538,6 +541,8 @@ class RegistryManager:
         name: str,
         sim_tim_res: Optional[str] = None,
         sim_grid_res: Optional[float] = None,
+        *,
+        var_name: str | None = None,
     ) -> Optional[ReferenceDataset]:
         """Get a reference dataset by name, with optional auto-resolve.
 
@@ -584,7 +589,9 @@ class RegistryManager:
             self.last_resolve_reason = ""
             return None
 
-        ref, reason = _auto_resolve_variant(variants, sim_tim_res=sim_tim_res, sim_grid_res=sim_grid_res)
+        ref, reason = _auto_resolve_variant(
+            variants, sim_tim_res=sim_tim_res, sim_grid_res=sim_grid_res, var_name=var_name
+        )
         self.last_resolve_reason = reason
         return ref
 
@@ -987,6 +994,8 @@ def _auto_resolve_variant(
     variants: dict[str, ReferenceDataset],
     sim_tim_res: Optional[str] = None,
     sim_grid_res: Optional[float] = None,
+    *,
+    var_name: str | None = None,
 ) -> tuple[Optional[ReferenceDataset], str]:
     """Pick the best reference variant matching simulation resolution.
 
@@ -1027,13 +1036,19 @@ def _auto_resolve_variant(
         dropped = len(variants) - len(candidates)
         reasons.append(f"filtered {dropped}/{len(variants)} variants (tim_res < {sim_tim_res})")
 
+    variable = canonical_variable_name(var_name) if var_name is not None else None
+
+    def _grid_res(ref):
+        return reference_grid_res(ref, ref.variables.get(variable) if variable is not None else None)
+
     # Step 2: score by spatial closeness + time waste penalty
     def _score(item):
-        label, ref, ref_rank = item
+        _, ref, ref_rank = item
+        grid_res = _grid_res(ref)
         if not sim_grid_res:
             spatial_diff = 0.0
-        elif ref.grid_res:
-            spatial_diff = abs(ref.grid_res - sim_grid_res)
+        elif grid_res:
+            spatial_diff = abs(grid_res - sim_grid_res)
         else:
             spatial_diff = 999.0
 
@@ -1044,7 +1059,7 @@ def _auto_resolve_variant(
     candidates.sort(key=_score)
 
     _best_label, best, _best_rank = candidates[0]
-    reasons.append(f"best match: {best.name} (tim_res={best.tim_res}, grid_res={best.grid_res})")
+    reasons.append(f"best match: {best.name} (tim_res={best.tim_res}, grid_res={_grid_res(best)})")
     return best, "; ".join(reasons)
 
 
@@ -1116,6 +1131,7 @@ def _build_reference(data: dict) -> ReferenceDataset:
                 prefix_fallback=var_data.get("prefix_fallback"),
                 vertical_datum=var_data.get("vertical_datum"),
                 years=var_data.get("years"),
+                grid_res=var_data.get("grid_res"),
             ),
         )
 
@@ -1281,6 +1297,7 @@ def _merge_variable_mapping(
                 "max_uparea": merged.get("max_uparea"),
                 "min_uparea": merged.get("min_uparea"),
                 "years": merged.get("years"),
+                "grid_res": merged.get("grid_res"),
             }
         )
     return VariableMapping(**kwargs)

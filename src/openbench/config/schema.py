@@ -147,6 +147,7 @@ class ZenodoConceptOptions(TypedDict, total=False):
     concept_doi: str
     concept_dois: list[str]
     manifest_dataset: str
+    grid_res: float
 
 
 @dataclass(frozen=True)

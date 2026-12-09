@@ -38,10 +38,11 @@ def configured_zenodo_files(cfg: OpenBenchConfig, resolved_ref) -> ZenodoFile | 
     return None if isinstance(configured, ZenodoConcepts) else configured
 
 
-def _needs_catalog_download(cfg, ref, registry) -> bool:
+def _needs_catalog_download(cfg, ref, registry, grid_res) -> bool:
     ref_ds, var_map, root, directory = effective_reference_layout(cfg, ref)
     if (
         ref_ds.data_type != "grid"
+        or ref_ds.grid_res != grid_res
         or var_map is None
         or var_map.compute
         or not root
@@ -113,7 +114,7 @@ def prepare_zenodo(cfg: OpenBenchConfig, *, resolved=None, resume=False, output_
             continue
         if previous is None and entry.fallback:
             registry = registry or get_registry()
-            if not _needs_catalog_download(cfg, ref, registry):
+            if not _needs_catalog_download(cfg, ref, registry, options.get("grid_res", ref.ref_ds.grid_res)):
                 continue
         if previous is not None and (
             not isinstance(previous, dict) or previous.get("manifest_dataset", dataset) != manifest_dataset

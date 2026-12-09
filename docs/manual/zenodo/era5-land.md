@@ -9,9 +9,10 @@ the corresponding dataset ID in the reference Zenodo mapping. One annual manifes
 can be selected per dataset ID. For an evaluation with several variables from the
 same dataset ID, make the annual files for the other variables available locally.
 
-ERA5LAND_LowRes defaults to 0.5° in the catalog. Set the reference override to
-0.25° for the LowRes records listed at 0.25° below. The monthly LowRes wind-speed
-record uses the 0.5° default. The daily MidRes records use the 0.25° default.
+ERA5LAND_LowRes defaults to 0.25° for monthly files and uses 0.5° for scalar
+wind speed. All 21 monthly bindings can use `reference.zenodo: auto`.
+OpenBench only selects a bundled DOI when its grid matches the effective
+reference configuration. The daily MidRes records use the 0.25° default.
 Use the cadence and grid in the table when interpreting legacy filenames.
 
 This configuration fetches missing monthly surface net shortwave radiation files.
@@ -20,9 +21,6 @@ This configuration fetches missing monthly surface net shortwave radiation files
 reference:
   data_root: /path/to/Reference/Grid/LowRes
   Surface_Net_SW_Radiation: ERA5LAND_LowRes
-  overrides:
-    ERA5LAND_LowRes:
-      grid_res: 0.25
   zenodo:
     ERA5LAND_LowRes: !include era5-land-lowres-surface-net-sw-radiation.yaml
 ```
@@ -73,9 +71,6 @@ reference:
   data_root: /path/to/Reference/Grid/LowRes
   Precipitation: ERA5LAND_LowRes
   Surface_Net_SW_Radiation: ERA5LAND_LowRes
-  overrides:
-    ERA5LAND_LowRes:
-      grid_res: 0.25
   zenodo:
     ERA5LAND_LowRes:
       variables:

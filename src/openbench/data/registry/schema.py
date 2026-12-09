@@ -55,10 +55,15 @@ class VariableMapping:
     accumulated: Optional[str] = None  # "year" or "run": values are running totals to difference per step
     prefix_fallback: Optional[list[str]] = None  # Alternative file prefix suffixes, e.g., ["_cama_", "_unitcat_"]
     years: Optional[list[int]] = None  # Reference-only coverage; defaults to dataset years.
+    grid_res: Optional[float] = None  # Reference-only spacing when a dataset has mixed grids.
 
     vertical_datum: Optional[dict] = None
 
     def __post_init__(self):
+        if self.grid_res is not None:
+            self.grid_res = float(self.grid_res)
+            if not 0 < self.grid_res <= 180:
+                raise ValueError(f"Invalid reference variable grid_res: {self.grid_res}")
         if self.vertical_datum is None:
             return
         from openbench.data.vertical_datum import normalize_vertical_datum_spec
@@ -91,6 +96,8 @@ class VariableMapping:
             d["prefix_fallback"] = self.prefix_fallback
         if self.years is not None:
             d["years"] = self.years
+        if self.grid_res is not None:
+            d["grid_res"] = self.grid_res
         return d
 
 
@@ -177,6 +184,11 @@ class ReferenceDataset:
 def reference_years(reference: ReferenceDataset, mapping: VariableMapping | None = None) -> list[int] | None:
     """Return binding coverage, falling back to the dataset when unspecified."""
     return getattr(mapping, "years", None) or getattr(reference, "years", None)
+
+
+def reference_grid_res(reference: ReferenceDataset, mapping: VariableMapping | None = None) -> float | None:
+    """Return binding grid spacing, falling back to the dataset grid."""
+    return getattr(mapping, "grid_res", None) or getattr(reference, "grid_res", None)
 
 
 @dataclass

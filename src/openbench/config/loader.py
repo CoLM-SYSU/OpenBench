@@ -1114,21 +1114,20 @@ def _validate_zenodo_concept_doi(doi, path: str) -> str:
     return doi
 
 
-def _validate_zenodo_concepts(entry, evaluation_lookup: dict[str, str], path: str) -> ZenodoConcepts:
+def _validate_zenodo_concepts(entry, evaluation_lookup: dict[str, str], path: str, *, fallback=False) -> ZenodoConcepts:
     variables = entry["variables"]
     if not isinstance(variables, dict) or not variables:
         raise ConfigError(f"{path}.variables must be a non-empty mapping")
     normalized: dict[str, ZenodoConceptOptions] = {}
     doi_keys = {"concept_doi", "concept_dois"}
+    permitted = doi_keys | {"manifest_dataset"}
+    if fallback:
+        permitted.add("grid_res")
     for variable, value in variables.items():
         if not isinstance(variable, str) or not variable.strip():
             raise ConfigError(f"{path}.variables keys must be variable names")
         variable_path = f"{path}.variables.{variable}"
-        if (
-            not isinstance(value, dict)
-            or len(set(value) & doi_keys) != 1
-            or set(value) - (doi_keys | {"manifest_dataset"})
-        ):
+        if not isinstance(value, dict) or len(set(value) & doi_keys) != 1 or set(value) - permitted:
             raise ConfigError(
                 f"{variable_path} requires either concept_doi or concept_dois and allows manifest_dataset"
             )
@@ -1153,8 +1152,13 @@ def _validate_zenodo_concepts(entry, evaluation_lookup: dict[str, str], path: st
             if not isinstance(source, str):
                 raise ConfigError(f"{source_path} must be a dataset name")
             normalized[variable]["manifest_dataset"] = _validate_path_safe_source_name(source, source_path)
+        if "grid_res" in value:
+            grid_res = value["grid_res"]
+            if type(grid_res) not in (int, float) or not 0 < grid_res <= 180:
+                raise ConfigError(f"{variable_path}.grid_res must be a grid spacing in degrees")
+            normalized[variable]["grid_res"] = float(grid_res)
     canonical = _canonicalize_variable_mapping_keys(normalized, evaluation_lookup, path=f"{path}.variables")
-    return ZenodoConcepts(canonical or {})
+    return ZenodoConcepts(canonical or {}, fallback=fallback)
 
 
 def _validate_zenodo_files(
@@ -1164,7 +1168,7 @@ def _validate_zenodo_files(
         catalog = files("openbench.config").joinpath("zenodo_catalog.yaml")
         entries = yaml.safe_load(catalog.read_text(encoding="utf-8"))
         return {
-            name: ZenodoConcepts(_validate_zenodo_concepts(entry, evaluation_lookup, name).variables, fallback=True)
+            name: _validate_zenodo_concepts(entry, evaluation_lookup, name, fallback=True)
             for name, entry in entries.items()
         }
     if not isinstance(raw, dict):

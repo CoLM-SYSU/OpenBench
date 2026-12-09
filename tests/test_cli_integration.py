@@ -326,6 +326,61 @@ def test_zenodo_catalog_downloads_missing_year_and_uses_local_files_offline(tmp_
     assert not lookups and not downloads
 
 
+@pytest.mark.parametrize("override", [None, 0.25, 0.5])
+def test_zenodo_catalog_keeps_both_era5land_monthly_grids(tmp_path, monkeypatch, override):
+    from openbench.cli.init_cmd import _format_reference_choice, _infer_project_resolution_fields
+    from openbench.config.adapter import effective_reference_layout
+    from openbench.config.loader import load_config
+    from openbench.config.resolver import resolve_all_references
+    from openbench.config.zenodo import prepare_zenodo, reference_download_plan
+    from openbench.data import zenodo_latest
+    from openbench.data.registry.manager import get_registry
+
+    config = _fixture_with_existing_sim_roots(tmp_path, "minimal.yaml")
+    data = yaml.safe_load(config.read_text(encoding="utf-8"))
+    dataset = "ERA5LAND_LowRes"
+    variables = {
+        "Precipitation": (0.25, "ERA5Land_2000_tp_1D_0p1.nc", 24840956),
+        "Surface_Wind_Speed": (0.5, "ERA5LAND_2000_ws_monmean_0p5.nc", 24826723),
+    }
+    data["project"]["years"] = [2000, 2000]
+    data["evaluation"]["variables"] = list(variables)
+    reference = {"data_root": str(tmp_path / "reference"), "zenodo": "auto", **dict.fromkeys(variables, dataset)}
+    if override is not None:
+        reference["overrides"] = {dataset: {"grid_res": override}}
+    data["reference"] = reference
+    config.write_text(yaml.safe_dump(data), encoding="utf-8")
+    queried = []
+
+    def resolve(doi):
+        concept = int(doi.rsplit(".", 1)[1])
+        queried.append(concept)
+        variable, filename = next((name, row[1]) for name, row in variables.items() if row[2] == concept)
+        return concept + 1, {
+            "dataset": dataset,
+            "variable": variable,
+            "years": {"2000": {"filename": filename, "size": 1, "sha256": "a" * 64}},
+        }
+
+    monkeypatch.setattr(zenodo_latest, "resolve_zenodo_manifest", resolve)
+    registry = get_registry()
+    monthly = registry.get_reference(dataset)
+    for variable, (grid, _, _) in variables.items():
+        assert f"grid_res={grid}" in _format_reference_choice(monthly, variable)
+        assert _infer_project_resolution_fields({variable: monthly}, {})["grid_res"] == grid
+    assert registry.get_reference("ERA5LAND", "Month", 0.25, var_name="Precipitation").name == dataset
+    assert registry.get_reference("ERA5LAND", "Month", 0.25, var_name="Surface_Wind_Speed").name == "ERA5LAND_MidRes"
+    selected = prepare_zenodo(load_config(config))
+    assert set(queried) == {concept for grid, _, concept in variables.values() if override in (None, grid)}
+    for ref in resolve_all_references(selected, registry):
+        grid, filename, concept = variables[ref.var_name]
+        layout = effective_reference_layout(selected, ref)
+        assert layout[0].grid_res == (grid if override is None else override)
+        targets, errors = reference_download_plan(selected, ref, layout, registry)
+        assert not errors
+        assert [target.name for _, target in targets] == ([filename] if concept in queried else [])
+
+
 @pytest.fixture
 def annual_smap_config(tmp_path):
     config = _fixture_with_existing_sim_roots(tmp_path, "minimal.yaml")

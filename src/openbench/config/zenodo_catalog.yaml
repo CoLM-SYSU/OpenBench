@@ -57,8 +57,69 @@ CRU_TS_4.08_LowRes:
       concept_doi: 10.5281/zenodo.24979804
 ERA5LAND_LowRes:
   variables:
+    Diurnal_Max_Temperature:
+      concept_doi: 10.5281/zenodo.24837632
+      grid_res: 0.25
+    Diurnal_Min_Temperature:
+      concept_doi: 10.5281/zenodo.24837674
+      grid_res: 0.25
+    Latent_Heat:
+      concept_doi: 10.5281/zenodo.24829213
+      grid_res: 0.25
+    Net_Radiation:
+      concept_doi: 10.5281/zenodo.24909888
+      grid_res: 0.25
+    Precipitation:
+      concept_doi: 10.5281/zenodo.24840956
+      grid_res: 0.25
+    Sensible_Heat:
+      concept_doi: 10.5281/zenodo.24836539
+      grid_res: 0.25
+    Surface_Air_Temperature:
+      concept_doi: 10.5281/zenodo.24837286
+      grid_res: 0.25
+    Surface_Albedo:
+      concept_doi: 10.5281/zenodo.24828832
+      grid_res: 0.25
+    Surface_Downward_LW_Radiation:
+      concept_doi: 10.5281/zenodo.24839038
+      grid_res: 0.25
+    Surface_Downward_SW_Radiation:
+      concept_doi: 10.5281/zenodo.24837035
+      grid_res: 0.25
+    Surface_Net_LW_Radiation:
+      concept_doi: 10.5281/zenodo.24835383
+      grid_res: 0.25
+    Surface_Net_SW_Radiation:
+      concept_doi: 10.5281/zenodo.24829172
+      grid_res: 0.25
+    Surface_Pressure:
+      concept_doi: 10.5281/zenodo.24838442
+      grid_res: 0.25
+    Surface_Soil_Moisture:
+      concept_doi: 10.5281/zenodo.24840829
+      grid_res: 0.25
+    Surface_Specific_Humidity:
+      concept_doi: 10.5281/zenodo.24830457
+      grid_res: 0.25
+    Surface_Upward_LW_Radiation:
+      concept_doi: 10.5281/zenodo.24909882
+      grid_res: 0.25
+    Surface_Upward_SW_Radiation:
+      concept_doi: 10.5281/zenodo.24909884
+      grid_res: 0.25
     Surface_Wind_Speed:
       concept_doi: 10.5281/zenodo.24826723
+      grid_res: 0.5
+    Surface_Wind_Speed_U10:
+      concept_doi: 10.5281/zenodo.24840977
+      grid_res: 0.25
+    Surface_Wind_Speed_V10:
+      concept_doi: 10.5281/zenodo.24841558
+      grid_res: 0.25
+    Total_Runoff:
+      concept_doi: 10.5281/zenodo.24831432
+      grid_res: 0.25
 ERA5LAND_MidRes:
   variables:
     Evapotranspiration:

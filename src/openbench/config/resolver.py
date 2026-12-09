@@ -13,15 +13,13 @@ Two modes:
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, Optional
+from dataclasses import dataclass, replace
+from typing import Any, Optional
 
 from openbench.config.provenance import PROVENANCE_FIELDS
 from openbench.config.schema import OpenBenchConfig
+from openbench.data.registry.schema import ReferenceDataset, VariableMapping
 from openbench.util.names import canonical_variable_name, get_mapping_key_case_insensitive
-
-if TYPE_CHECKING:
-    from openbench.data.registry.schema import ReferenceDataset, VariableMapping
 
 logger = logging.getLogger(__name__)
 
@@ -171,7 +169,12 @@ def resolve_reference(
     This is the ONE place that decides: given a user-specified source name
     and simulation context, what ReferenceDataset and VariableMapping to use.
     """
-    ref_ds = registry.get_reference(source_name, sim_tim_res=target_tim_res, sim_grid_res=target_grid_res)
+    variable_context = (
+        {"var_name": var_name} if getattr(registry, "supports_variable_grid_resolution", False) is True else {}
+    )
+    ref_ds = registry.get_reference(
+        source_name, sim_tim_res=target_tim_res, sim_grid_res=target_grid_res, **variable_context
+    )
 
     if ref_ds is None:
         variants = registry.get_resolution_variants(source_name)
@@ -234,6 +237,9 @@ def resolve_reference(
             provenance="registry",
             message=f"Variable '{var_name}' not in {resolved_name}. Available: {available}",
         )
+
+    if isinstance(ref_ds, ReferenceDataset) and isinstance(var_map, VariableMapping) and var_map.grid_res is not None:
+        ref_ds = replace(ref_ds, grid_res=var_map.grid_res)
 
     # Warn if key metadata fields are from low-confidence sources
     ds_prov = getattr(ref_ds, "_provenance", None)

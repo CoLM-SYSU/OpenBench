@@ -159,6 +159,7 @@ def _build_remote_reference(data: dict) -> ReferenceDataset:
 class RemoteRegistrySnapshot:
     """Read-only in-memory registry mirror with remote write-through methods."""
 
+    supports_variable_grid_resolution = True
     RESOLUTION_SUFFIXES = ("_LowRes", "_MidRes", "_HigRes")
     REFERENCE_ALIASES: dict[str, str] = {}
 
@@ -228,6 +229,8 @@ class RemoteRegistrySnapshot:
         name: str,
         sim_tim_res: str | None = None,
         sim_grid_res: float | None = None,
+        *,
+        var_name: str | None = None,
     ) -> ReferenceDataset | None:
         self._ensure_current_target()
         key = normalize_name(name)
@@ -243,7 +246,9 @@ class RemoteRegistrySnapshot:
         if sim_tim_res is None and sim_grid_res is None:
             self.last_resolve_reason = ""
             return None
-        ref, reason = _auto_resolve_variant(variants, sim_tim_res=sim_tim_res, sim_grid_res=sim_grid_res)
+        ref, reason = _auto_resolve_variant(
+            variants, sim_tim_res=sim_tim_res, sim_grid_res=sim_grid_res, var_name=var_name
+        )
         self.last_resolve_reason = reason
         return ref
 

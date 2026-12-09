@@ -462,7 +462,7 @@ Dai_Trenberth_Monthly:
     tim_res: nc
 ERA5LAND_LowRes:
   name: ERA5LAND_LowRes
-  description: ERA5LAND reference dataset (LowRes)
+  description: ERA5-Land monthly reference at 0.25 degrees, with scalar wind speed at 0.5 degrees
   category: Energy
   data_type: grid
   tim_res: Month
@@ -472,7 +472,7 @@ ERA5LAND_LowRes:
   years:
   - 1950
   - 2022
-  grid_res: 0.5
+  grid_res: 0.25
   variables:
     Latent_Heat:
       varname: slhf
@@ -630,6 +630,7 @@ ERA5LAND_LowRes:
       varunit: m s-1
       prefix: ERA5LAND_
       suffix: _ws_monmean_0p5
+      grid_res: 0.5
   _provenance:
     data_groupby: scan
     tim_res: nc

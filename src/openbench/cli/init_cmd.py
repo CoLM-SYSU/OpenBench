@@ -25,7 +25,7 @@ from openbench.core.evaluation_items import (
     selection_variable_name,
 )
 from openbench.core.registry import IMPLEMENTED_METRIC_NAMES, IMPLEMENTED_SCORE_NAMES
-from openbench.data.registry.schema import reference_years
+from openbench.data.registry.schema import reference_grid_res, reference_years
 from openbench.util.names import canonical_variable_name, get_mapping_value_case_insensitive, normalize_name
 
 
@@ -881,12 +881,16 @@ def _simulation_entries_with_defaults(simulation: dict) -> list[dict]:
 
 
 def _infer_project_resolution_fields(selected_refs: dict, simulation: dict) -> dict:
-    refs = [ref for _, ref in _selected_reference_items(selected_refs)]
+    bindings = list(_selected_reference_items(selected_refs))
+    refs = [ref for _, ref in bindings]
     sim_entries = _simulation_entries_with_defaults(simulation)
     sim_tim_res = _common_non_null_value(entry.get("tim_res") for entry in sim_entries)
     sim_grid_res = _common_non_null_value(entry.get("grid_res") for entry in sim_entries)
     ref_tim_res = _common_non_null_value(getattr(ref, "tim_res", None) for ref in refs)
-    ref_grid_res = _common_non_null_value(getattr(ref, "grid_res", None) for ref in refs)
+    ref_grid_res = _common_non_null_value(
+        reference_grid_res(ref, get_mapping_value_case_insensitive(getattr(ref, "variables", {}) or {}, variable))
+        for variable, ref in bindings
+    )
 
     fields = {}
     # Every source must be able to supply the target cadence, so use the
@@ -1437,7 +1441,7 @@ def _parse_freeform_variable_selection(selection: str) -> list[str]:
     return list(variables.values())
 
 
-def _format_reference_choice(ref) -> str:
+def _format_reference_choice(ref, variable: str) -> str:
     details = []
     data_type = getattr(ref, "data_type", None)
     tim_res = getattr(ref, "tim_res", None)
@@ -1445,7 +1449,8 @@ def _format_reference_choice(ref) -> str:
         details.append(str(data_type))
     if tim_res:
         details.append(str(tim_res))
-    grid_res = getattr(ref, "grid_res", None)
+    mapping = get_mapping_value_case_insensitive(getattr(ref, "variables", {}) or {}, variable)
+    grid_res = reference_grid_res(ref, mapping)
     if grid_res is not None:
         details.append(f"grid_res={grid_res}")
     years = getattr(ref, "years", None)
@@ -1690,7 +1695,9 @@ def _render_reference_section(lines: list[str], reference: dict, all_refs: list,
                 for value in (
                     getattr(ref, "data_type", None),
                     getattr(ref, "tim_res", None),
-                    getattr(ref, "grid_res", None),
+                    reference_grid_res(
+                        ref, get_mapping_value_case_insensitive(getattr(ref, "variables", {}) or {}, variable)
+                    ),
                 )
                 if value is not None
             )
@@ -2036,7 +2043,7 @@ def init_cmd(
                             click.echo(f"  {var} - available sources:")
                             click.echo("    [0] skip this variable")
                             for i, ref in enumerate(available, 1):
-                                click.echo(f"    [{i}] {_format_reference_choice(ref)}")
+                                click.echo(f"    [{i}] {_format_reference_choice(ref, var)}")
                             reference_steps.append(
                                 (
                                     var,
