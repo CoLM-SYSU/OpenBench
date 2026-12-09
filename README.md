@@ -717,9 +717,10 @@ The FireCCI v5.1 burned area files include the source provider's corrected
 October–December 2019 fields. Cite the [CEDA source data](https://doi.org/10.5285/3628cb2fdba443588155e15dee8e5352)
 and retain the [ESA Fire CCI terms and acknowledgments](https://artefacts.ceda.ac.uk/licences/specific_licences/esacci_fire_terms_and_conditions.pdf).
 
-MSWEP v2.8 stores monthly mean daily precipitation rates. January 1979
-covers January 2–31. The source [CC BY-NC 4.0 licence](https://creativecommons.org/licenses/by-nc/4.0/)
-applies to the published files.
+The MSWEP v2.8 monthly archive computes mean daily precipitation rates
+after conservative remapping of the daily inputs. The OpenBench daily
+reference uses nearest-neighbor remapping. January 1979 covers January
+2–31 in both archives. [CC BY-NC 4.0 licence](https://creativecommons.org/licenses/by-nc/4.0/)
 
 The MSWX monthly downward longwave and shortwave radiation records both
 include the partial day on January 31, 1979, with source observations through
