@@ -457,6 +457,101 @@ def test_zenodo_catalog_fills_partial_year_without_combining_overlapping_files(
     assert calls == []
 
 
+def test_zenodo_catalog_keeps_smap_composite_variable_caches_separate(tmp_path, monkeypatch):
+    import xarray as xr
+
+    from openbench.config import loader
+    from openbench.config.adapter import build_legacy_namelists
+    from openbench.data import zenodo, zenodo_latest
+    from openbench.data.file_lookup import select_data_files
+    from openbench.runner import local
+
+    config = _fixture_with_existing_sim_roots(tmp_path, "minimal.yaml")
+    data = yaml.safe_load(config.read_text(encoding="utf-8"))
+    dataset, year = "SMAP_L4_0p25_MidRes", 2016
+    doi, record_id = "10.5281/zenodo.991234567", 991234568
+    native_fields = {"Baseflow": "baseflow_flux", "Snow_Depth": "snow_depth"}
+    reference_dir = tmp_path / "reference"
+    reference_dir.mkdir()
+    data["project"].update(years=[year, year], tim_res="Month", output_dir=str(tmp_path / "output"))
+    data["evaluation"]["variables"] = list(native_fields)
+    data["reference"] = {
+        "data_root": str(reference_dir), "zenodo": "auto", **dict.fromkeys(native_fields, dataset),
+    }
+    data["simulation"]["CoLM2024"]["variables"] = {
+        "Baseflow": {"varname": "baseflow_flux", "varunit": "kg m-2 s-1"},
+    }
+    config.write_text(yaml.safe_dump(data), encoding="utf-8")
+    (tmp_path / "sim" / "CoLM2024" / f"{year}.nc").touch()
+
+    bundled_catalog = loader.files("openbench.config").joinpath("zenodo_catalog.yaml")
+    catalog = yaml.safe_load(bundled_catalog.read_text(encoding="utf-8"))
+    catalog[dataset]["variables"]["Snow_Depth"] = {"concept_doi": doi, "annual_cache": True}
+    (tmp_path / bundled_catalog.name).write_text(yaml.safe_dump(catalog), encoding="utf-8")
+    monkeypatch.setattr(loader, "files", lambda _: tmp_path)
+
+    prefix = "SMAP_L4_SM_gph_"
+    native = reference_dir / f"{prefix}{year}01.nc"
+    baseflow = reference_dir / f"{prefix}zenodo_{year}.nc"
+    snow = reference_dir / f"{prefix}zenodo_snow_depth_{year}.nc"
+    xr.Dataset({field: ("time", [1.0]) for field in native_fields.values()}).to_netcdf(native)
+    xr.Dataset({"baseflow_flux": ("time", [2.0])}).to_netcdf(baseflow)
+    payload = tmp_path / f"{prefix}{year}.nc"
+    xr.Dataset({"snow_depth": ("time", [3.0])}).to_netcdf(payload)
+    content = payload.read_bytes()
+    original_native, original_baseflow = native.read_bytes(), baseflow.read_bytes()
+    calls = []
+
+    def resolve(concept):
+        assert concept == doi
+        calls.append(concept)
+        return record_id, {
+            "dataset": dataset,
+            "variable": "Snow_Depth",
+            "years": {str(year): {
+                "filename": payload.name, "size": len(content), "sha256": sha256(content).hexdigest(),
+            }},
+        }
+
+    def fetch(request, *, timeout):
+        calls.append(request.full_url)
+        return BytesIO(content)
+
+    def evaluate(cfg, **kwargs):
+        _, reference, _ = build_legacy_namelists(cfg)
+        for variable, expected in {"Baseflow": baseflow, "Snow_Depth": snow}.items():
+            binding = reference[variable]
+            field = binding[f"{dataset}_varname"]
+            assert field == native_fields[variable]
+            selected, _ = select_data_files(
+                binding[f"{dataset}_dir"], binding[f"{dataset}_prefix"], binding[f"{dataset}_suffix"] or "", year,
+                prefix_fallback=binding[f"{dataset}_prefix_fallback"], candidate_varnames=[field],
+            )
+            assert selected == [str(expected)]
+        assert native.read_bytes() == original_native
+        assert baseflow.read_bytes() == original_baseflow
+        assert snow.read_bytes() == content
+        return {"status": "success"}
+
+    monkeypatch.setattr(zenodo_latest, "resolve_zenodo_manifest", resolve)
+    monkeypatch.setattr(zenodo, "build_opener", lambda *_: SimpleNamespace(open=fetch))
+    monkeypatch.setattr(local, "_run_evaluation_impl", evaluate)
+
+    dry_run = runner.invoke(cli, ["run", str(config), "--dry-run"])
+    assert dry_run.exit_code == 0, dry_run.output
+    assert snow.name in dry_run.output and not snow.exists()
+    assert calls == [doi]
+    calls.clear()
+
+    run = runner.invoke(cli, ["run", str(config)])
+    assert run.exit_code == 0, run.output
+    assert calls == [doi, f"https://zenodo.org/api/records/{record_id}/files/{payload.name}/content"]
+    calls.clear()
+    offline = runner.invoke(cli, ["run", str(config)])
+    assert offline.exit_code == 0, offline.output
+    assert calls == []
+
+
 @pytest.mark.parametrize("override", [None, 0.25, 0.5])
 def test_zenodo_catalog_keeps_both_era5land_monthly_grids(tmp_path, monkeypatch, override):
     from openbench.cli.init_cmd import _format_reference_choice, _infer_project_resolution_fields

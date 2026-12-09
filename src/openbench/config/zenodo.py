@@ -50,8 +50,12 @@ def _annual_cache_prefix(var_map, options) -> str | None:
     if not options.get("annual_cache"):
         return None
     prefix = var_map.prefix or ""
-    _, cached = prefix_candidates(prefix, ["_zenodo_"])
-    return cached if prefix_candidates(prefix, var_map.prefix_fallback) == [prefix, cached] else None
+    prefixes = prefix_candidates(prefix, var_map.prefix_fallback)
+    if len(prefixes) != 2:
+        return None
+    cached = prefixes[1]
+    marker = cached[len(prefix.removesuffix("_")) :]
+    return cached if re.fullmatch(r"_zenodo_(?:[a-z][a-z0-9]*_)*", marker) else None
 
 
 def _local_annual_inputs(directory, var_map, years, cache_prefix, grouping, inventory=None):
@@ -385,7 +389,7 @@ def reference_download_plan(
     if not years:
         return [], []
     if options.get("annual_cache") and cache_prefix is None:
-        return [], [f"Zenodo annual cache for {name} requires the _zenodo_ prefix fallback"]
+        return [], [f"Zenodo annual cache for {name} requires one _zenodo_ prefix fallback"]
     local = _local_annual_inputs(directory, var_map, years, cache_prefix, grouping, inventory=inventory)
     targets, errors = [], []
     for year, files in local.items():

@@ -3569,6 +3569,7 @@ SMAP_L4_0p25_MidRes:
       varname: snow_depth
       varunit: m
       prefix: SMAP_L4_SM_gph_
+      prefix_fallback: [_zenodo_snow_depth_]
   _provenance:
     data_groupby: scan
     tim_res: nc
