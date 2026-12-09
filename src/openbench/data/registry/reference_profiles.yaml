@@ -1528,6 +1528,7 @@ GPCPv3.2:
       varname: sat_gauge_precip
       varunit: mm day-1
       prefix: GPCPMON_L3_
+      prefix_fallback: [_zenodo_]
       suffix: _V3.2
 GRAiCE:
   description: GRAiCE reference dataset (LowRes)

@@ -1122,7 +1122,7 @@ def _validate_zenodo_concepts(entry, evaluation_lookup: dict[str, str], path: st
     doi_keys = {"concept_doi", "concept_dois"}
     permitted = doi_keys | {"manifest_dataset"}
     if fallback:
-        permitted.add("grid_res")
+        permitted.update({"grid_res", "monthly_files"})
     for variable, value in variables.items():
         if not isinstance(variable, str) or not variable.strip():
             raise ConfigError(f"{path}.variables keys must be variable names")
@@ -1157,6 +1157,10 @@ def _validate_zenodo_concepts(entry, evaluation_lookup: dict[str, str], path: st
             if type(grid_res) not in (int, float) or not 0 < grid_res <= 180:
                 raise ConfigError(f"{variable_path}.grid_res must be a grid spacing in degrees")
             normalized[variable]["grid_res"] = float(grid_res)
+        if "monthly_files" in value:
+            if type(value["monthly_files"]) is not bool:
+                raise ConfigError(f"{variable_path}.monthly_files must be a boolean")
+            normalized[variable]["monthly_files"] = value["monthly_files"]
     canonical = _canonicalize_variable_mapping_keys(normalized, evaluation_lookup, path=f"{path}.variables")
     return ZenodoConcepts(canonical or {}, fallback=fallback)
 

@@ -644,7 +644,11 @@ A missing year must be covered by the selected record or already available
 locally. Check and dry-run show the planned paths without downloading them.
 
 For precipitation, the [annual GPCP v3.2 dataset](https://doi.org/10.5281/zenodo.24824611)
-covers 1983–2023 on the original 0.5° monthly grid. Download the
+covers 1983–2023 on the original 0.5° monthly grid. With `reference.zenodo: auto`,
+OpenBench reuses complete local years and downloads only missing or incomplete
+years. The verified annual files use the `GPCPMON_L3_zenodo_` prefix so a
+downloaded year and its monthly files are never read together. To pin a version,
+download the
 [GPCP manifest](docs/manual/gpcpv32-zenodo.yaml) next to the project YAML and
 include it under the registered dataset name. The annual directory can coexist
 with the original monthly files.

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 from dataclasses import replace
 from pathlib import Path
 
@@ -19,7 +20,13 @@ from openbench.config.schema import (
     is_simple_project_name,
 )
 from openbench.data.coordinates import NC_SUFFIXES
-from openbench.data.file_lookup import prefix_candidates, single_file_paths, year_file_paths, year_matches
+from openbench.data.file_lookup import (
+    netcdf_inventory,
+    prefix_candidates,
+    single_file_paths,
+    year_file_paths,
+    year_matches,
+)
 from openbench.util.exceptions import DataProcessingError
 
 logger = logging.getLogger(__name__)
@@ -38,11 +45,44 @@ def configured_zenodo_files(cfg: OpenBenchConfig, resolved_ref) -> ZenodoFile | 
     return None if isinstance(configured, ZenodoConcepts) else configured
 
 
-def _needs_catalog_download(cfg, ref, registry, grid_res) -> bool:
+def _annual_cache_prefix(var_map, options) -> str | None:
+    if not options.get("monthly_files"):
+        return None
+    prefix = var_map.prefix or ""
+    _, cached = prefix_candidates(prefix, ["_zenodo_"])
+    return cached if prefix_candidates(prefix, var_map.prefix_fallback) == [prefix, cached] else None
+
+
+def _local_annual_inputs(directory, var_map, years, cache_prefix, inventory=None):
+    # Keeping the annual file under its own prefix prevents merging it with that year's monthly files.
+    prefix, suffix = var_map.prefix or "", var_map.suffix or ""
+    if cache_prefix is None:
+        return year_matches(directory, prefix, suffix, years, var_map.prefix_fallback, inventory=inventory)
+    if inventory is None:
+        inventory = netcdf_inventory(directory)
+    native = year_matches(directory, prefix, suffix, years, inventory=inventory)
+    cached = year_matches(directory, cache_prefix, suffix, years, inventory=inventory)
+    for year, paths in native.items():
+        archive_names = {f"{cache_prefix}{year}{suffix}{ext}" for ext in NC_SUFFIXES}
+        if cache_files := cached[year]:
+            if len(cache_files) != 1 or Path(cache_files[0]).name not in archive_names:
+                raise DataProcessingError(f"Expected one annual Zenodo cache file for {year} in {directory}")
+            native[year] = cache_files
+            continue
+        names = {Path(path).name for path in paths}
+        if len(paths) == 1 and names & {f"{prefix}{year}{suffix}{ext}" for ext in NC_SUFFIXES}:
+            continue
+        pattern = re.compile(rf"{re.escape(prefix)}{year}[-_]?(0[1-9]|1[0-2]){re.escape(suffix)}\.nc4?$", re.IGNORECASE)
+        if len(paths) != 12 or len({m[1] for name in names if (m := pattern.fullmatch(name))}) != 12:
+            native[year] = []
+    return native
+
+
+def _needs_catalog_download(cfg, ref, registry, options) -> bool:
     ref_ds, var_map, root, directory = effective_reference_layout(cfg, ref)
     if (
         ref_ds.data_type != "grid"
-        or ref_ds.grid_res != grid_res
+        or ref_ds.grid_res != options.get("grid_res", ref.ref_ds.grid_res)
         or var_map is None
         or var_map.compute
         or not root
@@ -63,7 +103,10 @@ def _needs_catalog_download(cfg, ref, registry, grid_res) -> bool:
     if grouping == "year":
         # The remote record may already cover years beyond the bundled reference metadata.
         years = required_reference_years(cfg, registry, ref.var_name, ref_ds, replace(var_map, years=cfg.project.years))
-        matches = year_matches(directory, prefix, suffix, years, var_map.prefix_fallback)
+        cache_prefix = _annual_cache_prefix(var_map, options)
+        if options.get("monthly_files") and cache_prefix is None:
+            return False
+        matches = _local_annual_inputs(directory, var_map, years, cache_prefix)
         return any(not paths for paths in matches.values())
     return False
 
@@ -114,7 +157,7 @@ def prepare_zenodo(cfg: OpenBenchConfig, *, resolved=None, resume=False, output_
             continue
         if previous is None and entry.fallback:
             registry = registry or get_registry()
-            if not _needs_catalog_download(cfg, ref, registry, options.get("grid_res", ref.ref_ds.grid_res)):
+            if not _needs_catalog_download(cfg, ref, registry, options):
                 continue
         if previous is not None and (
             not isinstance(previous, dict) or previous.get("manifest_dataset", dataset) != manifest_dataset
@@ -326,10 +369,15 @@ def reference_download_plan(
     years = required_reference_years(cfg, registry, resolved_ref.var_name, ref_ds, var_map)
     if not years:
         return [], []
-    local = year_matches(directory, prefix, suffix, years, var_map.prefix_fallback, inventory=inventory)
+    options = entry.variables.get(resolved_ref.var_name, {}) if fallback else {}
+    cache_prefix = _annual_cache_prefix(var_map, options)
+    if options.get("monthly_files") and cache_prefix is None:
+        return [], [f"Zenodo annual cache for {name} requires the _zenodo_ prefix fallback"]
+    local = _local_annual_inputs(directory, var_map, years, cache_prefix, inventory=inventory)
     targets, errors = [], []
     for year, files in local.items():
-        if files and (not online or fallback):
+        cached = cache_prefix is not None and files and Path(files[0]).name.startswith(cache_prefix)
+        if files and (not online or (fallback and not cached)):
             continue
         source = manifest.get(year)
         if source is None:
@@ -337,6 +385,13 @@ def reference_download_plan(
             errors.append(f"Zenodo manifest for {name} has no file for {description}")
             continue
         destination = Path(directory) / source.filename
+        if cache_prefix is not None:
+            ext = destination.suffix
+            if ext in NC_SUFFIXES and source.filename == f"{prefix}{year}{suffix}{ext}":
+                destination = destination.with_name(f"{cache_prefix}{year}{suffix}{ext}")
+            else:
+                errors.append(f"Zenodo filename {source.filename!r} for {name} is not the annual file for {year}")
+                continue
         if not any(
             year_file_paths(directory, prefix, year, suffix, inventory=[str(destination)]) for prefix in prefixes
         ):

@@ -426,6 +426,11 @@ GPCC_LowRes:
   variables:
     Precipitation:
       concept_doi: 10.5281/zenodo.24827099
+GPCPv3.2_LowRes:
+  variables:
+    Precipitation:
+      concept_doi: 10.5281/zenodo.24824610
+      monthly_files: true
 GRAiCE_LowRes:
   variables:
     Terrestrial_Water_Storage_Change:
