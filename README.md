@@ -750,9 +750,9 @@ include the partial day on January 31, 1979, with source observations through
 12:00 UTC. The maximum- and minimum-temperature archives average their
 respective daily extrema within each month. Their NetCDF files retain the
 `cell_methods` of the daily inputs, `time: maximum` and `time: minimum`.
-For these MSWX releases, set
-`manifest_dataset: MSWX_0p25_LowRes` alongside the selected variable's Concept
-DOI when using the `MSWX_LowRes` alias.
+With `reference.zenodo: auto`, both monthly MSWX names use the same records for
+their seven shared variables. When setting a Concept DOI explicitly under
+`MSWX_LowRes` for one of these variables, set `manifest_dataset: MSWX_0p25_LowRes`.
 
 Select `MSWX_LowRes` directly for monthly precipitation. The archive retains
 the filenames `Precipitatation_YYYY.nc` and the mean precipitation rate in
@@ -760,10 +760,9 @@ the filenames `Precipitatation_YYYY.nc` and the mean precipitation rate in
 separately processed 0.25° daily grid uses nearest-neighbour remapping.
 [MSWX source and license](https://www.gloh2o.org/mswx/)
 
-The daily Xu AutoML archive uses `ET_Xu_etal_2025_0p25_MidRes`. For the
-`ET_Xu_etal_2025_MidRes` alias, set
-`manifest_dataset: ET_Xu_etal_2025_0p25_MidRes` next to the daily archive's
-Concept DOI. Both names use the default annual layout.
+Both daily Xu AutoML reference names use the same annual files and work with
+`reference.zenodo: auto`. When setting its Concept DOI explicitly under
+`ET_Xu_etal_2025_MidRes`, set `manifest_dataset: ET_Xu_etal_2025_0p25_MidRes`.
 
 Keep the annual layout overrides shown above when pinning an annual SMAPL3
 or GPCP record. With `reference.zenodo: auto`, SMAP L4 daily snow depth and
@@ -817,10 +816,10 @@ For the alternate `Rn-Xu2022_MidRes` name, use the same 0.25° override under
 that name and set `manifest_dataset: Rn-Xu2022_0p25_MidRes` for Net_Radiation.
 
 Two registered names can share one release when they use the same reference
-files. If your project uses the alternate name, add `manifest_dataset` next
-to `concept_doi` for that variable and set it to the dataset ID in the
-published manifest. OpenBench still uses your selected reference's local
-file layout and records the manifest dataset with the pinned version.
+files. When setting a Concept DOI explicitly for an alternate name, add
+`manifest_dataset` next to `concept_doi` for that variable and set it to the
+dataset ID in the published manifest. OpenBench uses your selected reference's
+local file layout and records the manifest dataset with the pinned version.
 
 If one variable is published in several Zenodo records, use `concept_dois`
 in place of `concept_doi` in that variable's configuration. List the public

@@ -184,6 +184,11 @@ ET_Xu_etal_2025_LowRes:
   variables:
     Evapotranspiration:
       concept_doi: 10.5281/zenodo.24985563
+ET_Xu_etal_2025_MidRes:
+  variables:
+    Evapotranspiration:
+      concept_doi: 10.5281/zenodo.24986433
+      manifest_dataset: ET_Xu_etal_2025_0p25_MidRes
 ETMonitor_LowRes:
   variables:
     Urban_Latent_Heat_Flux:
@@ -513,6 +518,27 @@ MSWX_0p25_MidRes:
       concept_doi: 10.5281/zenodo.24989268
 MSWX_LowRes:
   variables:
+    Surface_Downward_LW_Radiation:
+      concept_doi: 10.5281/zenodo.24987524
+      manifest_dataset: MSWX_0p25_LowRes
+    Surface_Downward_SW_Radiation:
+      concept_doi: 10.5281/zenodo.24987754
+      manifest_dataset: MSWX_0p25_LowRes
+    Diurnal_Max_Temperature:
+      concept_doi: 10.5281/zenodo.24988194
+      manifest_dataset: MSWX_0p25_LowRes
+    Diurnal_Min_Temperature:
+      concept_doi: 10.5281/zenodo.24988420
+      manifest_dataset: MSWX_0p25_LowRes
+    Surface_Air_Temperature:
+      concept_doi: 10.5281/zenodo.24988648
+      manifest_dataset: MSWX_0p25_LowRes
+    Surface_Specific_Humidity:
+      concept_doi: 10.5281/zenodo.24988786
+      manifest_dataset: MSWX_0p25_LowRes
+    Surface_Wind_Speed:
+      concept_doi: 10.5281/zenodo.24988838
+      manifest_dataset: MSWX_0p25_LowRes
     Precipitation:
       concept_doi: 10.5281/zenodo.24988942
 SMAP_L4_0p25_MidRes:
