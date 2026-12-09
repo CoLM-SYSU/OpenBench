@@ -404,6 +404,8 @@ GLEAM_v4.2a_LowRes:
   variables:
     Evapotranspiration:
       concept_doi: 10.5281/zenodo.24981476
+    Soil_Evaporation:
+      concept_doi: 10.5281/zenodo.24993300
 globsnow_v3_LowRes:
   variables:
     Snow_Water_Equivalent:
