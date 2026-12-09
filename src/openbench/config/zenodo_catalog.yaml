@@ -440,6 +440,12 @@ HOMTS_LowRes:
   variables:
     Surface_Soil_Temperature:
       concept_doi: 10.5281/zenodo.24989846
+Johnson_etal_2022_LowRes:
+  variables:
+    Lake_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24827304
+    Lake_Fraction:
+      concept_doi: 10.5281/zenodo.24827304
 MCD43A3_LowRes:
   variables:
     Urban_Albedo:
@@ -508,6 +514,10 @@ SMAP_L4_Soil_MidRes:
       concept_doi: 10.5281/zenodo.24984879
     Surface_Soil_Temperature:
       concept_doi: 10.5281/zenodo.24984879
+UpCH4_v0.4_WAD2M_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.24827298
 SMAPL3_LowRes:
   variables:
     Surface_Soil_Moisture:
