@@ -562,6 +562,9 @@ SMAP_L4_0p25_MidRes:
     Baseflow:
       concept_doi: 10.5281/zenodo.24993181
       annual_cache: true
+    Snow_Depth:
+      concept_doi: 10.5281/zenodo.25001790
+      annual_cache: true
 SMAP_L4_LowRes:
   variables:
     Snow_Depth:

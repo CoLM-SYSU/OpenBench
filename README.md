@@ -735,6 +735,7 @@ annual downloads by Concept DOI.
 | GDHY2019ver_LowRes (Crop_Yield_Wheat) | 1981–2016 | [24986381](https://doi.org/10.5281/zenodo.24986381) | [1.0.0](https://doi.org/10.5281/zenodo.24986382) |
 | SMAP_L4_MidRes (Snow_Depth) | 2016–2024 (daily) | [24987978](https://doi.org/10.5281/zenodo.24987978) | [1.0.0](https://doi.org/10.5281/zenodo.24987979) |
 | SMAP_L4_0p25_MidRes (Baseflow) | 2016–2024 (daily) | [24993181](https://doi.org/10.5281/zenodo.24993181) | [1.0.0](https://doi.org/10.5281/zenodo.24993182) |
+| SMAP_L4_0p25_MidRes (Snow_Depth) | 2016–2024 (daily) | [25001790](https://doi.org/10.5281/zenodo.25001790) | [1.0.0](https://doi.org/10.5281/zenodo.25001791) |
 | SMAP_L4_Soil_LowRes | 2016–2024 | [24826659](https://doi.org/10.5281/zenodo.24826659) | [1.0.1](https://doi.org/10.5281/zenodo.24977215) |
 | SMAP_L4_Soil_MidRes | 2016–2024 (daily) | [24984879](https://doi.org/10.5281/zenodo.24984879) | [1.0.0](https://doi.org/10.5281/zenodo.24984880) |
 | FLUXCOM-X-BASE_LowRes | 2001–2020 | [24826712](https://doi.org/10.5281/zenodo.24826712) | [1.0.1](https://doi.org/10.5281/zenodo.24977216) |
@@ -819,8 +820,9 @@ The monthly SMAP snow-depth archive uses the default single-file layout of
 each month from January 2016 through December 2024. Cite the original
 [SMAP L4 SPL4SMGP v7 data](https://doi.org/10.5067/EVKPQZ4AFC4D).
 
-When using annual SMAP baseflow and annual snow depth together, select
-`SMAP_L4_0p25_MidRes` for baseflow and `SMAP_L4_MidRes` for snow depth.
+Select `SMAP_L4_0p25_MidRes` for both daily baseflow and daily snow depth.
+OpenBench caches their annual files separately. The `SMAP_L4_MidRes` snow-depth
+archive also remains available.
 For the alternate `Rn-Xu2022_MidRes` name, use the same 0.25° override under
 that name and set `manifest_dataset: Rn-Xu2022_0p25_MidRes` for Net_Radiation.
 
