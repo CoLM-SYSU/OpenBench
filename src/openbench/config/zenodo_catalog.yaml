@@ -36,6 +36,8 @@ CLARA_3_LowRes:
       concept_doi: 10.5281/zenodo.24989401
     Surface_Upward_LW_Radiation:
       concept_doi: 10.5281/zenodo.24989432
+    Surface_Upward_SW_Radiation:
+      concept_doi: 10.5281/zenodo.24989548
     Surface_Albedo:
       concept_doi: 10.5281/zenodo.24989674
     Net_Radiation:

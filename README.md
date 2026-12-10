@@ -711,6 +711,7 @@ annual downloads by Concept DOI.
 | CLARA_3_LowRes (Surface_Net_LW_Radiation) | 1979–2024 (monthly) | [24989296](https://doi.org/10.5281/zenodo.24989296) | [1.0.0](https://doi.org/10.5281/zenodo.24989297) |
 | CLARA_3_LowRes (Surface_Net_SW_Radiation) | 1979–2024 (monthly) | [24989401](https://doi.org/10.5281/zenodo.24989401) | [1.0.0](https://doi.org/10.5281/zenodo.24989402) |
 | CLARA_3_LowRes (Surface_Upward_LW_Radiation) | 1979–2024 (monthly) | [24989432](https://doi.org/10.5281/zenodo.24989432) | [1.0.0](https://doi.org/10.5281/zenodo.24989433) |
+| CLARA_3_LowRes (Surface_Upward_SW_Radiation) | 1979–2024 (monthly) | [24989548](https://doi.org/10.5281/zenodo.24989548) | [1.0.0](https://doi.org/10.5281/zenodo.24989549) |
 | CLARA_3_LowRes (Surface_Albedo) | 1979–2024 (monthly) | [24989674](https://doi.org/10.5281/zenodo.24989674) | [1.0.0](https://doi.org/10.5281/zenodo.24989675) |
 | FLUXCOM_RS_METEO_Ensemble_LowRes | 2001–2010 (carbon), 2001–2013 (energy) | [24989553](https://doi.org/10.5281/zenodo.24989553) | [1.0.0](https://doi.org/10.5281/zenodo.24989554) |
 | GIWUED_LowRes (Total_Irrigation_Amount) | 2011–2018 (monthly) | [24989947](https://doi.org/10.5281/zenodo.24989947) | [1.0.0](https://doi.org/10.5281/zenodo.24989948) |
