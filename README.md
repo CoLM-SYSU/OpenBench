@@ -704,6 +704,7 @@ annual downloads by Concept DOI.
 | MSWEP_V280_LowRes (Precipitation) | 1979–2020 (monthly) | [24987270](https://doi.org/10.5281/zenodo.24987270) | [1.0.0](https://doi.org/10.5281/zenodo.24987271) |
 | GCOS_LowRes | June 1995–December 2023 | [24980592](https://doi.org/10.5281/zenodo.24980592) | [1.0.0](https://doi.org/10.5281/zenodo.24980593) |
 | GCOS_MidRes | June 1995–December 2023 (daily with gaps) | [24983379](https://doi.org/10.5281/zenodo.24983379) | [1.0.0](https://doi.org/10.5281/zenodo.24983380) |
+| CARE_MidRes (Surface_Downward_LW_Radiation) | 2000–2003 (hourly, native grid) | [25026880](https://doi.org/10.5281/zenodo.25026880) | [1.0.0](https://doi.org/10.5281/zenodo.25026881) |
 | CLARA_3_LowRes (Net_Radiation) | 1979–2024 (monthly) | [24989112](https://doi.org/10.5281/zenodo.24989112) | [1.0.1](https://doi.org/10.5281/zenodo.24991909) |
 | CLARA_3_LowRes (Surface_Downward_LW_Radiation) | 1979–2024 (monthly) | [24989157](https://doi.org/10.5281/zenodo.24989157) | [1.0.0](https://doi.org/10.5281/zenodo.24989158) |
 | CLARA_3_LowRes (Surface_Downward_SW_Radiation) | 1979–2024 (monthly) | [24989232](https://doi.org/10.5281/zenodo.24989232) | [1.0.0](https://doi.org/10.5281/zenodo.24989233) |

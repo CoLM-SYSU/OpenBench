@@ -3,6 +3,11 @@ AH4GUC_LowRes:
   variables:
     Urban_Anthropogenic_Heat_Flux:
       concept_doi: 10.5281/zenodo.24805700
+CARE_MidRes:
+  variables:
+    Surface_Downward_LW_Radiation:
+      concept_doi: 10.5281/zenodo.25026880
+      annual_cache: true
 CERES_EBAF_Ed4.2_LowRes:
   variables:
     Net_Radiation:
