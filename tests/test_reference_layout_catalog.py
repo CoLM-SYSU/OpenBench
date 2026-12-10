@@ -318,8 +318,14 @@ def test_lgs_reco_catalog_distinguishes_the_two_observed_longitude_grids(tmp_pat
         assert _strict_provenance_errors(name, catalog[name]["_provenance"]) == []
 
 
-@pytest.mark.parametrize("name", ["CARE_LowRes", "CARE_MidRes"])
-def test_care_reference_accepts_monthly_files_and_annual_cache(name, tmp_path):
+@pytest.mark.parametrize(
+    ("name", "cache_prefix", "other_prefix"),
+    [
+        ("CARE_LowRes", "CARE_LWDR_zenodo_lowres_", "CARE_LWDR_zenodo_"),
+        ("CARE_MidRes", "CARE_LWDR_zenodo_", "CARE_LWDR_zenodo_lowres_"),
+    ],
+)
+def test_care_reference_accepts_monthly_files_and_own_annual_cache(name, cache_prefix, other_prefix, tmp_path):
     from openbench.config.zenodo import _annual_cache_prefix, _local_annual_inputs
     from openbench.data.file_lookup import select_data_files
 
@@ -329,19 +335,23 @@ def test_care_reference_accepts_monthly_files_and_annual_cache(name, tmp_path):
     native = [tmp_path / f"CARE_LWDR_2000{month:02d}.nc" for month in range(1, 13)]
     for path in native:
         path.touch()
-    cache_prefix = _annual_cache_prefix(binding, {"annual_cache": True})
-    assert cache_prefix == "CARE_LWDR_zenodo_"
+    assert _annual_cache_prefix(binding, {"annual_cache": True}) == cache_prefix
     assert _local_annual_inputs(str(tmp_path), binding, [2000], cache_prefix, "month") == {
         2000: [str(path) for path in native],
     }
     native[-1].unlink()
+    (tmp_path / f"{other_prefix}2000.nc").touch()
     assert _local_annual_inputs(str(tmp_path), binding, [2000], cache_prefix, "month") == {2000: []}
 
-    archive = tmp_path / "CARE_LWDR_zenodo_2000.nc"
+    archive = tmp_path / f"{cache_prefix}2000.nc"
     archive.touch()
     selected, computed = select_data_files(
-        str(tmp_path), binding.prefix, binding.suffix or "", 2000,
-        prefix_fallback=binding.prefix_fallback, candidate_varnames=[binding.varname],
+        str(tmp_path),
+        binding.prefix,
+        binding.suffix or "",
+        2000,
+        prefix_fallback=binding.prefix_fallback,
+        candidate_varnames=[binding.varname],
     )
     assert selected == [str(archive)] and not computed
 
