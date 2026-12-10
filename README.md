@@ -698,12 +698,15 @@ annual downloads by Concept DOI.
 | MSWX_0p25_LowRes (Surface_Wind_Speed) | 1979–2020 (monthly) | [24988838](https://doi.org/10.5281/zenodo.24988838) | [1.0.0](https://doi.org/10.5281/zenodo.24988839) |
 | MSWX_LowRes (Precipitation) | 1979–2020 (monthly) | [24988942](https://doi.org/10.5281/zenodo.24988942) | [1.0.0](https://doi.org/10.5281/zenodo.24988943) |
 | MSWX_0p25_MidRes (Precipitation) | 1979–2020 (daily) | [24989268](https://doi.org/10.5281/zenodo.24989268) | [1.0.0](https://doi.org/10.5281/zenodo.24989269) |
+| MSWX_0p25_MidRes (Surface_Specific_Humidity) | 1979–2019 (daily) | [25020089](https://doi.org/10.5281/zenodo.25020089) | [1.0.0](https://doi.org/10.5281/zenodo.25020090) |
+| MSWX_0p25_MidRes (Surface_Specific_Humidity) | 2020 (daily) | [25026315](https://doi.org/10.5281/zenodo.25026315) | [1.0.0](https://doi.org/10.5281/zenodo.25026316) |
 | MSWEP_0p25_MidRes (Precipitation) | 1979–2020 (daily, from January 2 in 1979) | [24990350](https://doi.org/10.5281/zenodo.24990350) | [1.0.0](https://doi.org/10.5281/zenodo.24990351) |
 | MSWEP_V280_LowRes (Precipitation) | 1979–2020 (monthly) | [24987270](https://doi.org/10.5281/zenodo.24987270) | [1.0.0](https://doi.org/10.5281/zenodo.24987271) |
 | GCOS_LowRes | June 1995–December 2023 | [24980592](https://doi.org/10.5281/zenodo.24980592) | [1.0.0](https://doi.org/10.5281/zenodo.24980593) |
 | GCOS_MidRes | June 1995–December 2023 (daily with gaps) | [24983379](https://doi.org/10.5281/zenodo.24983379) | [1.0.0](https://doi.org/10.5281/zenodo.24983380) |
 | CLARA_3_LowRes (Net_Radiation) | 1979–2024 (monthly) | [24989112](https://doi.org/10.5281/zenodo.24989112) | [1.0.1](https://doi.org/10.5281/zenodo.24991909) |
 | CLARA_3_LowRes (Surface_Downward_LW_Radiation) | 1979–2024 (monthly) | [24989157](https://doi.org/10.5281/zenodo.24989157) | [1.0.0](https://doi.org/10.5281/zenodo.24989158) |
+| CLARA_3_LowRes (Surface_Downward_SW_Radiation) | 1979–2024 (monthly) | [24989232](https://doi.org/10.5281/zenodo.24989232) | [1.0.0](https://doi.org/10.5281/zenodo.24989233) |
 | CLARA_3_LowRes (Surface_Net_LW_Radiation) | 1979–2024 (monthly) | [24989296](https://doi.org/10.5281/zenodo.24989296) | [1.0.0](https://doi.org/10.5281/zenodo.24989297) |
 | CLARA_3_LowRes (Surface_Net_SW_Radiation) | 1979–2024 (monthly) | [24989401](https://doi.org/10.5281/zenodo.24989401) | [1.0.0](https://doi.org/10.5281/zenodo.24989402) |
 | CLARA_3_LowRes (Surface_Upward_LW_Radiation) | 1979–2024 (monthly) | [24989432](https://doi.org/10.5281/zenodo.24989432) | [1.0.0](https://doi.org/10.5281/zenodo.24989433) |
@@ -711,6 +714,7 @@ annual downloads by Concept DOI.
 | FLUXCOM_RS_METEO_Ensemble_LowRes | 2001–2010 (carbon), 2001–2013 (energy) | [24989553](https://doi.org/10.5281/zenodo.24989553) | [1.0.0](https://doi.org/10.5281/zenodo.24989554) |
 | GIWUED_LowRes (Total_Irrigation_Amount) | 2011–2018 (monthly) | [24989947](https://doi.org/10.5281/zenodo.24989947) | [1.0.0](https://doi.org/10.5281/zenodo.24989948) |
 | IMERG_v7_LowRes (Precipitation) | January 1998–March 2025 (monthly) | [24989852](https://doi.org/10.5281/zenodo.24989852) | [1.0.0](https://doi.org/10.5281/zenodo.24989853) |
+| SWAMPS_v3.2_LowRes (Inundation_Fraction) | 1992–2020 (monthly) | [25001912](https://doi.org/10.5281/zenodo.25001912) | [1.0.0](https://doi.org/10.5281/zenodo.25001913) |
 | GLDAS-2.2_MidRes (Ground_Heat) | February 2003–June 2025 | [24984285](https://doi.org/10.5281/zenodo.24984285) | [1.0.0](https://doi.org/10.5281/zenodo.24984286) |
 | globsnow_v3_MidRes | January 1979–May 2018 (seasonal daily retrievals) | [24985374](https://doi.org/10.5281/zenodo.24985374) | [1.0.0](https://doi.org/10.5281/zenodo.24985375) |
 | ESACCI-L4_FIRE-BA-MODIS_LowRes (Burned_Area) | 2001–2020 (monthly) | [24987227](https://doi.org/10.5281/zenodo.24987227) | [1.0.0](https://doi.org/10.5281/zenodo.24987228) |
@@ -718,6 +722,10 @@ annual downloads by Concept DOI.
 | GLEAM_v4.2a_LowRes (Soil_Evaporation) | 1980–2023 | [24993300](https://doi.org/10.5281/zenodo.24993300) | [1.0.0](https://doi.org/10.5281/zenodo.24993301) |
 | GLEAM_v4.2a_LowRes (Canopy_Evaporation) | 1980–2023 | [24994465](https://doi.org/10.5281/zenodo.24994465) | [1.0.0](https://doi.org/10.5281/zenodo.24994466) |
 | GLEAM_v4.2a_LowRes (Open_Water_Evaporation) | 1980–2023 | [24996690](https://doi.org/10.5281/zenodo.24996690) | [1.0.0](https://doi.org/10.5281/zenodo.24996691) |
+| GLEAM_v4.2a_LowRes (Sensible_Heat) | 1980–2023 | [25003004](https://doi.org/10.5281/zenodo.25003004) | [1.0.0](https://doi.org/10.5281/zenodo.25003005) |
+| GLEAM_v4.2a_LowRes (Root_Zone_Soil_Moisture) | 1980–2023 | [25010416](https://doi.org/10.5281/zenodo.25010416) | [1.0.0](https://doi.org/10.5281/zenodo.25010417) |
+| GLEAM_v4.2a_LowRes (Surface_Soil_Moisture) | 1980–2023 | [25012040](https://doi.org/10.5281/zenodo.25012040) | [1.0.0](https://doi.org/10.5281/zenodo.25012041) |
+| GLEAM_v4.2a_LowRes (Canopy_Transpiration) | 1980–2023 | [25015860](https://doi.org/10.5281/zenodo.25015860) | [1.0.0](https://doi.org/10.5281/zenodo.25015861) |
 | ET_Xu_etal_2025_0p25_MidRes (Evapotranspiration) | 1950–2024 (daily) | [24986433](https://doi.org/10.5281/zenodo.24986433) | [1.0.0](https://doi.org/10.5281/zenodo.24986434) |
 | ET_Xu_etal_2025_LowRes | 1950–2024 (monthly) | [24985563](https://doi.org/10.5281/zenodo.24985563) | [1.0.0](https://doi.org/10.5281/zenodo.24985564) |
 | GIMMS_LAI4g_LowRes | 1982–2020 | [24827138](https://doi.org/10.5281/zenodo.24827138) | [1.0.1](https://doi.org/10.5281/zenodo.24977217) |

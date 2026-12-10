@@ -23,6 +23,8 @@ CLARA_3_LowRes:
   variables:
     Surface_Downward_LW_Radiation:
       concept_doi: 10.5281/zenodo.24989157
+    Surface_Downward_SW_Radiation:
+      concept_doi: 10.5281/zenodo.24989232
     Surface_Net_LW_Radiation:
       concept_doi: 10.5281/zenodo.24989296
     Surface_Net_SW_Radiation:
@@ -415,6 +417,14 @@ GLEAM_v4.2a_LowRes:
       concept_doi: 10.5281/zenodo.24994465
     Open_Water_Evaporation:
       concept_doi: 10.5281/zenodo.24996690
+    Sensible_Heat:
+      concept_doi: 10.5281/zenodo.25003004
+    Root_Zone_Soil_Moisture:
+      concept_doi: 10.5281/zenodo.25010416
+    Surface_Soil_Moisture:
+      concept_doi: 10.5281/zenodo.25012040
+    Canopy_Transpiration:
+      concept_doi: 10.5281/zenodo.25015860
 globsnow_v3_LowRes:
   variables:
     Snow_Water_Equivalent:
@@ -518,6 +528,10 @@ MSWX_0p25_MidRes:
   variables:
     Precipitation:
       concept_doi: 10.5281/zenodo.24989268
+    Surface_Specific_Humidity:
+      concept_dois:
+        - 10.5281/zenodo.25020089
+        - 10.5281/zenodo.25026315
 MSWX_LowRes:
   variables:
     Surface_Downward_LW_Radiation:
@@ -577,6 +591,10 @@ SMAP_L4_Soil_MidRes:
       concept_doi: 10.5281/zenodo.24984879
     Surface_Soil_Temperature:
       concept_doi: 10.5281/zenodo.24984879
+SWAMPS_v3.2_LowRes:
+  variables:
+    Inundation_Fraction:
+      concept_doi: 10.5281/zenodo.25001912
 UpCH4_v0.4_WAD2M_LowRes:
   variables:
     Wetland_Methane_Emission:
