@@ -3399,7 +3399,7 @@ Transpiration_Li_etal2024_LowRes:
       prefix: Merged.Tveg.
   _provenance:
     data_groupby: scan
-    tim_res: default
+    tim_res: nc
     grid_res: scan
 Xu_et_al2025_stn:
   name: Xu_et_al2025_stn

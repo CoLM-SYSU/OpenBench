@@ -46,6 +46,16 @@ def test_retained_reference_paths(dataset, variable, path):
     assert _catalog()[dataset]["variables"][variable]["sub_dir"].rstrip("/") == path
 
 
+def test_li_transpiration_uses_the_verified_daily_time_axis():
+    from openbench.config.resolver import _strict_provenance_errors
+
+    name = "Transpiration_Li_etal2024_LowRes"
+    reference = _catalog()[name]
+    assert reference["tim_res"] == "Day"
+    assert reference["years"] == [2000, 2020]
+    assert _strict_provenance_errors(name, reference["_provenance"]) == []
+
+
 @pytest.mark.parametrize("resolution,variable_count", [("LowRes", 7), ("MidRes", 8)])
 def test_mswx_retains_native_fields_when_redundant_folder_suffix_is_removed(resolution, variable_count):
     variables = _catalog()[f"MSWX_0p25_{resolution}"]["variables"]
