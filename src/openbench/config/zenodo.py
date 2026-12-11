@@ -192,7 +192,7 @@ def prepare_zenodo(cfg: OpenBenchConfig, *, resolved=None, resume=False, output_
                 _select_zenodo_record(dataset, variable, manifest_dataset, doi, saved_part, fetched)
                 for doi, saved_part in zip(dois, saved_parts, strict=True)
             )
-            version = _combine_annual_records(parts, f"{dataset}/{variable}")
+            version = _combine_annual_records(parts, f"{dataset}/{variable}", allow_gaps=entry.fallback)
         else:
             version = _select_zenodo_record(
                 dataset, variable, manifest_dataset, options["concept_doi"], previous, fetched
@@ -245,7 +245,9 @@ def _select_zenodo_record(dataset, variable, manifest_dataset, concept_doi, prev
         raise DataProcessingError(str(exc)) from exc
 
 
-def _combine_annual_records(parts: tuple[ZenodoVersion, ...], label: str) -> ZenodoAnnualSeries:
+def _combine_annual_records(
+    parts: tuple[ZenodoVersion, ...], label: str, *, allow_gaps: bool = False
+) -> ZenodoAnnualSeries:
     years: dict[int, ZenodoFile] = {}
     filenames: set[str] = set()
     for part in parts:
@@ -261,7 +263,8 @@ def _combine_annual_records(parts: tuple[ZenodoVersion, ...], label: str) -> Zen
                 raise DataProcessingError(f"Zenodo records for {label} contain duplicate filename {file.filename}")
             years[year] = file
             filenames.add(filename)
-    if len(years) != max(years) - min(years) + 1:
+    # Catalog volumes can be published out of order. The plan checks each requested year.
+    if not allow_gaps and len(years) != max(years) - min(years) + 1:
         raise DataProcessingError(f"Zenodo records for {label} contain missing years")
     return ZenodoAnnualSeries(parts, years)
 

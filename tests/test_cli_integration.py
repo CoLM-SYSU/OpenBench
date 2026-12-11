@@ -1329,6 +1329,40 @@ def test_zenodo_concept_shards_only_download_requested_years_and_pin_resume(shar
     assert not lookups
 
 
+def test_zenodo_catalog_uses_published_years_across_gaps(sharded_smap_config, monkeypatch, tmp_path):
+    from openbench.config import loader
+
+    config, ref_dir, _published, _records, manifests, _lookups = sharded_smap_config
+    first, second = manifests.values()
+    assert set(first["years"]) == {"2024", "2025"}
+    del second["years"]["2026"]
+    project = yaml.safe_load(config.read_text(encoding="utf-8"))
+    catalog = project["reference"]["zenodo"]
+    project["reference"]["zenodo"] = "auto"
+    (tmp_path / "zenodo_catalog.yaml").write_text(yaml.safe_dump(catalog), encoding="utf-8")
+    monkeypatch.setattr(loader, "files", lambda _: tmp_path)
+    (tmp_path / "sim" / "CoLM2024" / "2027.nc").touch()
+
+    project["project"]["years"] = [2027, 2027]
+    config.write_text(yaml.safe_dump(project), encoding="utf-8")
+    published = runner.invoke(cli, ["check", str(config)])
+    assert published.exit_code == 0, published.output
+    assert "SMAPL3_05deg_monthly_2027.nc" in published.output
+    assert "SMAPL3_05deg_monthly_2025.nc" not in published.output
+
+    project["project"]["years"] = [2026, 2027]
+    config.write_text(yaml.safe_dump(project), encoding="utf-8")
+    missing = runner.invoke(cli, ["check", str(config)])
+    assert missing.exit_code == 1, missing.output
+    assert "Zenodo manifest for SMAPL3_LowRes has no file for year 2026" in missing.output
+
+    _write_smap_year(ref_dir / "SMAPL3_05deg_monthly_2026.nc", 2026)
+    covered = runner.invoke(cli, ["check", str(config)])
+    assert covered.exit_code == 0, covered.output
+    assert "SMAPL3_05deg_monthly_2027.nc" in covered.output
+    assert not (ref_dir / "SMAPL3_05deg_monthly_2027.nc").exists()
+
+
 @pytest.mark.parametrize(
     ("failure", "message"),
     [
