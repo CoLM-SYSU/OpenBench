@@ -740,6 +740,7 @@ annual downloads by Concept DOI.
 | GloFlux_LowRes | 2001–2023 (monthly, 0.25°) | [25004320](https://doi.org/10.5281/zenodo.25004320) | [1.0.0](https://doi.org/10.5281/zenodo.25004321) |
 | GloFlux_HigRes | 2001–2023 (monthly, native grid) | [25062161](https://doi.org/10.5281/zenodo.25062161) | [1.0.0](https://doi.org/10.5281/zenodo.25062162) |
 | Rn-Xu2022_0p25_MidRes (Net_Radiation) | 1982–2019 (daily) | [24997374](https://doi.org/10.5281/zenodo.24997374) | [1.0.0](https://doi.org/10.5281/zenodo.24997375) |
+| Transpiration_Li_etal2024_LowRes (Canopy_Transpiration) | 2000–2020 (daily) | [25004531](https://doi.org/10.5281/zenodo.25004531) | [1.0.0](https://doi.org/10.5281/zenodo.25004532) |
 | ET_Xu_etal_2025_0p25_MidRes (Evapotranspiration) | 1950–2024 (daily) | [24986433](https://doi.org/10.5281/zenodo.24986433) | [1.0.0](https://doi.org/10.5281/zenodo.24986434) |
 | ET_Xu_etal_2025_LowRes | 1950–2024 (monthly) | [24985563](https://doi.org/10.5281/zenodo.24985563) | [1.0.0](https://doi.org/10.5281/zenodo.24985564) |
 | GIMMS_LAI4g_LowRes | 1982–2020 | [24827138](https://doi.org/10.5281/zenodo.24827138) | [1.0.1](https://doi.org/10.5281/zenodo.24977217) |

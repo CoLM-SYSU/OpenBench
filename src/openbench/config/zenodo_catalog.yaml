@@ -652,6 +652,10 @@ TEMP_Zhang_etal_2022_LowRes:
       concept_doi: 10.5281/zenodo.24980526
     Urban_Air_Temperature_Min:
       concept_doi: 10.5281/zenodo.24980526
+Transpiration_Li_etal2024_LowRes:
+  variables:
+    Canopy_Transpiration:
+      concept_doi: 10.5281/zenodo.25004531
 TRIMS_LowRes:
   variables:
     Urban_Surface_Temperature:
