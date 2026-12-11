@@ -535,6 +535,13 @@ remains available under its original names for existing configurations.
 
 ### Download missing references from Zenodo
 
+PyPI release 3.1.3 predates Zenodo reference downloads. To use this feature,
+install the Zenodo download branch in a fresh Python environment.
+
+```bash
+python -m pip install 'colm-openbench @ git+https://github.com/CoLM-SYSU/OpenBench.git@codex/zenodo-auto-download'
+```
+
 Set `reference.zenodo: auto` to use the bundled Concept DOIs for supported
 gridded references. OpenBench checks the configured local reference path first.
 When a file is missing, it follows the Concept DOI to the latest published
