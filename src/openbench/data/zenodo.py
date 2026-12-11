@@ -23,6 +23,7 @@ if TYPE_CHECKING:
 
 _CHUNK_SIZE = 1024 * 1024
 _RANGE_SIZE = 4 * _CHUNK_SIZE
+_PART_RANGE_SIZE = 16 * _CHUNK_SIZE
 _RANGE_WORKERS = 6
 _RANGE_THRESHOLD = 32 * _CHUNK_SIZE
 _USER_AGENT = "OpenBench (+https://github.com/CoLM-SYSU/OpenBench)"
@@ -96,8 +97,8 @@ def verify_local_file(source: ZenodoFile, path: Path) -> None:
     )
 
 
-def _download_range(url: str, total: int, start: int) -> bytes | None:
-    end = min(start + _RANGE_SIZE, total) - 1
+def _download_range(url: str, total: int, start: int, *, range_size: int) -> bytes | None:
+    end = min(start + range_size, total) - 1
     expected = end - start + 1
     data = bytearray()
     opener = build_opener(_ZenodoRedirect())
@@ -124,14 +125,14 @@ def _download_range(url: str, total: int, start: int) -> bytes | None:
             time.sleep(attempt + 1)
 
 
-def _download_ranges(url: str, staged: Path, total: int) -> str | None:
+def _download_ranges(url: str, staged: Path, total: int, *, range_size: int) -> str | None:
     """Limit each HTTP transfer and verify the assembled file in byte order."""
     digest = hashlib.sha256()
-    read_range = partial(_download_range, url, total)
-    batch_size = _RANGE_SIZE * _RANGE_WORKERS
+    read_range = partial(_download_range, url, total, range_size=range_size)
+    batch_size = range_size * _RANGE_WORKERS
     with staged.open("wb") as stream, ThreadPoolExecutor(max_workers=_RANGE_WORKERS) as pool:
         for batch in range(0, total, batch_size):
-            starts = range(batch, min(batch + batch_size, total), _RANGE_SIZE)
+            starts = range(batch, min(batch + batch_size, total), range_size)
             for data in pool.map(read_range, starts):
                 if data is None:
                     return None
@@ -173,11 +174,13 @@ def _validate_download_source(source: ZenodoFile) -> None:
         raise DataProcessingError("Zenodo download requires a non-negative file size")
 
 
-def _download_content(source: ZenodoFile, staged: Path) -> None:
+def _download_content(source: ZenodoFile, staged: Path, *, range_size: int) -> None:
     _validate_download_source(source)
     filename = quote(source.filename, safe="")
     url = f"https://zenodo.org/api/records/{source.record_id:d}/files/{filename}/content"
-    checksum = _download_ranges(url, staged, source.size) if source.size > _RANGE_THRESHOLD else None
+    checksum = (
+        _download_ranges(url, staged, source.size, range_size=range_size) if source.size > _RANGE_THRESHOLD else None
+    )
     if checksum is None:
         checksum = _download_whole(url, staged, source.size)
     if checksum != source.sha256.lower():
@@ -192,7 +195,7 @@ def _assemble_parts(source: ZenodoFile, staged: Path) -> None:
     digest = hashlib.sha256()
     with staged.open("wb") as target:
         for part in source.parts:
-            _download_content(part, part_path)
+            _download_content(part, part_path, range_size=_PART_RANGE_SIZE)
             with part_path.open("rb") as stream:
                 while chunk := stream.read(_CHUNK_SIZE):
                     target.write(chunk)
@@ -214,7 +217,7 @@ def download_missing_file(source: ZenodoFile, destination: Path) -> bool:
             if source.parts:
                 _assemble_parts(source, staged)
             else:
-                _download_content(source, staged)
+                _download_content(source, staged, range_size=_RANGE_SIZE)
 
             # A hard link installs the validated file without overwriting a concurrent writer.
             try:

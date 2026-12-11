@@ -118,6 +118,32 @@ def _range_response(body, status, content_range=None):
     return response
 
 
+def test_split_download_uses_larger_ranges_and_assembles_in_order(tmp_path, monkeypatch):
+    monkeypatch.setattr(zenodo, "_RANGE_THRESHOLD", 4)
+    monkeypatch.setattr(zenodo, "_RANGE_SIZE", 4)
+    monkeypatch.setattr(zenodo, "_PART_RANGE_SIZE", 8)
+    payloads = {"part01": _PAYLOAD[:9], "part02": _PAYLOAD[9:]}
+    parts = tuple(
+        ZenodoFile(12345, name, len(payload), hashlib.sha256(payload).hexdigest()) for name, payload in payloads.items()
+    )
+    requests = []
+
+    def open_part(request, *, timeout):
+        name = request.full_url.split("/")[-2]
+        start, end = map(int, request.get_header("Range").removeprefix("bytes=").split("-"))
+        requests.append((name, start, end))
+        payload = payloads[name]
+        return _range_response(payload[start : end + 1], 206, f"bytes {start}-{end}/{len(payload)}")
+
+    opener = _stub_zenodo(monkeypatch)
+    monkeypatch.setattr(opener, "open", open_part)
+    destination = tmp_path / _SOURCE.filename
+
+    assert zenodo.download_missing_file(replace(_SOURCE, parts=parts), destination)
+    assert destination.read_bytes() == _PAYLOAD
+    assert sorted(requests) == [("part01", 0, 7), ("part01", 8, 8), ("part02", 0, 4)]
+
+
 @pytest.mark.parametrize(
     ("headers", "delay", "ranged"),
     [
