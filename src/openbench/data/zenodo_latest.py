@@ -154,7 +154,8 @@ def _validate_whole_period_entry(entry, record_id: int, label: str) -> tuple[Zen
     from openbench.config.loader import ConfigError, _validate_years, _validate_zenodo_file
 
     try:
-        if not isinstance(entry, dict) or set(entry) != {"filename", "size", "sha256", "coverage"}:
+        fields = {"filename", "size", "sha256", "coverage"}
+        if not isinstance(entry, dict) or not fields <= entry.keys() <= fields | {"parts"}:
             raise ConfigError(f"{label} requires filename, size, sha256 and coverage")
         file = _validate_zenodo_file(entry, record_id, label)
         coverage = entry["coverage"]
@@ -167,13 +168,16 @@ def _validate_whole_period_entry(entry, record_id: int, label: str) -> tuple[Zen
     return file, (start, end)
 
 
-def _validate_public_parts(entry: dict, record_id: int, sizes: dict[str, int], label: str) -> None:
+def _validate_public_parts(entry: dict, record_id: int, sizes: dict[str, int], label: str, *, whole_file: bool) -> None:
     from openbench.config.loader import ConfigError, _validate_zenodo_file
 
     try:
-        if set(entry) != {"filename", "size", "sha256", "parts"}:
-            raise ConfigError(f"{label} requires filename, size, sha256 and parts")
-        file = _validate_zenodo_file(entry, record_id, label)
+        if whole_file:
+            file, _ = _validate_whole_period_entry(entry, record_id, label)
+        else:
+            if set(entry) != {"filename", "size", "sha256", "parts"}:
+                raise ConfigError(f"{label} requires filename, size, sha256 and parts")
+            file = _validate_zenodo_file(entry, record_id, label)
     except ConfigError as exc:
         raise DataProcessingError(str(exc)) from exc
     for part in file.parts:
@@ -210,8 +214,10 @@ def resolve_zenodo_manifest(concept_doi: str) -> tuple[int, dict]:
             for name, entry in entries.items():
                 if not isinstance(entry, dict):
                     raise DataProcessingError(f"{dataset_label} has an invalid file entry for {name}")
-                if not whole_files and "parts" in entry:
-                    _validate_public_parts(entry, record_id, sizes, f"{dataset_label} entry for {name}")
+                if "parts" in entry:
+                    _validate_public_parts(
+                        entry, record_id, sizes, f"{dataset_label} entry for {name}", whole_file=whole_files
+                    )
                     continue
                 filename = entry.get("filename")
                 size = entry.get("size")

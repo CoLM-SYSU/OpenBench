@@ -962,9 +962,11 @@ year from 1979 to 2018.
 The fixed-record configuration above selects one file per dataset. A published
 record with an OpenBench manifest can also supply several whole-period NetCDF
 files under one Concept DOI. Assign that DOI to each evaluation variable you
-want to download. OpenBench fetches one file per missing variable and checks it
-against the selected version before evaluation. A record can also provide
-distinct registered datasets. For example, the [individual GCP model collection](docs/manual/gcp-models-zenodo.md)
+want to download. OpenBench retrieves one NetCDF per missing variable and checks
+it against the selected version before evaluation. A large NetCDF can be stored
+as numbered parts. OpenBench verifies each part and the reassembled NetCDF.
+A record can also provide distinct registered datasets. For example, the
+[individual GCP model collection](docs/manual/gcp-models-zenodo.md)
 uses the same Concept DOI for 21 model and forcing combinations.
 
 | Dataset | Whole-period coverage | Concept DOI | First version with a manifest |

@@ -66,7 +66,8 @@ def test_resolves_public_concept_to_pinned_file_manifest(zenodo_service):
 
 
 @pytest.mark.parametrize("invalid", [None, "missing", "size", "total", "unexpected-key"])
-def test_matches_split_annual_file_against_all_public_objects(zenodo_service, invalid):
+@pytest.mark.parametrize("layout", ["annual", "whole", "shared"])
+def test_matches_split_file_against_all_public_objects(zenodo_service, invalid, layout):
     record, manifest, _ = zenodo_service
     year = manifest["years"]["2026"]
     year["parts"] = [{"size": 600, "sha256": "b" * 64}, {"size": 634, "sha256": "c" * 64}]
@@ -74,6 +75,15 @@ def test_matches_split_annual_file_against_all_public_objects(zenodo_service, in
         year["size"] += 1
     if invalid == "unexpected-key":
         year["parts"][0]["filename"] = "stray.bin"
+    if layout != "annual":
+        dataset = manifest.pop("dataset")
+        variable = manifest.pop("variable")
+        manifest.pop("years")
+        group = {"files": {variable: {**year, "coverage": [2000, 2026]}}}
+        if layout == "shared":
+            manifest["datasets"] = {dataset: group}
+        else:
+            manifest.update(dataset=dataset, **group)
     record["files"][0]["size"] = len(json.dumps(manifest).encode())
     record["files"][1:] = [
         {"key": "ssr_2026.nc.part01", "size": 600},

@@ -810,7 +810,8 @@ def test_zenodo_shared_manifest_plans_a_file_per_variable(annual_smap_config, mo
         assert artifact.filename == variables[ref.var_name] == destination.name
 
 
-def test_zenodo_whole_period_files_use_one_doi_and_keep_resume_version(tmp_path, monkeypatch):
+@pytest.mark.parametrize("split", [False, True])
+def test_zenodo_whole_period_files_use_one_doi_and_keep_resume_version(tmp_path, monkeypatch, split):
     from openbench.config.adapter import build_runner_bindings
     from openbench.data import zenodo, zenodo_latest
     from openbench.runner import local
@@ -851,6 +852,15 @@ def test_zenodo_whole_period_files_use_one_doi_and_keep_resume_version(tmp_path,
     destinations = {
         root / "Heat" / var / "CERES_EBAF_Ed4.2" / filename: var.encode() for var, filename in variables.items()
     }
+    objects = {path.name: contents for path, contents in destinations.items()}
+    if split:
+        variable, filename = next(iter(variables.items()))
+        contents = objects.pop(filename)
+        pieces = (contents[:8], contents[8:])
+        manifest["files"][variable]["parts"] = [
+            {"size": len(piece), "sha256": sha256(piece).hexdigest()} for piece in pieces
+        ]
+        objects.update({f"{filename}.part{index:02d}": piece for index, piece in enumerate(pieces, start=1)})
     lookups, downloaded, evaluations = [], [], []
     record_id = 1235
 
@@ -861,7 +871,7 @@ def test_zenodo_whole_period_files_use_one_doi_and_keep_resume_version(tmp_path,
     def fetch(request, *, timeout):
         downloaded.append(request.full_url)
         filename = request.full_url.split("/")[-2]
-        return BytesIO(next(contents for path, contents in destinations.items() if path.name == filename))
+        return BytesIO(objects[filename])
 
     def evaluate(cfg, *, resume, **_kwargs):
         bindings = build_runner_bindings(cfg)
@@ -909,7 +919,7 @@ def test_zenodo_whole_period_files_use_one_doi_and_keep_resume_version(tmp_path,
     assert result.exit_code == 0, result.output
     assert lookups == [doi, doi, doi]
     assert sorted(downloaded) == sorted(
-        f"https://zenodo.org/api/records/1235/files/{filename}/content" for filename in variables.values()
+        f"https://zenodo.org/api/records/1235/files/{filename}/content" for filename in objects
     )
     metadata = json.loads((output / "run_manifest.json").read_text(encoding="utf-8"))["zenodo_references"][dataset]
     assert {var: entry["file"] for var, entry in metadata.items()} == manifest["files"]
@@ -917,7 +927,7 @@ def test_zenodo_whole_period_files_use_one_doi_and_keep_resume_version(tmp_path,
     record_id = 1236
     result = runner.invoke(cli, ["run", str(config), "--resume"])
     assert result.exit_code == 0, result.output
-    assert lookups == [doi, doi, doi] and len(downloaded) == 2
+    assert lookups == [doi, doi, doi] and len(downloaded) == len(objects)
     assert evaluations == [False, True]
 
     bad_path = next(iter(destinations))
@@ -933,7 +943,7 @@ def test_zenodo_whole_period_files_use_one_doi_and_keep_resume_version(tmp_path,
     assert result.exit_code == 1
     assert "differs from Zenodo record 1236" in result.output
     assert bad_path.read_bytes() == b"changed"
-    assert len(downloaded) == 2
+    assert len(downloaded) == len(objects)
 
 
 def test_zenodo_shared_record_selects_the_same_variable_from_distinct_datasets(tmp_path, monkeypatch):
