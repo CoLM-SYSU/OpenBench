@@ -432,6 +432,28 @@ GLEAM_v4.2a_LowRes:
       concept_doi: 10.5281/zenodo.25012040
     Canopy_Transpiration:
       concept_doi: 10.5281/zenodo.25015860
+GLEAM_v4.2a_MidRes:
+  variables:
+    Evapotranspiration:
+      concept_doi: 10.5281/zenodo.24985620
+    Canopy_Evaporation:
+      concept_doi: 10.5281/zenodo.25005512
+GloFlux_LowRes:
+  variables:
+    Ecosystem_Respiration:
+      concept_doi: 10.5281/zenodo.25004320
+    Gross_Primary_Productivity:
+      concept_doi: 10.5281/zenodo.25004320
+    Net_Ecosystem_Exchange:
+      concept_doi: 10.5281/zenodo.25004320
+GloFlux_HigRes:
+  variables:
+    Ecosystem_Respiration:
+      concept_doi: 10.5281/zenodo.25062161
+    Gross_Primary_Productivity:
+      concept_doi: 10.5281/zenodo.25062161
+    Net_Ecosystem_Exchange:
+      concept_doi: 10.5281/zenodo.25062161
 globsnow_v3_LowRes:
   variables:
     Snow_Water_Equivalent:
@@ -564,6 +586,17 @@ MSWX_LowRes:
       manifest_dataset: MSWX_0p25_LowRes
     Precipitation:
       concept_doi: 10.5281/zenodo.24988942
+Rn-Xu2022_0p25_MidRes:
+  variables:
+    Net_Radiation:
+      concept_doi: 10.5281/zenodo.24997374
+      annual_cache: true
+Rn-Xu2022_MidRes:
+  variables:
+    Net_Radiation:
+      concept_doi: 10.5281/zenodo.24997374
+      manifest_dataset: Rn-Xu2022_0p25_MidRes
+      annual_cache: true
 SMAP_L4_0p25_MidRes:
   variables:
     Baseflow:

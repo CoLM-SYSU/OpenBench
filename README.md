@@ -728,6 +728,11 @@ annual downloads by Concept DOI.
 | GLEAM_v4.2a_LowRes (Root_Zone_Soil_Moisture) | 1980–2023 | [25010416](https://doi.org/10.5281/zenodo.25010416) | [1.0.0](https://doi.org/10.5281/zenodo.25010417) |
 | GLEAM_v4.2a_LowRes (Surface_Soil_Moisture) | 1980–2023 | [25012040](https://doi.org/10.5281/zenodo.25012040) | [1.0.0](https://doi.org/10.5281/zenodo.25012041) |
 | GLEAM_v4.2a_LowRes (Canopy_Transpiration) | 1980–2023 | [25015860](https://doi.org/10.5281/zenodo.25015860) | [1.0.0](https://doi.org/10.5281/zenodo.25015861) |
+| GLEAM_v4.2a_MidRes (Evapotranspiration) | 1980–2023 (daily) | [24985620](https://doi.org/10.5281/zenodo.24985620) | [1.0.0](https://doi.org/10.5281/zenodo.24985621) |
+| GLEAM_v4.2a_MidRes (Canopy_Evaporation) | 1980–2023 (daily) | [25005512](https://doi.org/10.5281/zenodo.25005512) | [1.0.0](https://doi.org/10.5281/zenodo.25005513) |
+| GloFlux_LowRes | 2001–2023 (monthly, 0.25°) | [25004320](https://doi.org/10.5281/zenodo.25004320) | [1.0.0](https://doi.org/10.5281/zenodo.25004321) |
+| GloFlux_HigRes | 2001–2023 (monthly, native grid) | [25062161](https://doi.org/10.5281/zenodo.25062161) | [1.0.0](https://doi.org/10.5281/zenodo.25062162) |
+| Rn-Xu2022_0p25_MidRes (Net_Radiation) | 1982–2019 (daily) | [24997374](https://doi.org/10.5281/zenodo.24997374) | [1.0.0](https://doi.org/10.5281/zenodo.24997375) |
 | ET_Xu_etal_2025_0p25_MidRes (Evapotranspiration) | 1950–2024 (daily) | [24986433](https://doi.org/10.5281/zenodo.24986433) | [1.0.0](https://doi.org/10.5281/zenodo.24986434) |
 | ET_Xu_etal_2025_LowRes | 1950–2024 (monthly) | [24985563](https://doi.org/10.5281/zenodo.24985563) | [1.0.0](https://doi.org/10.5281/zenodo.24985564) |
 | GIMMS_LAI4g_LowRes | 1982–2020 | [24827138](https://doi.org/10.5281/zenodo.24827138) | [1.0.1](https://doi.org/10.5281/zenodo.24977217) |
@@ -779,8 +784,9 @@ Both daily Xu AutoML reference names use the same annual files and work with
 Keep the annual layout overrides shown above when pinning an annual SMAPL3
 or GPCP record. With `reference.zenodo: auto`, SMAP L4 daily snow depth and
 daily baseflow, as well as IMERG monthly precipitation, reuse complete
-local years and download only missing or incomplete years. Each archive
-keeps its observation cadence. The published IMERG archive for 2025 covers
+local years and download only missing or incomplete years. Both 0.25° Rn-Xu
+reference names also reuse complete local monthly inputs and cache missing
+years as annual NetCDFs. Each archive keeps its observation cadence. The published IMERG archive for 2025 covers
 January through March. Use the overrides below when explicitly configuring
 annual IMERG, SMAP L4 snow depth or baseflow, or Rn-Xu with a separate
 subfolder for the annual archive.

@@ -3101,6 +3101,7 @@ Rn-Xu2022_MidRes:
       varname: Rn
       varunit: W m-2
       prefix: AVHRR_Rn_
+      prefix_fallback: [_zenodo_]
 SMAPL3_LowRes:
   name: SMAPL3_LowRes
   description: SMAPL3 reference dataset (LowRes)
@@ -3978,6 +3979,7 @@ Rn-Xu2022_0p25_MidRes:
       varname: Rn
       varunit: W m-2
       prefix: AVHRR_Rn_
+      prefix_fallback: [_zenodo_]
   _provenance:
     data_groupby: profile
     tim_res: profile
