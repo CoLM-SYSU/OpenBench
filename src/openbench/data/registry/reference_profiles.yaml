@@ -1313,6 +1313,94 @@ GDHY2019ver:
       prefix: yield_
       suffix: ''
 
+GDHY2019ver_MajorSeason:
+  scan:
+    layout: grid_composite_children
+    root_sub_dir: Grid/LowRes/Anth/Crop/GDHY2019ver
+  description: GDHY2019 maize and rice yield for the major growing season
+  category: Bio
+  grid_res: 0.5
+  tim_res: Year
+  data_groupby: Year
+  timezone: 0
+  years: [1981, 2016]
+  variables:
+    Crop_Yield_Corn:
+      child: maize_major
+      varname: var
+      varunit: t ha-1
+      prefix: yield_
+      suffix: ''
+    Crop_Yield_Rice:
+      child: rice_major
+      varname: var
+      varunit: t ha-1
+      prefix: yield_
+      suffix: ''
+
+GDHY2019ver_SecondSeason:
+  scan:
+    layout: grid_composite_children
+    root_sub_dir: Grid/LowRes/Anth/Crop/GDHY2019ver
+  description: GDHY2019 maize and rice yield for the second growing season
+  category: Bio
+  grid_res: 0.5
+  tim_res: Year
+  data_groupby: Year
+  timezone: 0
+  years: [1981, 2016]
+  variables:
+    Crop_Yield_Corn:
+      child: maize_second
+      varname: var
+      varunit: t ha-1
+      prefix: yield_
+      suffix: ''
+    Crop_Yield_Rice:
+      child: rice_second
+      varname: var
+      varunit: t ha-1
+      prefix: yield_
+      suffix: ''
+
+GDHY2019ver_WinterWheat:
+  scan:
+    layout: grid_composite_children
+    root_sub_dir: Grid/LowRes/Anth/Crop/GDHY2019ver
+  description: GDHY2019 winter wheat yield
+  category: Bio
+  grid_res: 0.5
+  tim_res: Year
+  data_groupby: Year
+  timezone: 0
+  years: [1981, 2016]
+  variables:
+    Crop_Yield_Wheat:
+      child: wheat_winter
+      varname: var
+      varunit: t ha-1
+      prefix: yield_
+      suffix: ''
+
+GDHY2019ver_SpringWheat:
+  scan:
+    layout: grid_composite_children
+    root_sub_dir: Grid/LowRes/Anth/Crop/GDHY2019ver
+  description: GDHY2019 spring wheat yield
+  category: Bio
+  grid_res: 0.5
+  tim_res: Year
+  data_groupby: Year
+  timezone: 0
+  years: [1981, 2016]
+  variables:
+    Crop_Yield_Wheat:
+      child: wheat_spring
+      varname: var
+      varunit: t ha-1
+      prefix: yield_
+      suffix: ''
+
 GRADES_LowRes:
   tim_res: Month
 GRADES_MidRes:

@@ -46,6 +46,68 @@ def test_retained_reference_paths(dataset, variable, path):
     assert _catalog()[dataset]["variables"][variable]["sub_dir"].rstrip("/") == path
 
 
+def test_gdhy_seasons_are_discoverable_as_distinct_sources(tmp_path):
+    import numpy as np
+    import xarray as xr
+
+    from openbench.config.resolver import _strict_provenance_errors
+    from openbench.data.registry import scanner
+
+    crop_sources = {
+        "GDHY2019ver": {
+            "Crop_Yield_Corn": "maize",
+            "Crop_Yield_Rice": "rice",
+            "Crop_Yield_Soybean": "soybean",
+            "Crop_Yield_Wheat": "wheat",
+        },
+        "GDHY2019ver_MajorSeason": {"Crop_Yield_Corn": "maize_major", "Crop_Yield_Rice": "rice_major"},
+        "GDHY2019ver_SecondSeason": {"Crop_Yield_Corn": "maize_second", "Crop_Yield_Rice": "rice_second"},
+        "GDHY2019ver_WinterWheat": {"Crop_Yield_Wheat": "wheat_winter"},
+        "GDHY2019ver_SpringWheat": {"Crop_Yield_Wheat": "wheat_spring"},
+    }
+    root = tmp_path / "Reference"
+    crop_dir = "Anth/Crop/GDHY2019ver"
+    for crops in crop_sources.values():
+        for child in crops.values():
+            directory = root / "Grid" / "LowRes" / crop_dir / child
+            directory.mkdir(parents=True)
+            xr.Dataset(
+                {"var": (("time", "lat", "lon"), np.ones((1, 2, 2)), {"units": "t ha-1"})},
+                coords={"time": [np.datetime64("2016-01-01")], "lat": [0, 0.5], "lon": [0, 0.5]},
+            ).to_netcdf(directory / "yield_2016.nc")
+
+    groups = scanner.scan_reference_directory(root, max_workers=1)
+    assert {group.base_name for group in groups} == set(crop_sources)
+    scanned_path = tmp_path / "scanned.yaml"
+    scanner.register_scanned_datasets_batch([group.variants["LowRes"] for group in groups], catalog_path=scanned_path)
+    scanned = yaml.safe_load(scanned_path.read_text())
+    registry = registry_manager.RegistryManager(user_dir=tmp_path / "user")
+    expected_layout = ("Year", "Year", 0.5, [1981, 2016])
+    for source, crops in crop_sources.items():
+        name = f"{source}_LowRes"
+        builtin = registry.get_reference(name)
+        registered = scanned[name]
+        assert (builtin.tim_res, builtin.data_groupby, builtin.grid_res, builtin.years) == expected_layout
+        assert tuple(registered[key] for key in ("tim_res", "data_groupby", "grid_res", "years")) == expected_layout
+        assert _strict_provenance_errors(name, builtin._provenance) == []
+        assert set(builtin.variables) == set(registered["variables"]) == set(crops)
+        for variable, child in crops.items():
+            mapping = builtin.variables[variable]
+            registered_mapping = registered["variables"][variable]
+            assert (mapping.sub_dir, mapping.varname, mapping.varunit, mapping.prefix) == (
+                f"{crop_dir}/{child}",
+                "var",
+                "t ha-1",
+                "yield_",
+            )
+            for field in ("sub_dir", "varname", "varunit", "prefix"):
+                assert registered_mapping[field] == getattr(mapping, field)
+
+    for variable in crop_sources["GDHY2019ver"]:
+        names = [ref.name for ref in registry.references_for_variable(variable) if ref.name.startswith("GDHY2019ver")]
+        assert names == [f"{source}_LowRes" for source, crops in crop_sources.items() if variable in crops]
+
+
 def test_li_transpiration_uses_the_verified_daily_time_axis():
     from openbench.config.resolver import _strict_provenance_errors
 

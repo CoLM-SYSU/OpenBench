@@ -1272,6 +1272,114 @@ GDHY2019ver_LowRes:
     data_groupby: profile
     tim_res: profile
     grid_res: profile
+GDHY2019ver_MajorSeason_LowRes:
+  name: GDHY2019ver_MajorSeason_LowRes
+  description: GDHY2019 maize and rice yield for the major growing season
+  category: Bio
+  data_type: grid
+  tim_res: Year
+  data_groupby: Year
+  timezone: 0
+  grid_res: 0.5
+  root_dir: ${OPENBENCH_REF_ROOT}/Grid/LowRes/
+  years:
+  - 1981
+  - 2016
+  variables:
+    Crop_Yield_Corn:
+      sub_dir: Anth/Crop/GDHY2019ver/maize_major
+      varname: var
+      varunit: t ha-1
+      prefix: yield_
+      suffix: ''
+    Crop_Yield_Rice:
+      sub_dir: Anth/Crop/GDHY2019ver/rice_major
+      varname: var
+      varunit: t ha-1
+      prefix: yield_
+      suffix: ''
+  _provenance:
+    data_groupby: profile
+    tim_res: profile
+    grid_res: profile
+GDHY2019ver_SecondSeason_LowRes:
+  name: GDHY2019ver_SecondSeason_LowRes
+  description: GDHY2019 maize and rice yield for the second growing season
+  category: Bio
+  data_type: grid
+  tim_res: Year
+  data_groupby: Year
+  timezone: 0
+  grid_res: 0.5
+  root_dir: ${OPENBENCH_REF_ROOT}/Grid/LowRes/
+  years:
+  - 1981
+  - 2016
+  variables:
+    Crop_Yield_Corn:
+      sub_dir: Anth/Crop/GDHY2019ver/maize_second
+      varname: var
+      varunit: t ha-1
+      prefix: yield_
+      suffix: ''
+    Crop_Yield_Rice:
+      sub_dir: Anth/Crop/GDHY2019ver/rice_second
+      varname: var
+      varunit: t ha-1
+      prefix: yield_
+      suffix: ''
+  _provenance:
+    data_groupby: profile
+    tim_res: profile
+    grid_res: profile
+GDHY2019ver_WinterWheat_LowRes:
+  name: GDHY2019ver_WinterWheat_LowRes
+  description: GDHY2019 winter wheat yield
+  category: Bio
+  data_type: grid
+  tim_res: Year
+  data_groupby: Year
+  timezone: 0
+  grid_res: 0.5
+  root_dir: ${OPENBENCH_REF_ROOT}/Grid/LowRes/
+  years:
+  - 1981
+  - 2016
+  variables:
+    Crop_Yield_Wheat:
+      sub_dir: Anth/Crop/GDHY2019ver/wheat_winter
+      varname: var
+      varunit: t ha-1
+      prefix: yield_
+      suffix: ''
+  _provenance:
+    data_groupby: profile
+    tim_res: profile
+    grid_res: profile
+GDHY2019ver_SpringWheat_LowRes:
+  name: GDHY2019ver_SpringWheat_LowRes
+  description: GDHY2019 spring wheat yield
+  category: Bio
+  data_type: grid
+  tim_res: Year
+  data_groupby: Year
+  timezone: 0
+  grid_res: 0.5
+  root_dir: ${OPENBENCH_REF_ROOT}/Grid/LowRes/
+  years:
+  - 1981
+  - 2016
+  variables:
+    Crop_Yield_Wheat:
+      sub_dir: Anth/Crop/GDHY2019ver/wheat_spring
+      varname: var
+      varunit: t ha-1
+      prefix: yield_
+      suffix: ''
+  _provenance:
+    data_groupby: profile
+    tim_res: profile
+    grid_res: profile
 GEBA:
   name: GEBA
   description: Global Energy Balance Archive station data

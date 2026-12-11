@@ -390,6 +390,12 @@ GDHY2019ver_LowRes:
       concept_doi: 10.5281/zenodo.24986355
     Crop_Yield_Wheat:
       concept_doi: 10.5281/zenodo.24986381
+GDHY2019ver_MajorSeason_LowRes:
+  variables:
+    Crop_Yield_Corn:
+      concept_doi: 10.5281/zenodo.25078532
+    Crop_Yield_Rice:
+      concept_doi: 10.5281/zenodo.25078581
 GGMSEUD_LowRes:
   variables:
     Total_Irrigation_Amount:
