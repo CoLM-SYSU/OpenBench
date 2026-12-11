@@ -581,6 +581,8 @@ MSWX_0p25_LowRes:
       concept_doi: 10.5281/zenodo.24988838
 MSWX_0p25_MidRes:
   variables:
+    Diurnal_Max_Temperature:
+      concept_doi: 10.5281/zenodo.25026444
     Precipitation:
       concept_doi: 10.5281/zenodo.24989268
     Surface_Specific_Humidity:
