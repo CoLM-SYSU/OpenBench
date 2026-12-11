@@ -4,10 +4,11 @@ Select the record for the evaluation variable and matching OpenBench dataset ID.
 Each manifest pins the published record ID, size and SHA-256 for every annual
 NetCDF file. OpenBench downloads only the missing years in the evaluation period.
 
-Download the selected YAML next to the project configuration and include it under
-the corresponding dataset ID in the reference Zenodo mapping. One annual manifest
-can be selected per dataset ID. For an evaluation with several variables from the
-same dataset ID, make the annual files for the other variables available locally.
+Set `reference.zenodo: auto` to use the bundled Concept DOI for each requested
+variable. To pin a published version with one of the YAML manifests in the
+tables below, download the YAML next to the project configuration and include it
+under the corresponding dataset ID. Use the `variables` mapping under that
+dataset ID to choose a Concept DOI for each of several variables explicitly.
 
 ERA5LAND_LowRes defaults to 0.25° for monthly files and uses 0.5° for scalar
 wind speed. All 21 monthly bindings can use `reference.zenodo: auto`.
@@ -15,14 +16,14 @@ OpenBench only selects a bundled DOI when its grid matches the effective
 reference configuration. The daily MidRes records use the 0.25° default.
 Use the cadence and grid in the table when interpreting legacy filenames.
 
-This configuration fetches missing monthly surface net shortwave radiation files.
+This configuration fetches the missing monthly surface net shortwave radiation
+files for the requested evaluation years.
 
 ```yaml
 reference:
   data_root: /path/to/Reference/Grid/LowRes
   Surface_Net_SW_Radiation: ERA5LAND_LowRes
-  zenodo:
-    ERA5LAND_LowRes: !include era5-land-lowres-surface-net-sw-radiation.yaml
+  zenodo: auto
 ```
 
 ## Follow new versions through a Concept DOI
