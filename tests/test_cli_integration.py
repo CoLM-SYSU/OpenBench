@@ -1239,7 +1239,10 @@ def sharded_smap_config(online_smap_config, monkeypatch):
     return config, ref_dir, published, records, manifests, lookups
 
 
-def test_zenodo_concept_shards_only_download_requested_years_and_pin_resume(sharded_smap_config, monkeypatch, tmp_path):
+@pytest.mark.parametrize("split_year", [False, True])
+def test_zenodo_concept_shards_only_download_requested_years_and_pin_resume(
+    sharded_smap_config, monkeypatch, tmp_path, split_year
+):
     from openbench.config.adapter import build_runner_bindings
     from openbench.data import zenodo
     from openbench.runner import local
@@ -1249,6 +1252,16 @@ def test_zenodo_concept_shards_only_download_requested_years_and_pin_resume(shar
     concepts = list(records)
     output = tmp_path / "output" / "test-minimal"
     filenames = [f"SMAPL3_05deg_monthly_{year}.nc" for year in (2025, 2026)]
+    remote_names = [[filename] for filename in filenames]
+    if split_year:
+        filename = filenames[1]
+        payload = published[filename]
+        remote_names[1] = [f"{filename}.part01", f"{filename}.part02"]
+        pieces = [payload[:3], payload[3:]]
+        published.update(zip(remote_names[1], pieces, strict=True))
+        manifests[concepts[1]]["years"]["2026"]["parts"] = [
+            {"size": len(piece), "sha256": sha256(piece).hexdigest()} for piece in pieces
+        ]
     downloaded = []
     evaluated = []
 
@@ -1283,7 +1296,8 @@ def test_zenodo_concept_shards_only_download_requested_years_and_pin_resume(shar
     assert lookups == concepts * 2
     original_downloads = [
         f"https://zenodo.org/api/records/{record}/files/{filename}/content"
-        for record, filename in zip(records.values(), filenames)
+        for record, names in zip(records.values(), remote_names, strict=True)
+        for filename in names
     ]
     assert downloaded == original_downloads
     saved = provenance()

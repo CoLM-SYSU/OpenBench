@@ -166,27 +166,55 @@ def _download_whole(url: str, staged: Path, expected_size: int) -> str:
     raise DataProcessingError(f"Zenodo file size mismatch at {url}: expected {expected_size}, received {size}")
 
 
+def _validate_download_source(source: ZenodoFile) -> None:
+    if source.filename in {"", ".", ".."} or any(char in source.filename for char in ("/", "\\", "\0")):
+        raise DataProcessingError("Zenodo download requires a plain filename")
+    if source.size < 0:
+        raise DataProcessingError("Zenodo download requires a non-negative file size")
+
+
+def _download_content(source: ZenodoFile, staged: Path) -> None:
+    _validate_download_source(source)
+    filename = quote(source.filename, safe="")
+    url = f"https://zenodo.org/api/records/{source.record_id:d}/files/{filename}/content"
+    checksum = _download_ranges(url, staged, source.size) if source.size > _RANGE_THRESHOLD else None
+    if checksum is None:
+        checksum = _download_whole(url, staged, source.size)
+    if checksum != source.sha256.lower():
+        raise DataProcessingError(f"Zenodo file SHA-256 mismatch: {url}")
+
+
+def _assemble_parts(source: ZenodoFile, staged: Path) -> None:
+    if sum(part.size for part in source.parts) != source.size:
+        raise DataProcessingError("Zenodo part sizes do not match the size of the NetCDF input")
+
+    part_path = staged.with_name("object.part")
+    digest = hashlib.sha256()
+    with staged.open("wb") as target:
+        for part in source.parts:
+            _download_content(part, part_path)
+            with part_path.open("rb") as stream:
+                while chunk := stream.read(_CHUNK_SIZE):
+                    target.write(chunk)
+                    digest.update(chunk)
+    if digest.hexdigest() != source.sha256.lower():
+        raise DataProcessingError(f"Zenodo assembled file SHA-256 mismatch: {source.filename}")
+
+
 def download_missing_file(source: ZenodoFile, destination: Path) -> bool:
     """Install a verified file and return whether this call created it."""
     try:
         if _local_file_exists(destination):
             return False
 
-        if source.filename in {"", ".", ".."} or any(char in source.filename for char in ("/", "\\", "\0")):
-            raise DataProcessingError("Zenodo download requires a plain filename")
-        if source.size < 0:
-            raise DataProcessingError("Zenodo download requires a non-negative file size")
-        filename = quote(source.filename, safe="")
-        url = f"https://zenodo.org/api/records/{source.record_id:d}/files/{filename}/content"
-
+        _validate_download_source(source)
         destination.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=destination.parent, prefix=".openbench-zenodo-") as staging_dir:
             staged = Path(staging_dir) / "download.part"
-            checksum = _download_ranges(url, staged, source.size) if source.size > _RANGE_THRESHOLD else None
-            if checksum is None:
-                checksum = _download_whole(url, staged, source.size)
-            if checksum != source.sha256.lower():
-                raise DataProcessingError(f"Zenodo file SHA-256 mismatch: {url}")
+            if source.parts:
+                _assemble_parts(source, staged)
+            else:
+                _download_content(source, staged)
 
             # A hard link installs the validated file without overwriting a concurrent writer.
             try:

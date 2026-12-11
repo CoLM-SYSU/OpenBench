@@ -14,6 +14,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from openbench.config.loader import ConfigError, _validate_zenodo_years  # noqa: E402
+from openbench.config.zenodo import _file_metadata  # noqa: E402
 from openbench.util.names import canonical_variable_name  # noqa: E402
 
 _RECORD_BYTES = 50_000_000_000
@@ -25,9 +26,7 @@ def _read_annual_yaml(path: Path) -> tuple[int | None, dict]:
     if not isinstance(raw, dict):
         raise ConfigError("The existing YAML must contain a years mapping")
     validated = _validate_zenodo_years(raw.get("years"), 1, str(path))
-    years = {
-        year: {"filename": file.filename, "size": file.size, "sha256": file.sha256} for year, file in validated.items()
-    }
+    years = {year: _file_metadata(file) for year, file in validated.items()}
     return raw.get("record_id"), years
 
 
@@ -84,7 +83,8 @@ def _split_manifest(manifest: dict) -> list[dict]:
 
     def fits(files: dict, data_bytes: int) -> bool:
         manifest_bytes = len(_manifest_json({**manifest, "years": files}).encode())
-        return len(files) < _RECORD_FILES and data_bytes + manifest_bytes <= _RECORD_BYTES
+        data_files = sum(len(entry.get("parts", ())) or 1 for entry in files.values())
+        return data_files < _RECORD_FILES and data_bytes + manifest_bytes <= _RECORD_BYTES
 
     records = []
     files = {}

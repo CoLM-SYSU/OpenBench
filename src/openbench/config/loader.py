@@ -1065,18 +1065,38 @@ def _validate_reference_overrides(raw: Any) -> dict[str, dict[str, Any]]:
     return result
 
 
-def _validate_zenodo_file(entry: dict[str, Any], record_id: int, path: str) -> ZenodoFile:
+def _validate_zenodo_fingerprint(entry: dict[str, Any], path: str) -> tuple[int, str]:
     size = entry["size"]
     if type(size) is not int or size <= 0:
         raise ConfigError(f"{path}.size must be a positive integer")
+    sha256 = entry["sha256"]
+    if not isinstance(sha256, str) or not re.fullmatch(r"[0-9A-Fa-f]{64}", sha256):
+        raise ConfigError(f"{path}.sha256 must be a 64-character hexadecimal digest")
+    return size, sha256.lower()
+
+
+def _validate_zenodo_file(entry: dict[str, Any], record_id: int, path: str) -> ZenodoFile:
+    size, sha256 = _validate_zenodo_fingerprint(entry, path)
     filename = entry["filename"]
     if not isinstance(filename, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*\.(?i:nc4?)", filename):
         raise ConfigError(f"{path}.filename must be a plain NetCDF filename")
     _validate_path_safe_source_name(filename, f"{path}.filename")
-    sha256 = entry["sha256"]
-    if not isinstance(sha256, str) or not re.fullmatch(r"[0-9A-Fa-f]{64}", sha256):
-        raise ConfigError(f"{path}.sha256 must be a 64-character hexadecimal digest")
-    return ZenodoFile(record_id, filename, size, sha256.lower())
+    if "parts" not in entry:
+        return ZenodoFile(record_id, filename, size, sha256)
+
+    entries = entry["parts"]
+    if not isinstance(entries, list) or not 2 <= len(entries) <= 99:
+        raise ConfigError(f"{path}.parts must contain between 2 and 99 objects")
+    parts = []
+    for index, part in enumerate(entries, start=1):
+        part_path = f"{path}.parts[{index}]"
+        if not isinstance(part, dict) or set(part) != {"size", "sha256"}:
+            raise ConfigError(f"{part_path} requires size and sha256")
+        part_size, part_sha256 = _validate_zenodo_fingerprint(part, part_path)
+        parts.append(ZenodoFile(record_id, f"{filename}.part{index:02d}", part_size, part_sha256))
+    if sum(part.size for part in parts) != size:
+        raise ConfigError(f"{path}.parts sizes must add up to {size} bytes")
+    return ZenodoFile(record_id, filename, size, sha256, tuple(parts))
 
 
 _ZENODO_FILE_FIELDS = {"filename", "size", "sha256"}
@@ -1095,8 +1115,11 @@ def _validate_zenodo_years(years: Any, record_id: int, path: str) -> dict[int, Z
         if year in annual_files:
             raise ConfigError(f"{path}.years contains duplicate year {year}")
         file_path = f"{path}.years.{year}"
-        if not isinstance(file_entry, dict) or set(file_entry) != _ZENODO_FILE_FIELDS:
-            raise ConfigError(f"{file_path} requires filename, size and sha256")
+        if not isinstance(file_entry, dict) or set(file_entry) not in (
+            _ZENODO_FILE_FIELDS,
+            _ZENODO_FILE_FIELDS | {"parts"},
+        ):
+            raise ConfigError(f"{file_path} requires filename, size and sha256 with optional parts")
         file = _validate_zenodo_file(file_entry, record_id, file_path)
         filename_key = file.filename.casefold()
         if filename_key in filenames:

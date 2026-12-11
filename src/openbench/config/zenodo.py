@@ -270,7 +270,10 @@ def _combine_annual_records(
 
 
 def _file_metadata(file: ZenodoFile) -> dict:
-    return {"filename": file.filename, "size": file.size, "sha256": file.sha256}
+    entry = {"filename": file.filename, "size": file.size, "sha256": file.sha256}
+    if file.parts:
+        entry["parts"] = [{"size": part.size, "sha256": part.sha256} for part in file.parts]
+    return entry
 
 
 def _version_metadata(version: ZenodoVersion) -> dict:

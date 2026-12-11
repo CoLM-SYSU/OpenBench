@@ -8,10 +8,12 @@ import pytest
 _SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "build_zenodo_manifest.py"
 
 
-def _split(tmp_path, sizes):
+def _split(tmp_path, sizes, parts=None):
     years = {
         str(year): {"filename": f"rain_{year}.nc", "size": size, "sha256": "a" * 64} for year, size in sizes.items()
     }
+    for year, entries in (parts or {}).items():
+        years[str(year)]["parts"] = entries
     source = tmp_path / "manifest.json"
     source.write_text(json.dumps({"years": years}), encoding="utf-8")
     result = subprocess.run(
@@ -43,6 +45,17 @@ def test_split_annual_release_respects_record_limits(tmp_path, sizes, counts):
         assert list(record["years"]) == [str(year) for year in range(int(first), int(last) + 1)]
         manifest_size = len(json.dumps(record, indent=2, sort_keys=True).encode()) + 1
         assert sum(entry["size"] for entry in record["years"].values()) + manifest_size <= 50_000_000_000
+
+
+def test_split_annual_release_counts_parts_as_separate_zenodo_objects(tmp_path):
+    parts = [{"size": 1, "sha256": "b" * 64}] * 51
+    years, result = _split(tmp_path, {2000: 51, 2001: 51}, {2000: parts, 2001: parts})
+
+    assert result.returncode == 0, result.stderr
+    assert [record["years"] for record in json.loads(result.stdout)] == [
+        {"2000": years["2000"]},
+        {"2001": years["2001"]},
+    ]
 
 
 @pytest.mark.parametrize(

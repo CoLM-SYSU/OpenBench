@@ -65,6 +65,29 @@ def test_resolves_public_concept_to_pinned_file_manifest(zenodo_service):
     assert all(not request.has_header("Authorization") for request in requests)
 
 
+@pytest.mark.parametrize("invalid", [None, "missing", "size", "total", "unexpected-key"])
+def test_matches_split_annual_file_against_all_public_objects(zenodo_service, invalid):
+    record, manifest, _ = zenodo_service
+    year = manifest["years"]["2026"]
+    year["parts"] = [{"size": 600, "sha256": "b" * 64}, {"size": 634, "sha256": "c" * 64}]
+    if invalid == "total":
+        year["size"] += 1
+    if invalid == "unexpected-key":
+        year["parts"][0]["filename"] = "stray.bin"
+    record["files"][0]["size"] = len(json.dumps(manifest).encode())
+    record["files"][1:] = [
+        {"key": "ssr_2026.nc.part01", "size": 600},
+        {"key": "ssr_2026.nc.part02", "size": 635 if invalid == "size" else 634},
+    ]
+    if invalid == "missing":
+        record["files"].pop()
+    if invalid:
+        with pytest.raises(DataProcessingError, match="part"):
+            zenodo_latest.resolve_zenodo_manifest(CONCEPT_DOI)
+    else:
+        assert zenodo_latest.resolve_zenodo_manifest(CONCEPT_DOI) == (RECORD_ID, manifest)
+
+
 @pytest.mark.parametrize("limited_url", [DOI_URL, MANIFEST_URL])
 def test_waits_when_zenodo_limits_manifest_lookup(zenodo_service, monkeypatch, limited_url):
     _, manifest, opener = zenodo_service

@@ -53,6 +53,39 @@ def test_download_validates_and_reuses_local_file(tmp_path, monkeypatch):
     assert timeout > 0
 
 
+@pytest.mark.parametrize("bad_checksum", [None, "part", "assembled"])
+def test_download_assembles_and_verifies_parts_in_order(tmp_path, monkeypatch, bad_checksum):
+    payloads = (_PAYLOAD[:5], _PAYLOAD[5:])
+    parts = tuple(
+        ZenodoFile(12345, f"{_SOURCE.filename}.part{index:02d}", len(payload), hashlib.sha256(payload).hexdigest())
+        for index, payload in enumerate(payloads, start=1)
+    )
+    source = replace(_SOURCE, parts=parts)
+    if bad_checksum == "part":
+        source = replace(source, parts=(parts[0], replace(parts[1], sha256="0" * 64)))
+    elif bad_checksum == "assembled":
+        source = replace(source, sha256="0" * 64)
+    opener = _stub_zenodo(monkeypatch)
+    requested = []
+
+    def open_part(request, *, timeout):
+        index = len(requested)
+        requested.append(request.full_url)
+        return io.BytesIO(payloads[index])
+
+    monkeypatch.setattr(opener, "open", open_part)
+    destination = tmp_path / "reference" / _SOURCE.filename
+    if bad_checksum:
+        with pytest.raises(DataProcessingError, match="SHA-256 mismatch"):
+            zenodo.download_missing_file(source, destination)
+        assert list(destination.parent.iterdir()) == []
+    else:
+        assert zenodo.download_missing_file(source, destination)
+        assert destination.read_bytes() == _PAYLOAD
+        assert not zenodo.download_missing_file(source, destination)
+    assert requested == [f"https://zenodo.org/api/records/12345/files/{part.filename}/content" for part in parts]
+
+
 @pytest.mark.parametrize("short_response", [False, True])
 def test_whole_download_retries_an_incomplete_response(tmp_path, monkeypatch, short_response):
     opener = _stub_zenodo(monkeypatch)

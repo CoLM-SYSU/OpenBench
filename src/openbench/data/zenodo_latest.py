@@ -167,6 +167,20 @@ def _validate_whole_period_entry(entry, record_id: int, label: str) -> tuple[Zen
     return file, (start, end)
 
 
+def _validate_public_parts(entry: dict, record_id: int, sizes: dict[str, int], label: str) -> None:
+    from openbench.config.loader import ConfigError, _validate_zenodo_file
+
+    try:
+        if set(entry) != {"filename", "size", "sha256", "parts"}:
+            raise ConfigError(f"{label} requires filename, size, sha256 and parts")
+        file = _validate_zenodo_file(entry, record_id, label)
+    except ConfigError as exc:
+        raise DataProcessingError(str(exc)) from exc
+    for part in file.parts:
+        if sizes.get(part.filename) != part.size:
+            raise DataProcessingError(f"{label} references a missing part or mismatched file size for {part.filename}")
+
+
 def resolve_zenodo_manifest(concept_doi: str) -> tuple[int, dict]:
     """Return the latest version's ID and manifest after checking its public file list."""
     if not isinstance(concept_doi, str) or _DOI_PATTERN.fullmatch(concept_doi) is None:
@@ -196,6 +210,9 @@ def resolve_zenodo_manifest(concept_doi: str) -> tuple[int, dict]:
             for name, entry in entries.items():
                 if not isinstance(entry, dict):
                     raise DataProcessingError(f"{dataset_label} has an invalid file entry for {name}")
+                if not whole_files and "parts" in entry:
+                    _validate_public_parts(entry, record_id, sizes, f"{dataset_label} entry for {name}")
+                    continue
                 filename = entry.get("filename")
                 size = entry.get("size")
                 if (

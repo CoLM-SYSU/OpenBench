@@ -135,12 +135,13 @@ class SimulationEntry:
 
 @dataclass(frozen=True)
 class ZenodoFile:
-    """One NetCDF file from a version-specific, public Zenodo record."""
+    """One NetCDF input and any separate objects needed to assemble it."""
 
     record_id: int
     filename: str
     size: int
     sha256: str
+    parts: tuple[ZenodoFile, ...] = ()
 
 
 class ZenodoConceptOptions(TypedDict, total=False):
