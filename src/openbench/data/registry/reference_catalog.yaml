@@ -4988,6 +4988,27 @@ UpCH4_v0.4_WAD2M_LowRes:
       varunit: mg CH4 m-2 day-1
       sub_dir: Bio/Wetland_Methane_Emission/UpCH4_v0.4_WAD2M
       prefix: UpCH4_v0p4_WAD2M_gridcell_mean
+UpCH4_v0.4_GIEMS2_LowRes:
+  name: UpCH4_v0.4_GIEMS2_LowRes
+  description: UpCH4 v0.4 GIEMS-2 500-model ensemble mean methane emission weighted
+    by freshwater vegetated wetland area and expressed per total grid-cell area.
+    Excludes open water, coastal wetlands, and separate uncertainty fields.
+  category: Carbon
+  data_type: grid
+  tim_res: Month
+  data_groupby: Single
+  timezone: 0
+  root_dir: ${OPENBENCH_REF_ROOT}/Grid/LowRes
+  years:
+  - 2001
+  - 2015
+  grid_res: 0.25
+  variables:
+    Wetland_Methane_Emission:
+      varname: mean_ch4
+      varunit: mg CH4 m-2 day-1
+      sub_dir: Bio/Wetland_Methane_Emission/UpCH4_v0.4_GIEMS2
+      prefix: UpCH4_v0p4_GIEMS2_gridcell_mean
 HSWUD_v8_MidRes:
   name: HSWUD_v8_MidRes
   description: HSWUD v8 monthly gross sectoral water withdrawals per total grid-cell

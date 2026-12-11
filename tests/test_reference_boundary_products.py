@@ -15,6 +15,7 @@ from openbench.data.registry.schema import reference_years
 
 DEPTHS = (5, 10, 15, 20, 40)
 UPCH4 = "UpCH4_v0.4_WAD2M_LowRes"
+UPCH4_GIEMS2 = "UpCH4_v0.4_GIEMS2_LowRes"
 WITHDRAWALS = {
     "Domestic_Water_Withdrawal": "dom",
     "Manufacturing_Water_Withdrawal": "manu",
@@ -57,13 +58,22 @@ def test_bundled_semantic_boundaries(tmp_path):
         assert (item.varname, item.varunit) == ("TS", "degC")
         assert item.prefix == f"HOM_TS{depth}cm_daily_025x025_1960_2017"
         assert item.sub_dir == "Meteo/Root_Zone_Soil_Temperature/HOMTS"
-    up = registry.get_reference(UPCH4)
-    assert set(up.variables) == {"Wetland_Methane_Emission"}
-    assert (up.tim_res, up.data_groupby, up.years) == ("Month", "Single", [2001, 2018])
-    item = up.variables["Wetland_Methane_Emission"]
-    assert (item.varname, item.varunit) == ("mean_ch4", "mg CH4 m-2 day-1")
-    assert not item.compute
-    assert "total grid-cell area" in up.description
+    methane = "Wetland_Methane_Emission"
+    for name, last_year in ((UPCH4, 2018), (UPCH4_GIEMS2, 2015)):
+        up = registry.get_reference(name)
+        assert set(up.variables) == {methane}
+        assert (up.tim_res, up.data_groupby, up.years, up.grid_res) == ("Month", "Single", [2001, last_year], 0.25)
+        item = up.variables[methane]
+        assert (item.varname, item.varunit) == ("mean_ch4", "mg CH4 m-2 day-1")
+        assert not item.compute
+        assert "total grid-cell area" in up.description
+    assert [ref.name for ref in registry.references_for_variable(methane) if ref.name.startswith("UpCH4")] == [
+        UPCH4,
+        UPCH4_GIEMS2,
+    ]
+    giems_methane = registry.get_reference(UPCH4_GIEMS2).variables[methane]
+    assert giems_methane.sub_dir == "Bio/Wetland_Methane_Emission/UpCH4_v0.4_GIEMS2"
+    assert giems_methane.prefix == "UpCH4_v0p4_GIEMS2_gridcell_mean"
 
 
 def test_explicit_scans_and_runtime_selection(tmp_path, monkeypatch):
@@ -72,7 +82,12 @@ def test_explicit_scans_and_runtime_selection(tmp_path, monkeypatch):
     registry = manager.RegistryManager(user_dir=tmp_path / "user")
     root = tmp_path / "Reference"
     expected = {}
-    for name, resolution in (("HOMTS_MidRes", "MidRes"), (UPCH4, "LowRes"), ("HSWUD_v8_MidRes", "MidRes")):
+    for name, resolution in (
+        ("HOMTS_MidRes", "MidRes"),
+        (UPCH4, "LowRes"),
+        (UPCH4_GIEMS2, "LowRes"),
+        ("HSWUD_v8_MidRes", "MidRes"),
+    ):
         ref = registry.get_reference(name)
         for logical, mapping in ref.variables.items():
             path = root / "Grid" / resolution / mapping.sub_dir / (mapping.prefix + ".nc")
@@ -81,7 +96,7 @@ def test_explicit_scans_and_runtime_selection(tmp_path, monkeypatch):
                 mapping.varname,
                 mapping.varunit,
                 "D" if name == "HOMTS_MidRes" else "MS",
-                ("sd_ch4", "var_ch4") if name == UPCH4 else (),
+                ("sd_ch4", "var_ch4") if name in (UPCH4, UPCH4_GIEMS2) else (),
             )
             expected[name, logical] = path
     # The alternate 0cm copy and the six mixed-area/uncertainty raw products are not references.
@@ -99,7 +114,7 @@ def test_explicit_scans_and_runtime_selection(tmp_path, monkeypatch):
             extra=("sd_ch4", "var_ch4"),
         )
     variants = [variant for group in scanner.scan_reference_directory(root) for variant in group.variants.values()]
-    assert {v.registry_name for v in variants} == {"HOMTS_MidRes", UPCH4, "HSWUD_v8_MidRes"}
+    assert {v.registry_name for v in variants} == {"HOMTS_MidRes", UPCH4, UPCH4_GIEMS2, "HSWUD_v8_MidRes"}
     catalog = tmp_path / "catalog.yaml"
     scanner.register_scanned_datasets_batch(variants, catalog_path=catalog)
     result = yaml.safe_load(catalog.read_text())

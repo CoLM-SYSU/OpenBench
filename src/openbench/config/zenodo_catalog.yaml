@@ -396,6 +396,20 @@ GDHY2019ver_MajorSeason_LowRes:
       concept_doi: 10.5281/zenodo.25078532
     Crop_Yield_Rice:
       concept_doi: 10.5281/zenodo.25078581
+GDHY2019ver_SecondSeason_LowRes:
+  variables:
+    Crop_Yield_Corn:
+      concept_doi: 10.5281/zenodo.25078661
+    Crop_Yield_Rice:
+      concept_doi: 10.5281/zenodo.25078719
+GDHY2019ver_WinterWheat_LowRes:
+  variables:
+    Crop_Yield_Wheat:
+      concept_doi: 10.5281/zenodo.25078780
+GDHY2019ver_SpringWheat_LowRes:
+  variables:
+    Crop_Yield_Wheat:
+      concept_doi: 10.5281/zenodo.25078861
 GGMSEUD_LowRes:
   variables:
     Total_Irrigation_Amount:
@@ -654,6 +668,10 @@ UpCH4_v0.4_WAD2M_LowRes:
   variables:
     Wetland_Methane_Emission:
       concept_doi: 10.5281/zenodo.24827298
+UpCH4_v0.4_GIEMS2_LowRes:
+  variables:
+    Wetland_Methane_Emission:
+      concept_doi: 10.5281/zenodo.25078845
 SMAPL3_LowRes:
   variables:
     Surface_Soil_Moisture:
