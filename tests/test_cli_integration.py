@@ -327,6 +327,55 @@ def test_zenodo_catalog_downloads_missing_year_and_uses_local_files_offline(tmp_
     assert not lookups and not downloads
 
 
+def test_zenodo_catalog_reuses_mswep_archive_for_legacy_reference(tmp_path, monkeypatch):
+    from openbench.config import load_config
+    from openbench.config.adapter import effective_reference_layout
+    from openbench.config.resolver import resolve_all_references
+    from openbench.config.zenodo import prepare_zenodo, reference_download_plan
+    from openbench.data import zenodo_latest
+    from openbench.data.registry import manager
+
+    legacy, dataset, variable = "MSWEP_MidRes", "MSWEP_0p25_MidRes", "Precipitation"
+    config = _fixture_with_existing_sim_roots(tmp_path, "minimal.yaml")
+    data = yaml.safe_load(config.read_text(encoding="utf-8"))
+    root = tmp_path / "reference"
+    data["project"].update(years=[2000, 2000], tim_res="Day", grid_res=0.25)
+    data["evaluation"]["variables"] = [variable]
+    data["reference"] = {"data_root": str(root), "zenodo": "auto", variable: legacy}
+    config.write_text(yaml.safe_dump(data), encoding="utf-8")
+
+    references = tmp_path / "registry" / "references"
+    references.mkdir(parents=True)
+    catalog = yaml.safe_load((manager.REGISTRY_DIR / "reference_catalog.yaml").read_text(encoding="utf-8"))
+    (references / "mswep.yaml").write_text(
+        yaml.safe_dump({legacy: {**catalog[dataset], "name": legacy}}),
+        encoding="utf-8",
+    )
+    registry = manager.RegistryManager(user_dir=references.parent)
+    monkeypatch.setattr(manager, "_REGISTRY_CACHE", registry)
+    filename = "Precipitation_2000.nc"
+
+    def resolve(doi):
+        assert doi == "10.5281/zenodo.24990350"
+        return 24990351, {
+            "dataset": dataset,
+            "variable": variable,
+            "years": {"2000": {"filename": filename, "size": 1, "sha256": "a" * 64}},
+        }
+
+    monkeypatch.setattr(zenodo_latest, "resolve_zenodo_manifest", resolve)
+    cfg = load_config(config)
+    ref, = resolve_all_references(cfg, registry, strict=True)
+    assert (ref.status, ref.resolved_name) == ("ok", legacy)
+    pinned = prepare_zenodo(cfg, resolved=[ref])
+    plan, errors = reference_download_plan(pinned, ref, effective_reference_layout(pinned, ref), registry)
+
+    assert not errors
+    (file, target), = plan
+    assert (file.record_id, file.filename) == (24990351, filename)
+    assert target == root / "Water/Precipitation/MSWEP" / filename
+
+
 @pytest.mark.parametrize(
     "name,variable,start,concept,record,separator,archive_prefix,grouping",
     [

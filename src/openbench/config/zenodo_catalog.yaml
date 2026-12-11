@@ -533,6 +533,12 @@ MSWEP_0p25_MidRes:
   variables:
     Precipitation:
       concept_doi: 10.5281/zenodo.24990350
+MSWEP_MidRes:
+  variables:
+    Precipitation:
+      concept_doi: 10.5281/zenodo.24990350
+      grid_res: 0.25
+      manifest_dataset: MSWEP_0p25_MidRes
 MSWEP_V280_LowRes:
   variables:
     Precipitation:

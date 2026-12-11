@@ -182,7 +182,14 @@ def test_builtin_reference_catalog_includes_legacy_station_variable_definitions(
 
 def test_plain_reference_profiles_do_not_override_scanned_file_paths():
     profiles = _load_builtin_yaml("reference_profiles.yaml")
+    catalog = _load_builtin_yaml("reference_catalog.yaml")
     path_keys = {"sub_dir", "prefix", "suffix", "fulllist", "data_groupby"}
+    # These profiles reuse the bundled native filename alongside the annual cache.
+    annual_cache_profiles = {
+        ("GPCPv3.2", "Precipitation"): "GPCPv3.2_LowRes",
+        ("IMERG_v7_LowRes", "Precipitation"): "IMERG_v7_LowRes",
+        ("SMAP_L4_MidRes", "Snow_Depth"): "SMAP_L4_MidRes",
+    }
     offenders = {}
 
     for profile_name, profile in profiles.items():
@@ -191,9 +198,13 @@ def test_plain_reference_profiles_do_not_override_scanned_file_paths():
         for variable_name, variable in (profile.get("variables") or {}).items():
             if not isinstance(variable, dict):
                 continue
-            present = sorted(path_keys & set(variable))
+            present = path_keys & variable.keys()
+            dataset = annual_cache_profiles.get((profile_name, variable_name))
+            if dataset and variable.get("prefix_fallback") == ["_zenodo_"]:
+                native = catalog[dataset]["variables"][variable_name]
+                present -= {key for key in present & {"prefix", "suffix"} if variable[key] == native[key]}
             if present:
-                offenders[f"{profile_name}.{variable_name}"] = present
+                offenders[f"{profile_name}.{variable_name}"] = sorted(present)
 
     assert offenders == {}
 
