@@ -1710,48 +1710,56 @@ GLEAM_v4.3a_LowRes:
       varunit: mm day-1
       sub_dir: Water/Bare_Soil_Evaporation/GLEAM_v4.3a
       prefix: Eb_
+      prefix_fallback: [_zenodo_monthly_]
       suffix: _GLEAM_v4.3a
     Canopy_Evaporation:
       varname: Ei
       varunit: mm day-1
       sub_dir: Water/Canopy_Evaporation/GLEAM_v4.3a
       prefix: Ei_
+      prefix_fallback: [_zenodo_monthly_]
       suffix: _GLEAM_v4.3a
     Evapotranspiration:
       varname: E
       varunit: mm day-1
       sub_dir: Water/Evapotranspiration/GLEAM_v4.3a
       prefix: E_
+      prefix_fallback: [_zenodo_monthly_]
       suffix: _GLEAM_v4.3a
     Open_Water_Evaporation:
       varname: Ew
       varunit: mm day-1
       sub_dir: Water/Open_Water_Evaporation/GLEAM_v4.3a
       prefix: Ew_
+      prefix_fallback: [_zenodo_monthly_]
       suffix: _GLEAM_v4.3a
     Sensible_Heat:
       varname: H
       varunit: W m-2
       sub_dir: Heat/Sensible_Heat/GLEAM_v4.3a
       prefix: H_
+      prefix_fallback: [_zenodo_monthly_]
       suffix: _GLEAM_v4.3a
     Root_Zone_Soil_Moisture:
       varname: SMrz
       varunit: m3 m-3
       sub_dir: Water/Root_Zone_Soil_Moisture/GLEAM_v4.3a
       prefix: SMrz_
+      prefix_fallback: [_zenodo_monthly_]
       suffix: _GLEAM_v4.3a
     Surface_Soil_Moisture:
       varname: SMs
       varunit: m3 m-3
       sub_dir: Water/Surface_Soil_Moisture/GLEAM_v4.3a
       prefix: SMs_
+      prefix_fallback: [_zenodo_monthly_]
       suffix: _GLEAM_v4.3a
     Canopy_Transpiration:
       sub_dir: Water/Canopy_Transpiration/GLEAM_v4.3a
       varname: Et
       varunit: mm day-1
       prefix: Et_
+      prefix_fallback: [_zenodo_monthly_]
       suffix: _GLEAM_v4.3a
 GLEAM_v4.3a_MidRes:
   name: GLEAM_v4.3a_MidRes
@@ -1772,48 +1780,56 @@ GLEAM_v4.3a_MidRes:
       varunit: mm day-1
       sub_dir: Water/Bare_Soil_Evaporation/GLEAM_v4.3a
       prefix: Eb_
+      prefix_fallback: [_zenodo_daily_]
       suffix: _GLEAM_v4.3a
     Canopy_Evaporation:
       varname: Ei
       varunit: mm day-1
       sub_dir: Water/Canopy_Evaporation/GLEAM_v4.3a
       prefix: Ei_
+      prefix_fallback: [_zenodo_daily_]
       suffix: _GLEAM_v4.3a
     Evapotranspiration:
       varname: E
       varunit: mm day-1
       sub_dir: Water/Evapotranspiration/GLEAM_v4.3a
       prefix: E_
+      prefix_fallback: [_zenodo_daily_]
       suffix: _GLEAM_v4.3a
     Open_Water_Evaporation:
       varname: Ew
       varunit: mm day-1
       sub_dir: Water/Open_Water_Evaporation/GLEAM_v4.3a
       prefix: Ew_
+      prefix_fallback: [_zenodo_daily_]
       suffix: _GLEAM_v4.3a
     Sensible_Heat:
       varname: H
       varunit: W m-2
       sub_dir: Heat/Sensible_Heat/GLEAM_v4.3a
       prefix: H_
+      prefix_fallback: [_zenodo_daily_]
       suffix: _GLEAM_v4.3a
     Root_Zone_Soil_Moisture:
       varname: SMrz
       varunit: m3 m-3
       sub_dir: Water/Root_Zone_Soil_Moisture/GLEAM_v4.3a
       prefix: SMrz_
+      prefix_fallback: [_zenodo_daily_]
       suffix: _GLEAM_v4.3a
     Surface_Soil_Moisture:
       varname: SMs
       varunit: m3 m-3
       sub_dir: Water/Surface_Soil_Moisture/GLEAM_v4.3a
       prefix: SMs_
+      prefix_fallback: [_zenodo_daily_]
       suffix: _GLEAM_v4.3a
     Canopy_Transpiration:
       sub_dir: Water/Canopy_Transpiration/GLEAM_v4.3a
       varname: Et
       varunit: mm day-1
       prefix: Et_
+      prefix_fallback: [_zenodo_daily_]
       suffix: _GLEAM_v4.3a
 GLEAM_v4.3b_LowRes:
   name: GLEAM_v4.3b_LowRes
@@ -1834,48 +1850,56 @@ GLEAM_v4.3b_LowRes:
       varunit: mm day-1
       sub_dir: Water/Bare_Soil_Evaporation/GLEAM_v4.3b
       prefix: Eb_
+      prefix_fallback: [_zenodo_monthly_]
       suffix: _GLEAM_v4.3b
     Canopy_Evaporation:
       varname: Ei
       varunit: mm day-1
       sub_dir: Water/Canopy_Evaporation/GLEAM_v4.3b
       prefix: Ei_
+      prefix_fallback: [_zenodo_monthly_]
       suffix: _GLEAM_v4.3b
     Evapotranspiration:
       varname: E
       varunit: mm day-1
       sub_dir: Water/Evapotranspiration/GLEAM_v4.3b
       prefix: E_
+      prefix_fallback: [_zenodo_monthly_]
       suffix: _GLEAM_v4.3b
     Open_Water_Evaporation:
       varname: Ew
       varunit: mm day-1
       sub_dir: Water/Open_Water_Evaporation/GLEAM_v4.3b
       prefix: Ew_
+      prefix_fallback: [_zenodo_monthly_]
       suffix: _GLEAM_v4.3b
     Sensible_Heat:
       varname: H
       varunit: W m-2
       sub_dir: Heat/Sensible_Heat/GLEAM_v4.3b
       prefix: H_
+      prefix_fallback: [_zenodo_monthly_]
       suffix: _GLEAM_v4.3b
     Root_Zone_Soil_Moisture:
       varname: SMrz
       varunit: m3 m-3
       sub_dir: Water/Root_Zone_Soil_Moisture/GLEAM_v4.3b
       prefix: SMrz_
+      prefix_fallback: [_zenodo_monthly_]
       suffix: _GLEAM_v4.3b
     Surface_Soil_Moisture:
       varname: SMs
       varunit: m3 m-3
       sub_dir: Water/Surface_Soil_Moisture/GLEAM_v4.3b
       prefix: SMs_
+      prefix_fallback: [_zenodo_monthly_]
       suffix: _GLEAM_v4.3b
     Canopy_Transpiration:
       sub_dir: Water/Canopy_Transpiration/GLEAM_v4.3b
       varname: Et
       varunit: mm day-1
       prefix: Et_
+      prefix_fallback: [_zenodo_monthly_]
       suffix: _GLEAM_v4.3b
 GLEAM_v4.3b_MidRes:
   name: GLEAM_v4.3b_MidRes
@@ -1896,48 +1920,56 @@ GLEAM_v4.3b_MidRes:
       varunit: mm day-1
       sub_dir: Water/Bare_Soil_Evaporation/GLEAM_v4.3b
       prefix: Eb_
+      prefix_fallback: [_zenodo_daily_]
       suffix: _GLEAM_v4.3b
     Canopy_Evaporation:
       varname: Ei
       varunit: mm day-1
       sub_dir: Water/Canopy_Evaporation/GLEAM_v4.3b
       prefix: Ei_
+      prefix_fallback: [_zenodo_daily_]
       suffix: _GLEAM_v4.3b
     Evapotranspiration:
       varname: E
       varunit: mm day-1
       sub_dir: Water/Evapotranspiration/GLEAM_v4.3b
       prefix: E_
+      prefix_fallback: [_zenodo_daily_]
       suffix: _GLEAM_v4.3b
     Open_Water_Evaporation:
       varname: Ew
       varunit: mm day-1
       sub_dir: Water/Open_Water_Evaporation/GLEAM_v4.3b
       prefix: Ew_
+      prefix_fallback: [_zenodo_daily_]
       suffix: _GLEAM_v4.3b
     Sensible_Heat:
       varname: H
       varunit: W m-2
       sub_dir: Heat/Sensible_Heat/GLEAM_v4.3b
       prefix: H_
+      prefix_fallback: [_zenodo_daily_]
       suffix: _GLEAM_v4.3b
     Root_Zone_Soil_Moisture:
       varname: SMrz
       varunit: m3 m-3
       sub_dir: Water/Root_Zone_Soil_Moisture/GLEAM_v4.3b
       prefix: SMrz_
+      prefix_fallback: [_zenodo_daily_]
       suffix: _GLEAM_v4.3b
     Surface_Soil_Moisture:
       varname: SMs
       varunit: m3 m-3
       sub_dir: Water/Surface_Soil_Moisture/GLEAM_v4.3b
       prefix: SMs_
+      prefix_fallback: [_zenodo_daily_]
       suffix: _GLEAM_v4.3b
     Canopy_Transpiration:
       sub_dir: Water/Canopy_Transpiration/GLEAM_v4.3b
       varname: Et
       varunit: mm day-1
       prefix: Et_
+      prefix_fallback: [_zenodo_daily_]
       suffix: _GLEAM_v4.3b
 GPCC_LowRes:
   category: Water
