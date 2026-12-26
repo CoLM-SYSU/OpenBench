@@ -506,6 +506,111 @@ GLEAM_v4.2a_MidRes:
       concept_doi: 10.5281/zenodo.25081802
     Sensible_Heat:
       concept_doi: 10.5281/zenodo.25081911
+GLEAM_v4.3a_LowRes:
+  variables:
+    Evapotranspiration:
+      concept_doi: 10.5281/zenodo.25195155
+      annual_cache: true
+    Canopy_Transpiration:
+      concept_doi: 10.5281/zenodo.25200495
+      annual_cache: true
+    Canopy_Evaporation:
+      concept_doi: 10.5281/zenodo.25203056
+      annual_cache: true
+    Soil_Evaporation:
+      concept_doi: 10.5281/zenodo.25204642
+      annual_cache: true
+    Open_Water_Evaporation:
+      concept_doi: 10.5281/zenodo.25206825
+      annual_cache: true
+    Sensible_Heat:
+      concept_doi: 10.5281/zenodo.25207497
+      annual_cache: true
+    Surface_Soil_Moisture:
+      concept_doi: 10.5281/zenodo.25208272
+      annual_cache: true
+    Root_Zone_Soil_Moisture:
+      concept_doi: 10.5281/zenodo.25208696
+      annual_cache: true
+GLEAM_v4.3a_MidRes:
+  variables:
+    Evapotranspiration:
+      concept_doi: 10.5281/zenodo.25214921
+      annual_cache: true
+    Canopy_Transpiration:
+      concept_doi: 10.5281/zenodo.25299611
+      annual_cache: true
+    Canopy_Evaporation:
+      concept_doi: 10.5281/zenodo.25311221
+      annual_cache: true
+    Soil_Evaporation:
+      concept_doi: 10.5281/zenodo.25337027
+      annual_cache: true
+    Open_Water_Evaporation:
+      concept_doi: 10.5281/zenodo.25343136
+      annual_cache: true
+    Sensible_Heat:
+      concept_doi: 10.5281/zenodo.25359520
+      annual_cache: true
+    Surface_Soil_Moisture:
+      concept_doi: 10.5281/zenodo.25364691
+      annual_cache: true
+    Root_Zone_Soil_Moisture:
+      concept_doi: 10.5281/zenodo.25367629
+      annual_cache: true
+GLEAM_v4.3b_LowRes:
+  variables:
+    Evapotranspiration:
+      concept_doi: 10.5281/zenodo.25192678
+      annual_cache: true
+    Canopy_Transpiration:
+      concept_doi: 10.5281/zenodo.25199301
+      annual_cache: true
+    Canopy_Evaporation:
+      concept_doi: 10.5281/zenodo.25202212
+      annual_cache: true
+    Soil_Evaporation:
+      concept_doi: 10.5281/zenodo.25204345
+      annual_cache: true
+    Open_Water_Evaporation:
+      concept_doi: 10.5281/zenodo.25206107
+      annual_cache: true
+    Sensible_Heat:
+      concept_doi: 10.5281/zenodo.25207300
+      annual_cache: true
+    Surface_Soil_Moisture:
+      concept_doi: 10.5281/zenodo.25208005
+      annual_cache: true
+    Root_Zone_Soil_Moisture:
+      concept_doi: 10.5281/zenodo.25208561
+      annual_cache: true
+GLEAM_v4.3b_MidRes:
+  variables:
+    Evapotranspiration:
+      concept_doi: 10.5281/zenodo.25208991
+      annual_cache: true
+    Canopy_Transpiration:
+      concept_doi: 10.5281/zenodo.25254381
+      annual_cache: true
+    Canopy_Evaporation:
+      concept_doi: 10.5281/zenodo.25310181
+      annual_cache: true
+    Soil_Evaporation:
+      concept_doi: 10.5281/zenodo.25334227
+      annual_cache: true
+    Open_Water_Evaporation:
+      concept_doi: 10.5281/zenodo.25340011
+      annual_cache: true
+    Sensible_Heat:
+      concept_doi: 10.5281/zenodo.25345534
+      annual_cache: true
+    Surface_Soil_Moisture:
+      concept_doi: 10.5281/zenodo.25362807
+      annual_cache: true
+    Root_Zone_Soil_Moisture:
+      concept_doi: 10.5281/zenodo.25366160
+      annual_cache: true
+
 GloFlux_LowRes:
   variables:
     Ecosystem_Respiration:

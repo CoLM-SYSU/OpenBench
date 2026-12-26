@@ -196,3 +196,30 @@ def test_runoff_and_crop_annual_downloads(tmp_path, monkeypatch, dataset, variab
     download_configured_references(selected)
     assert all(dest.read_bytes() == payload for _, dest in plan)
     assert reference_download_plan(selected, ref, layout, registry) == ([], [])
+
+
+def test_gleam43_annual_bindings_and_frequency_caches(tmp_path):
+    from openbench.config.zenodo import _annual_cache_prefix
+    from openbench.data.file_lookup import select_data_files
+
+    catalog = load_zenodo_catalog()
+    registry = get_registry()
+    concepts = set()
+    for version in ("4.3a", "4.3b"):
+        for resolution, frequency in (("LowRes", "monthly"), ("MidRes", "daily")):
+            dataset = f"GLEAM_v{version}_{resolution}"
+            bindings = catalog[dataset].variables
+            ref = registry.get_reference(dataset)
+            assert len(bindings) == 8
+            assert ref.variables["Soil_Evaporation"].varname == "Eb"
+            for variable, options in bindings.items():
+                concepts.add(options["concept_doi"])
+                mapping = ref.variables[variable]
+                assert _annual_cache_prefix(mapping, options) == f"{mapping.varname}_zenodo_{frequency}_"
+                for label in ("monthly", "daily"):
+                    (tmp_path / f"{mapping.varname}_zenodo_{label}_2005_GLEAM_v{version}.nc").touch()
+                files, _ = select_data_files(
+                    str(tmp_path), mapping.prefix, mapping.suffix, 2005, prefix_fallback=mapping.prefix_fallback
+                )
+                assert files == [str(tmp_path / f"{mapping.varname}_zenodo_{frequency}_2005_GLEAM_v{version}.nc")]
+    assert len(concepts) == 32

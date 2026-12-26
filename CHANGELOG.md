@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- Download GLEAM v4.3a and v4.3b by year from Zenodo for eight variables, with separate monthly and daily caches.
+
 ### Fixed
 - Resolve relative `OPENBENCH_REF_ROOT` values to absolute paths and fall back to the persisted reference root (or keep `${OPENBENCH_REF_ROOT}` unexpanded) when `OPENBENCH_REF_ROOT=""` in `_expand_env_path` and `_resolve_root_relative_path`, preventing double-prepended `Reference/Station/Reference/Station/...` paths and keeping `$OPENBENCH_REF_ROOT_EXTRA` untouched.
 - Catch `ValueError` during `Rank_Histogram` transpose in `only_drawing` when an ensemble simulation carries extra dimensions that do not match the reference.

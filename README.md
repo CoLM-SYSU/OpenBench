@@ -1465,9 +1465,14 @@ check --deep to verify the field and check for conflicting units.
 
 OpenBench supports on-demand downloads for the reference datasets
 listed below. Enable downloads for a project to fetch missing files.
-Sources outside the download catalog still use local files. For example,
-GLEAM v4.3a and v4.3b require local data in this release. Selecting either
-version never substitutes a different GLEAM release.
+Sources outside the download catalog still use local files.
+
+GLEAM v4.3a (1980–2025) and v4.3b (2003–2025) support annual downloads
+for all eight variables. Choose LowRes for monthly means at 0.5° or MidRes
+for daily data at 0.25°. OpenBench caches the two frequencies separately
+and preserves the selected GLEAM version. The regridded data are shared
+with the GLEAM team's permission under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+Please credit [GLEAM](https://www.gleam.eu/) and [Miralles et al. (2025)](https://doi.org/10.1038/s41597-025-04610-y).
 
 In the interactive wizard, **Local** and **Partial** describe estimated coverage
 from filenames or merged station metadata. Neither guarantees complete observations.
@@ -1781,6 +1786,38 @@ annual downloads by Concept DOI.
 | GLEAM_v4.2a_MidRes (Sensible_Heat) | 1980–2023 (daily) | [25081911](https://doi.org/10.5281/zenodo.25081911) | [1.0.0](https://doi.org/10.5281/zenodo.25081912) |
 | GLEAM_v4.2a_MidRes (Soil_Evaporation) | 1980–2023 (daily) | [25081454](https://doi.org/10.5281/zenodo.25081454) | [1.0.0](https://doi.org/10.5281/zenodo.25081455) |
 | GLEAM_v4.2a_MidRes (Surface_Soil_Moisture) | 1980–2023 (daily) | [25081802](https://doi.org/10.5281/zenodo.25081802) | [1.0.0](https://doi.org/10.5281/zenodo.25081803) |
+| GLEAM_v4.3a_LowRes (Evapotranspiration) | 1980–2025 (monthly, 0.5°) | [25195155](https://doi.org/10.5281/zenodo.25195155) | [1.0.0](https://doi.org/10.5281/zenodo.25195156) |
+| GLEAM_v4.3a_LowRes (Canopy_Transpiration) | 1980–2025 (monthly, 0.5°) | [25200495](https://doi.org/10.5281/zenodo.25200495) | [1.0.0](https://doi.org/10.5281/zenodo.25200496) |
+| GLEAM_v4.3a_LowRes (Canopy_Evaporation) | 1980–2025 (monthly, 0.5°) | [25203056](https://doi.org/10.5281/zenodo.25203056) | [1.0.0](https://doi.org/10.5281/zenodo.25203057) |
+| GLEAM_v4.3a_LowRes (Soil_Evaporation) | 1980–2025 (monthly, 0.5°) | [25204642](https://doi.org/10.5281/zenodo.25204642) | [1.0.0](https://doi.org/10.5281/zenodo.25204643) |
+| GLEAM_v4.3a_LowRes (Open_Water_Evaporation) | 1980–2025 (monthly, 0.5°) | [25206825](https://doi.org/10.5281/zenodo.25206825) | [1.0.0](https://doi.org/10.5281/zenodo.25206826) |
+| GLEAM_v4.3a_LowRes (Sensible_Heat) | 1980–2025 (monthly, 0.5°) | [25207497](https://doi.org/10.5281/zenodo.25207497) | [1.0.0](https://doi.org/10.5281/zenodo.25207498) |
+| GLEAM_v4.3a_LowRes (Surface_Soil_Moisture) | 1980–2025 (monthly, 0.5°) | [25208272](https://doi.org/10.5281/zenodo.25208272) | [1.0.0](https://doi.org/10.5281/zenodo.25208273) |
+| GLEAM_v4.3a_LowRes (Root_Zone_Soil_Moisture) | 1980–2025 (monthly, 0.5°) | [25208696](https://doi.org/10.5281/zenodo.25208696) | [1.0.0](https://doi.org/10.5281/zenodo.25208697) |
+| GLEAM_v4.3a_MidRes (Evapotranspiration) | 1980–2025 (daily, 0.25°) | [25214921](https://doi.org/10.5281/zenodo.25214921) | [1.0.0](https://doi.org/10.5281/zenodo.25214922) |
+| GLEAM_v4.3a_MidRes (Canopy_Transpiration) | 1980–2025 (daily, 0.25°) | [25299611](https://doi.org/10.5281/zenodo.25299611) | [1.0.0](https://doi.org/10.5281/zenodo.25299612) |
+| GLEAM_v4.3a_MidRes (Canopy_Evaporation) | 1980–2025 (daily, 0.25°) | [25311221](https://doi.org/10.5281/zenodo.25311221) | [1.0.0](https://doi.org/10.5281/zenodo.25311222) |
+| GLEAM_v4.3a_MidRes (Soil_Evaporation) | 1980–2025 (daily, 0.25°) | [25337027](https://doi.org/10.5281/zenodo.25337027) | [1.0.0](https://doi.org/10.5281/zenodo.25337028) |
+| GLEAM_v4.3a_MidRes (Open_Water_Evaporation) | 1980–2025 (daily, 0.25°) | [25343136](https://doi.org/10.5281/zenodo.25343136) | [1.0.0](https://doi.org/10.5281/zenodo.25343137) |
+| GLEAM_v4.3a_MidRes (Sensible_Heat) | 1980–2025 (daily, 0.25°) | [25359520](https://doi.org/10.5281/zenodo.25359520) | [1.0.0](https://doi.org/10.5281/zenodo.25359521) |
+| GLEAM_v4.3a_MidRes (Surface_Soil_Moisture) | 1980–2025 (daily, 0.25°) | [25364691](https://doi.org/10.5281/zenodo.25364691) | [1.0.0](https://doi.org/10.5281/zenodo.25364692) |
+| GLEAM_v4.3a_MidRes (Root_Zone_Soil_Moisture) | 1980–2025 (daily, 0.25°) | [25367629](https://doi.org/10.5281/zenodo.25367629) | [1.0.0](https://doi.org/10.5281/zenodo.25367630) |
+| GLEAM_v4.3b_LowRes (Evapotranspiration) | 2003–2025 (monthly, 0.5°) | [25192678](https://doi.org/10.5281/zenodo.25192678) | [1.0.0](https://doi.org/10.5281/zenodo.25192679) |
+| GLEAM_v4.3b_LowRes (Canopy_Transpiration) | 2003–2025 (monthly, 0.5°) | [25199301](https://doi.org/10.5281/zenodo.25199301) | [1.0.0](https://doi.org/10.5281/zenodo.25199302) |
+| GLEAM_v4.3b_LowRes (Canopy_Evaporation) | 2003–2025 (monthly, 0.5°) | [25202212](https://doi.org/10.5281/zenodo.25202212) | [1.0.0](https://doi.org/10.5281/zenodo.25202213) |
+| GLEAM_v4.3b_LowRes (Soil_Evaporation) | 2003–2025 (monthly, 0.5°) | [25204345](https://doi.org/10.5281/zenodo.25204345) | [1.0.0](https://doi.org/10.5281/zenodo.25204346) |
+| GLEAM_v4.3b_LowRes (Open_Water_Evaporation) | 2003–2025 (monthly, 0.5°) | [25206107](https://doi.org/10.5281/zenodo.25206107) | [1.0.0](https://doi.org/10.5281/zenodo.25206108) |
+| GLEAM_v4.3b_LowRes (Sensible_Heat) | 2003–2025 (monthly, 0.5°) | [25207300](https://doi.org/10.5281/zenodo.25207300) | [1.0.0](https://doi.org/10.5281/zenodo.25207301) |
+| GLEAM_v4.3b_LowRes (Surface_Soil_Moisture) | 2003–2025 (monthly, 0.5°) | [25208005](https://doi.org/10.5281/zenodo.25208005) | [1.0.0](https://doi.org/10.5281/zenodo.25208006) |
+| GLEAM_v4.3b_LowRes (Root_Zone_Soil_Moisture) | 2003–2025 (monthly, 0.5°) | [25208561](https://doi.org/10.5281/zenodo.25208561) | [1.0.0](https://doi.org/10.5281/zenodo.25208562) |
+| GLEAM_v4.3b_MidRes (Evapotranspiration) | 2003–2025 (daily, 0.25°) | [25208991](https://doi.org/10.5281/zenodo.25208991) | [1.0.0](https://doi.org/10.5281/zenodo.25208992) |
+| GLEAM_v4.3b_MidRes (Canopy_Transpiration) | 2003–2025 (daily, 0.25°) | [25254381](https://doi.org/10.5281/zenodo.25254381) | [1.0.0](https://doi.org/10.5281/zenodo.25254382) |
+| GLEAM_v4.3b_MidRes (Canopy_Evaporation) | 2003–2025 (daily, 0.25°) | [25310181](https://doi.org/10.5281/zenodo.25310181) | [1.0.0](https://doi.org/10.5281/zenodo.25310182) |
+| GLEAM_v4.3b_MidRes (Soil_Evaporation) | 2003–2025 (daily, 0.25°) | [25334227](https://doi.org/10.5281/zenodo.25334227) | [1.0.0](https://doi.org/10.5281/zenodo.25334228) |
+| GLEAM_v4.3b_MidRes (Open_Water_Evaporation) | 2003–2025 (daily, 0.25°) | [25340011](https://doi.org/10.5281/zenodo.25340011) | [1.0.0](https://doi.org/10.5281/zenodo.25340012) |
+| GLEAM_v4.3b_MidRes (Sensible_Heat) | 2003–2025 (daily, 0.25°) | [25345534](https://doi.org/10.5281/zenodo.25345534) | [1.0.0](https://doi.org/10.5281/zenodo.25345535) |
+| GLEAM_v4.3b_MidRes (Surface_Soil_Moisture) | 2003–2025 (daily, 0.25°) | [25362807](https://doi.org/10.5281/zenodo.25362807) | [1.0.0](https://doi.org/10.5281/zenodo.25362808) |
+| GLEAM_v4.3b_MidRes (Root_Zone_Soil_Moisture) | 2003–2025 (daily, 0.25°) | [25366160](https://doi.org/10.5281/zenodo.25366160) | [1.0.0](https://doi.org/10.5281/zenodo.25366161) |
 | Rn-Xu2022_0p25_MidRes (Net_Radiation) | 1982–2019 (daily) | [24997374](https://doi.org/10.5281/zenodo.24997374) | [1.0.0](https://doi.org/10.5281/zenodo.24997375) |
 | Rn-Xu2022_HigRes (Net_Radiation) | 1982–2002 (daily, 0.05°) | [25060208](https://doi.org/10.5281/zenodo.25060208) | [1.0.0](https://doi.org/10.5281/zenodo.25060209) |
 | Rn-Xu2022_HigRes (Net_Radiation) | 2003–2019 (daily, 0.05°) | [25082043](https://doi.org/10.5281/zenodo.25082043) | [1.0.0](https://doi.org/10.5281/zenodo.25082044) |
